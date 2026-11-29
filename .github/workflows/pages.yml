@@ -37,7 +37,7 @@ jobs:
           if [ -d preview-source/tcg-v2-preview ]; then
             rsync -a preview-source/tcg-v2-preview/ site/tcg-v2-preview/
           fi
-          rsync -a --delete preview-source/tcg-v2/ site/tcg-v2-preview/tcg-v2/
+          rsync -a preview-source/tcg-v2/ site/tcg-v2-preview/tcg-v2/
           cp preview-source/tcg-v2.html site/tcg-v2-preview/tcg-v2.html
           cp preview-source/whitepaper.html site/tcg-v2-preview/whitepaper.html
           touch site/tcg-v2-preview/.nojekyll
