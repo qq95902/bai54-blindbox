@@ -40,6 +40,13 @@ jobs:
             rsync -a --exclude='.git' preview-source/ site/tcg-v2-preview/
           fi
           touch site/tcg-v2-preview/.nojekyll
+      - name: Verify isolated preview assets
+        if: github.ref_name == 'feature/bai-tcg-v2'
+        run: |
+          test -f site/tcg-v2-preview/tcg-v2.html
+          test -f site/tcg-v2-preview/tcg-v2/config.js
+          test -f site/tcg-v2-preview/tcg-v2/tcg.js
+          test -f site/tcg-v2-preview/tcg-v2/vendor/ethers.umd.min.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
