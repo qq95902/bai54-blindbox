@@ -367,6 +367,8 @@
   ];
   const cardAbi = [
     'function balanceOf(address owner) view returns (uint256)',
+    'function ownerOf(uint256 tokenId) view returns (address)',
+    'event Transfer(address indexed from,address indexed to,uint256 indexed tokenId)',
     'function approve(address to,uint256 tokenId)',
     'function codeOfToken(uint256 tokenId) view returns (uint8)',
     'function editionOfToken(uint256 tokenId) view returns (uint16)',
@@ -390,7 +392,7 @@
   const quoteAbi = ['function decimals() view returns(uint8)','function balanceOf(address) view returns(uint256)','function allowance(address,address) view returns(uint256)','function approve(address,uint256) returns(bool)'];
   const configuredAddress = value => Boolean(window.ethers?.isAddress(value) && value !== zeroAddress);
   const onchainEnabled = () => ['quoteToken','cards','market','packSale','packNFT','token','vault'].every(key=>configuredAddress(chainConfig[key]));
-  let walletProvider = null, publicProvider = null, walletSigner = null, walletAddress = '', walletChainId = null, onchainOwnedCount = null, packContract = null, packNftContract = null, cardContract = null, quoteContract = null;
+  let walletProvider = null, publicProvider = null, walletSigner = null, walletAddress = '', walletChainId = null, onchainOwnedCount = null, onchainCardsLoading = false, onchainCardsError = false, packContract = null, packNftContract = null, cardContract = null, quoteContract = null;
   const announcedWallets = [];
   const observedWalletProviders = new WeakSet();
   function getInjectedWallet() {
@@ -456,6 +458,7 @@
     state.sealedPacks=state.sealedPacks.filter(item=>item.onchain&&item.owner?.toLowerCase()===walletAddress.toLowerCase());
     save(); setWalletButton(); render();
     if(chainConfig.apiUrl) await syncIndexedWallet();
+    else await syncOwnedCardsFromChain();
   }
   async function loadPublicSaleState() {
     if(!onchainEnabled()||!chainConfig.rpcUrl) return;
@@ -494,6 +497,47 @@
     } catch(error) { if(onchainEnabled()) { saleStateStatus='error'; saleStateError=error?.message||String(error); renderShop(); } toast(error?.shortMessage||error?.message||'Wallet connection failed.'); }
   }
   let marketContract = null;
+  async function syncOwnedCardsFromChain() {
+    if(!cardContract||!walletProvider||!walletAddress) return;
+    const ownerAddress=walletAddress.toLowerCase();
+    const startBlock=Number(chainConfig.cardsDeploymentBlock||0);
+    if(!startBlock) { onchainCardsError=true; renderProfile(); return; }
+    onchainCardsLoading=true; onchainCardsError=false; renderProfile();
+    try {
+      const endBlock=await walletProvider.getBlockNumber();
+      const incoming=cardContract.filters.Transfer(null,ownerAddress);
+      const outgoing=cardContract.filters.Transfer(ownerAddress,null);
+      const eventsByLog=new Map();
+      for(let from=startBlock;from<=endBlock;from+=2500) {
+        const to=Math.min(from+2499,endBlock);
+        const [received,sent]=await Promise.all([
+          cardContract.queryFilter(incoming,from,to),
+          cardContract.queryFilter(outgoing,from,to)
+        ]);
+        for(const event of [...received,...sent]) eventsByLog.set(`${event.transactionHash}:${event.index}`,event);
+      }
+      const owned=new Map();
+      const ordered=[...eventsByLog.values()].sort((a,b)=>a.blockNumber-b.blockNumber||a.index-b.index);
+      for(const event of ordered) {
+        const from=String(event.args.from).toLowerCase(),to=String(event.args.to).toLowerCase(),id=String(event.args.tokenId);
+        if(to===ownerAddress) owned.set(id,true);
+        if(from===ownerAddress&&from!==to) owned.delete(id);
+      }
+      const items=await Promise.all([...owned.keys()].map(async tokenId=>{
+        const [codeNumber,edition,owner]=await Promise.all([
+          cardContract.codeOfToken(tokenId),cardContract.editionOfToken(tokenId),cardContract.ownerOf(tokenId)
+        ]);
+        const cap=await cardContract.editionCapOfCode(Number(codeNumber));
+        return {tokenId,codeNumber:Number(codeNumber),edition:Number(edition),cap:Number(cap),owner};
+      }));
+      if(walletAddress.toLowerCase()===ownerAddress) state.inventory=items.filter(item=>item.owner.toLowerCase()===ownerAddress).map(item=>createOwnedCard(`GC-${String(item.codeNumber).padStart(3,'0')}`,{assetId:item.tokenId,editionNumber:item.edition,editionSupply:item.cap})).filter(item=>cardByCode.has(item.code));
+    } catch(error) {
+      if(walletAddress.toLowerCase()===ownerAddress) onchainCardsError=true;
+      console.warn('Direct card ownership scan failed',error);
+    } finally {
+      if(walletAddress.toLowerCase()===ownerAddress) { onchainCardsLoading=false; save(); render(); }
+    }
+  }
   async function syncIndexedWallet() {
     const base=String(chainConfig.apiUrl||'').replace(/\/$/,'');
     if(!base || !walletAddress) return;
@@ -1006,7 +1050,7 @@
     el('owned-card-total').textContent=String(ownedTotal);
     const rarityOrder={SSS:0,SS:1,S:2,SR:3,R:4};
     const ownedCards=[...counts.entries()].map(([code,count])=>({card:state.inventory.find(item=>item.code===code),count})).filter(item=>item.card&&cardByCode.has(item.card.code)).sort((a,b)=>(rarityOrder[cardByCode.get(a.card.code)?.rarity]??9)-(rarityOrder[cardByCode.get(b.card.code)?.rarity]??9)||a.card.code.localeCompare(b.card.code));
-    const noCardText=onchainEnabled()&&walletAddress&&!chainConfig.apiUrl?(language==='zh'?'卡牌数量已从链上读取；卡面清单待索引服务接入':'Card count is read on-chain; card list needs the indexer'):(language==='zh'?'还没有卡牌':'No cards yet');
+    const noCardText=onchainCardsLoading?(language==='zh'?'正在从链上读取卡牌…':'Reading cards from chain…'):onchainCardsError?(language==='zh'?'卡面读取失败，请稍后刷新':'Could not load cards. Refresh and try again.'):(language==='zh'?'还没有卡牌':'No cards yet');
     el('profile-card-grid').innerHTML=ownedCards.length?ownedCards.map(({card,count})=>`<div class="profile-owned-item">${cardMarkup(card,{count})}</div>`).join(''):`<div class="empty-state">${noCardText}</div>`;
     el('opened-pack-count').textContent = String(state.packHistory.length);
     el('sealed-pack-count').textContent = String(state.sealedPacks.length);
@@ -1263,7 +1307,7 @@
     if(!provider || typeof provider.on!=='function' || observedWalletProviders.has(provider)) return;
     observedWalletProviders.add(provider);
     provider.on('accountsChanged',async accounts=>{
-      walletAddress=accounts?.[0]||''; walletSigner=null; walletProvider=null; walletChainId=null; onchainOwnedCount=null; rewardRows=[]; referralStats=null;
+      walletAddress=accounts?.[0]||''; walletSigner=null; walletProvider=null; walletChainId=null; onchainOwnedCount=null; onchainCardsLoading=false; onchainCardsError=false; rewardRows=[]; referralStats=null;
       state.inventory=[]; state.market=[]; state.sealedPacks=[];
       if(walletAddress) { walletProvider=new window.ethers.BrowserProvider(provider); walletSigner=await walletProvider.getSigner(); walletChainId=Number((await walletProvider.getNetwork()).chainId); }
       if(onchainEnabled()&&walletAddress) await refreshOnchainState();
