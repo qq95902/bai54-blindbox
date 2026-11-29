@@ -30,6 +30,15 @@ jobs:
         with:
           ref: main
           path: site
+      - name: Set up Node for the wallet runtime
+        if: github.ref_name == 'feature/bai-tcg-v2'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the pinned wallet runtime
+        if: github.ref_name == 'feature/bai-tcg-v2'
+        working-directory: preview-source
+        run: npm ci --omit=dev --ignore-scripts
       - name: Assemble isolated TCG preview
         if: github.ref_name == 'feature/bai-tcg-v2'
         run: |
@@ -40,6 +49,9 @@ jobs:
           rsync -a preview-source/tcg-v2/ site/tcg-v2-preview/tcg-v2/
           cp preview-source/tcg-v2.html site/tcg-v2-preview/tcg-v2.html
           cp preview-source/whitepaper.html site/tcg-v2-preview/whitepaper.html
+          mkdir -p site/tcg-v2-preview/tcg-v2/vendor
+          cp preview-source/node_modules/ethers/dist/ethers.umd.min.js site/tcg-v2-preview/tcg-v2/vendor/
+          cp preview-source/node_modules/ethers/LICENSE.md site/tcg-v2-preview/tcg-v2/vendor/ETHERS-LICENSE.md
           touch site/tcg-v2-preview/.nojekyll
       - name: Verify isolated preview assets
         if: github.ref_name == 'feature/bai-tcg-v2'
