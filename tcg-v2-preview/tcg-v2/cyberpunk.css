@@ -266,6 +266,22 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
 .profile-metric b,.wallet-concept h2 { color:#f0f4f7; }
 .status-tag { border-color:#f0b90b4d; color:#e5c452; }
 .history-row { border-color:#263b4b; color:#c2ced7; }
+.profile-wallet-address { margin:8px 0 0; color:#8fa3b2; font:9px var(--mono); letter-spacing:.04em; overflow-wrap:anywhere; }
+.profile-cards-panel { margin:16px 0; }
+.profile-owned-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+.profile-owned-item { min-width:0; }
+.profile-owned-item .tcg-card { width:100%; }
+.team-summary-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.team-level-card { display:grid; gap:7px; min-width:0; padding:13px; border:1px solid #2f4555; border-radius:7px; background:#0b1219; }
+.team-level-card small { color:#8fa1af; font:8px var(--mono); letter-spacing:.09em; }
+.team-level-card>b { color:#edf4f8; font:18px var(--mono); }
+.team-level-card>b i { color:#91a1ad; font:8px var(--sans); font-style:normal; }
+.team-level-card>span { color:#aab9c4; font-size:8px; line-height:1.5; }
+.team-commission,.team-unavailable { grid-column:1/-1; padding:10px 12px; border:1px solid #2a3d4b; border-radius:6px; color:#aab9c4; font-size:9px; }
+.team-commission b { color:#f0c83b; font:11px var(--mono); }
+.team-commission i { color:#647b89; font-style:normal; padding:0 5px; }
+.team-unavailable { color:#899aa7; }
+.profile-owned-grid .empty-state { grid-column:1/-1; }
 .sealed-pack-list { gap:12px; margin-bottom:18px; }
 .sealed-pack-row { --pack-accent:#f0b90b; display:grid; grid-template-columns:86px minmax(0,1fr) auto; align-items:center; gap:18px; padding:15px; border:1px solid color-mix(in srgb,var(--pack-accent) 43%,#2c3944); border-radius:12px; background:radial-gradient(ellipse at 5% 50%,color-mix(in srgb,var(--pack-accent) 12%,transparent),transparent 34%),linear-gradient(115deg,#141a20,#11161c); box-shadow:inset 0 1px #ffffff0a,0 12px 28px #0002; }
 .sealed-pack-art { position:relative; display:grid; place-items:center; width:78px; height:108px; overflow:hidden; border:1px solid color-mix(in srgb,var(--pack-accent) 87%,white); border-radius:8px 8px 12px 12px; background:linear-gradient(105deg,#ffffff42 0%,#ffffff08 9%,transparent 24% 67%,#ffffff25 80%,transparent 94%),linear-gradient(145deg,color-mix(in srgb,var(--pack-accent) 85%,white),color-mix(in srgb,var(--pack-accent) 56%,#181a1b) 49%,color-mix(in srgb,var(--pack-accent) 76%,#0c1014)); box-shadow:inset 4px 0 10px #fff2,inset -5px 0 13px #0008,0 9px 20px #0007,0 0 24px color-mix(in srgb,var(--pack-accent) 21%,transparent); transform:perspective(440px) rotateY(-8deg); }
@@ -366,6 +382,7 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
   .arena-hero>div:first-child { max-width:82%; }
   .arena-hero p:not(.eyebrow) { font-size:10px; }
   .profile-columns { grid-template-columns:1fr; }
+  .profile-owned-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
 @media (max-width: 460px) {
   .brand { gap:9px; }
@@ -381,6 +398,7 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
   .crypto-asset b { font-size:6px; }
   .crypto-asset small { font-size:6px; }
   .catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .profile-owned-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
   .tcg-card-head>b { max-width:58%; font-size:8px; }
   .tcg-card-meta { font-size:6px; }
   .tcg-card-skill { min-height:49px; }

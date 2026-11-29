@@ -272,7 +272,7 @@
   const ZH_TEXT = new Map(Object.entries({
     'Main navigation':'主导航','BNB CHAIN · CRYPTO GENESIS':'BNB 链 · 加密创世纪','Language':'语言','Discover':'发现','Card Packs':'卡包','Card Archive':'卡牌图鉴','Forge':'锻造','Trading Market':'交易市场','Arena':'竞技场','LOCAL DEMO':'本地演示','Collection':'卡册','Open menu':'打开菜单',
     'ORIGINAL TCG CARD SET':'原创 TCG 卡牌','Explore packs':'浏览卡包','View the archive':'查看图鉴','Cards':'卡牌','Rarity tiers':'稀有度','Pack tiers':'卡包档位','THE FIRST SIGNAL':'初始信号','CRYPTO ROOTS':'加密起源','Crypto Genesis motifs: Bitcoin, Ethereum and BNB Chain':'加密元素：比特币、以太币与 BNB Chain','Crypto':'加密','Genesis':'创世纪','GENESIS':'创世','S01 · GENESIS':'第 01 赛季 · 创世',
-    'Choose a pack tier':'选择卡包档位','All':'全部','Collected':'已收集','Search name, ID or element':'搜索名称、编号或属性','3 × same card':'3 张相同卡牌','1 × next tier':'1 张高一级卡牌','Select cards':'选择卡牌','Select 3 cards':'选择 3 张卡牌','Sell':'出售','Market':'交易市场','VOLUME':'成交额','All tiers':'全部等级','Sort by price':'按价格排序','Featured':'推荐','Price: low to high':'价格从低到高','Price: high to low':'价格从高到低','My Collection':'我的卡册','Pending openings':'待开包','Opening history':'开包记录','Activity':'动态','Reset local demo':'重置本地演示','Close':'关闭','Sell a card':'出售卡牌','Card':'卡牌','Price':'价格','List':'挂单','Whitepaper':'白皮书','Load demo':'载入演示数据',
+    'Choose a pack tier':'选择卡包档位','All':'全部','Collected':'已收集','Search name, ID or element':'搜索名称、编号或属性','3 × same card':'3 张相同卡牌','1 × next tier':'1 张高一级卡牌','Select cards':'选择卡牌','Select 3 cards':'选择 3 张卡牌','Sell':'出售','Market':'交易市场','VOLUME':'成交额','All tiers':'全部等级','Sort by price':'按价格排序','Featured':'推荐','Price: low to high':'价格从低到高','Price: high to low':'价格从高到低','My Collection':'我的卡册','My cards':'我的卡牌','Card archive':'卡牌图鉴','Team':'团队','Copy invite':'复制邀请链接','Pending openings':'待开包','Opening history':'开包记录','Activity':'动态','Reset local demo':'重置本地演示','Close':'关闭','Sell a card':'出售卡牌','Card':'卡牌','Price':'价格','List':'挂单','Whitepaper':'白皮书','Load demo':'载入演示数据',
     'DEMO BALANCE':'演示余额','QUANTITY':'数量','Get pack':'开包','Sold out':'已售罄','Insufficient balance':'余额不足','BATCH':'批次','LEFT':'剩余','Common':'普通','Rare':'稀有','Super Rare':'超稀有','Epic':'史诗','Legendary':'传说','No cards match this search.':'没有符合条件的卡牌。','No cards':'暂无卡牌','No listings':'暂无挂单','No packs':'暂无卡包','No openings':'暂无开包记录','No activity':'暂无动态','SQUAD POWER':'队伍战力','Whitepaper':'白皮书','Opening history':'开包记录','CURRENT BATCH':'当前批次','Card designs':'卡面设计','Season packs':'赛季卡包','Card supply':'卡牌总量','Limited editions':'限量发行','Rarity tiers':'稀有等级','MAX ':'限量 ',
     'Selected':'已选择','Cards':'张卡牌','Demo balance':'演示余额','Unique':'不同卡牌','card':'张卡','cards':'张卡','Open':'开启','Remove':'移除','Add to squad':'编入队伍','Select card':'选择卡牌','Squad':'队伍','Enemy':'敌方','Void Echo':'虚空回响','SQUAD POWER':'队伍战力','Battle':'开始战斗','CLEARED':'胜利','DEFEATED':'失败','Elements':'属性','Faction':'阵营','CURRENT BATCH':'当前批次','BATCH':'批次','LEFT':'剩余',
     'GENESIS':'创世','GENESIS VAULT':'创世宝库','FIRST SPARK':'初火','FRONTIER KIT':'前线补给','STAR FORGE':'星铸','SEASON 01':'第 01 赛季','ORIGINAL CARD SET':'原创卡牌','CRYPTO GENESIS':'加密创世纪','BAI · GENESIS':'BAI · 创世','BAI TCG · CRYPTO GENESIS':'BAI TCG · 加密创世纪','CARD 018 / 075':'卡牌 018 / 075','BITCOIN':'比特币','BITCOIN · FIRE ELEMENT':'比特币 · 火属性','NOVA FORGE':'新星铸造','ETHER':'以太币','ETHEREUM':'以太坊','BNB CHAIN':'BNB Chain','FIRE ELEMENT':'火属性','GENESIS SSS':'创世 SSS','THE FIRST SIGNAL':'初始信号','Rarity':'稀有度','Legendary':'传说','JUST NOW':'刚刚','Just now':'刚刚','Buy':'购买','Sell':'出售','＋ Sell':'＋ 出售','Remove ×':'移出队伍 ×','Opening…':'开包中…','Pack opened':'卡包已开启','GENESIS PACK':'创世卡包','SEALED · SEASON 01':'已封装 · 第 01 赛季','Battle':'开始战斗','Open':'开启','Select card':'选择卡牌','Select 3 cards.':'请选择 3 张卡牌。','LOCAL DEMO':'本地演示','BNB CHAIN · CRYPTO GENESIS':'BNB 链 · 加密创世纪',
@@ -366,6 +366,7 @@
     'event Transfer(address indexed from,address indexed to,uint256 indexed tokenId)'
   ];
   const cardAbi = [
+    'function balanceOf(address owner) view returns (uint256)',
     'function approve(address to,uint256 tokenId)',
     'function codeOfToken(uint256 tokenId) view returns (uint8)',
     'function editionOfToken(uint256 tokenId) view returns (uint16)',
@@ -389,7 +390,7 @@
   const quoteAbi = ['function decimals() view returns(uint8)','function balanceOf(address) view returns(uint256)','function allowance(address,address) view returns(uint256)','function approve(address,uint256) returns(bool)'];
   const configuredAddress = value => Boolean(window.ethers?.isAddress(value) && value !== zeroAddress);
   const onchainEnabled = () => ['quoteToken','cards','market','packSale','packNFT','token','vault'].every(key=>configuredAddress(chainConfig[key]));
-  let walletProvider = null, publicProvider = null, walletSigner = null, walletAddress = '', walletChainId = null, packContract = null, packNftContract = null, cardContract = null, quoteContract = null;
+  let walletProvider = null, publicProvider = null, walletSigner = null, walletAddress = '', walletChainId = null, onchainOwnedCount = null, packContract = null, packNftContract = null, cardContract = null, quoteContract = null;
   const announcedWallets = [];
   const observedWalletProviders = new WeakSet();
   function getInjectedWallet() {
@@ -413,6 +414,7 @@
     const button=el('wallet-connect'); if(!button) return;
     button.textContent=walletAddress?`${walletAddress.slice(0,6)}…${walletAddress.slice(-4)}`:(language==='zh'?'连接钱包':'Connect Wallet');
     button.title=walletAddress?walletAddress:'';
+    button.setAttribute('aria-label',walletAddress?(language==='zh'?`打开个人中心 ${walletAddress}`:`Open profile ${walletAddress}`):(language==='zh'?'连接钱包':'Connect wallet'));
     const pill=el('network-pill');
     if(pill) pill.innerHTML=`<i></i> ${onchainEnabled()?(chainConfig.chainName||'BSC'):(language==='zh'?'本地演示':'LOCAL DEMO')}`;
   }
@@ -442,8 +444,9 @@
     rewardContract=new window.ethers.Contract(chainConfig.vault,rewardsAbi,walletSigner);
     quoteDecimals=Number(await readSaleCall('USDT decimals',()=>quoteContract.decimals()));
     const tierIndexes=[0,1,2,3];
-    [state.usdt,onchainRemaining,onchainOdds,onchainRarityRemaining,onchainPrices]=await Promise.all([
+    [state.usdt,onchainOwnedCount,onchainRemaining,onchainOdds,onchainRarityRemaining,onchainPrices]=await Promise.all([
       readSaleCall('USDT balance',()=>quoteContract.balanceOf(walletAddress)).then(value=>Number(window.ethers.formatUnits(value,quoteDecimals))),
+      readSaleCall('Card balance',()=>cardContract.balanceOf(walletAddress)).then(Number),
       Promise.all(tierIndexes.map(tier=>readSaleCall(`PackSale packsRemaining(${tier})`,()=>packContract.packsRemaining(tier)).then(Number))),
       Promise.all(tierIndexes.map(tier=>readSaleCall(`PackSale currentCardOdds(${tier})`,()=>packContract.currentCardOdds(tier)))),
       Promise.all(tierIndexes.map(tier=>Promise.all([0,1,2,3,4].map(rarity=>readSaleCall(`PackSale remainingRarity(${tier},${rarity})`,()=>packContract.remainingRarity(tier,rarity)).then(Number))))),
@@ -571,11 +574,15 @@
   }
   function renderReferral() {
     const link=el('invite-link'),stats=el('invite-stats'); if(!link||!stats) return;
-    if(!onchainEnabled()) { link.textContent=language==='zh'?'部署卡包合约后启用邀请':'Invites are enabled after the pack contract is deployed';stats.innerHTML='';return; }
-    if(!walletAddress) { link.textContent=language==='zh'?'连接钱包生成邀请链接':'Connect wallet to create an invite link';stats.innerHTML='';return; }
+    if(!onchainEnabled()) { link.textContent=language==='zh'?'本地演示':'Local demo';stats.innerHTML=`<div class="team-unavailable">${language==='zh'?'演示模式不显示团队数据':'Team data is unavailable in demo mode'}</div>`;return; }
+    if(!walletAddress) { link.textContent=language==='zh'?'连接钱包':'Connect wallet';stats.innerHTML=`<div class="team-unavailable">${language==='zh'?'连接钱包查看团队':'Connect wallet to view your team'}</div>`;return; }
     const url=new URL(location.href);url.searchParams.set('ref',walletAddress);link.innerHTML=`<input id="invite-url" readonly value="${escapeHtml(url.toString())}" aria-label="${language==='zh'?'邀请链接':'Invite link'}">`;
-    if(!referralStats) {stats.innerHTML=`<div class="history-row"><span>${language==='zh'?'索引完成后显示邀请数据':'Referral totals appear after indexing'}</span></div>`;return;}
-    stats.innerHTML=`<div class="history-row"><span>${language==='zh'?'一级购买':'Level 1 purchases'}</span><b>${Number(referralStats.directInvitePurchases||0)}</b></div><div class="history-row"><span>${language==='zh'?'二级购买':'Level 2 purchases'}</span><b>${Number(referralStats.level2InvitePurchases||0)}</b></div>`;
+    if(!chainConfig.apiUrl||!referralStats) {stats.innerHTML=`<div class="team-unavailable">${language==='zh'?'团队统计服务待接入':'Team indexer is not connected'}</div>`;return;}
+    const directVolume=Number(window.ethers.formatUnits(String(referralStats.directGrossRaw||'0'),quoteDecimals));
+    const level2Volume=Number(window.ethers.formatUnits(String(referralStats.level2GrossRaw||'0'),quoteDecimals));
+    const directMembers=referralStats.activeDirectMembers==null?'—':Number(referralStats.activeDirectMembers);
+    const level2Members=referralStats.activeLevel2Members==null?'—':Number(referralStats.activeLevel2Members);
+    stats.innerHTML=`<div class="team-level-card"><small>${language==='zh'?'一级团队':'LEVEL 1'}</small><b>${directMembers} <i>${language==='zh'?'已购买成员':'buyers'}</i></b><span>${Number(referralStats.directInvitePurchases||0)} ${language==='zh'?'次购买':'purchases'} · ${formatMoney(directVolume)} USDT</span></div><div class="team-level-card"><small>${language==='zh'?'二级团队':'LEVEL 2'}</small><b>${level2Members} <i>${language==='zh'?'已购买成员':'buyers'}</i></b><span>${Number(referralStats.level2InvitePurchases||0)} ${language==='zh'?'次购买':'purchases'} · ${formatMoney(level2Volume)} USDT</span></div><div class="team-commission">${language==='zh'?'返佣规则':'COMMISSION'} <b>10%</b> ${language==='zh'?'一级':'L1'} <i>·</i> <b>3%</b> ${language==='zh'?'二级':'L2'}</div>`;
   }
   async function refreshClaimableRewards() {
     if(!walletAddress||!onchainEnabled()) { renderRewards(); return; }
@@ -991,9 +998,16 @@
   function renderProfile() {
     const counts = inventoryCounts();
     const unique = counts.size;
+    const address=el('profile-wallet-address'); if(address) address.textContent=walletAddress|| (language==='zh'?'未连接钱包':'Wallet not connected');
     const balanceLabel=onchainEnabled()?(language==='zh'?'钱包余额':'Wallet balance'):(language==='zh'?'演示余额':'Demo balance');
-    const metrics = language==='zh' ? [['卡牌',state.inventory.length],['不同卡牌',`${unique} / ${CARDS.length}`],[balanceLabel,`${formatMoney(state.usdt)} USDT`]] : [['Cards',state.inventory.length],['Unique',`${unique} / ${CARDS.length}`],[balanceLabel,`${formatMoney(state.usdt)} USDT`]];
+    const ownedTotal=onchainEnabled()&&walletAddress&&onchainOwnedCount!==null?onchainOwnedCount:state.inventory.length;
+    const metrics = language==='zh' ? [['卡牌',ownedTotal],['不同卡牌',`${unique} / ${CARDS.length}`],[balanceLabel,`${formatMoney(state.usdt)} USDT`]] : [['Cards',ownedTotal],['Unique',`${unique} / ${CARDS.length}`],[balanceLabel,`${formatMoney(state.usdt)} USDT`]];
     el('profile-metrics').innerHTML = metrics.map(([label,value]) => `<div class="profile-metric"><small>${label}</small><b>${value}</b></div>`).join('');
+    el('owned-card-total').textContent=String(ownedTotal);
+    const rarityOrder={SSS:0,SS:1,S:2,SR:3,R:4};
+    const ownedCards=[...counts.entries()].map(([code,count])=>({card:state.inventory.find(item=>item.code===code),count})).filter(item=>item.card&&cardByCode.has(item.card.code)).sort((a,b)=>(rarityOrder[cardByCode.get(a.card.code)?.rarity]??9)-(rarityOrder[cardByCode.get(b.card.code)?.rarity]??9)||a.card.code.localeCompare(b.card.code));
+    const noCardText=onchainEnabled()&&walletAddress&&!chainConfig.apiUrl?(language==='zh'?'卡牌数量已从链上读取；卡面清单待索引服务接入':'Card count is read on-chain; card list needs the indexer'):(language==='zh'?'还没有卡牌':'No cards yet');
+    el('profile-card-grid').innerHTML=ownedCards.length?ownedCards.map(({card,count})=>`<div class="profile-owned-item">${cardMarkup(card,{count})}</div>`).join(''):`<div class="empty-state">${noCardText}</div>`;
     el('opened-pack-count').textContent = String(state.packHistory.length);
     el('sealed-pack-count').textContent = String(state.sealedPacks.length);
     el('sealed-pack-list').innerHTML = state.sealedPacks.length ? state.sealedPacks.slice().reverse().map(box => { const pack=PACKS.find(item=>item.id===box.packId); if(!pack)return ''; return `<article class="sealed-pack-row" style="--pack-accent:${escapeHtml(pack.color)}"><div class="sealed-pack-art" aria-label="${escapeHtml(packName(pack))}"><div class="sealed-pack-crimp"></div><div class="sealed-pack-seal"><small>BAI TCG · SEASON 01</small><b>${escapeHtml(pack.en)}</b><span>5 NFT CARDS</span></div><div class="sealed-pack-crimp sealed-pack-crimp-bottom"></div><i>✧</i></div><div class="sealed-pack-details"><small>${language==='zh'?'待开启卡包':'SEALED PACK NFT'}</small><b>${escapeHtml(packName(pack))}</b><span>#${escapeHtml(box.id.slice(-6))} <i>·</i> ${pack.count} ${language==='zh'?'张卡':'CARDS'}</span></div><div class="sealed-pack-actions"><button class="button button-gold" data-open-sealed-pack="${escapeHtml(box.id)}" ${activePack?.id===box.id?'disabled':''}>${language==='zh'?'开启卡包':'Open pack'} <span>↗</span></button>${box.onchain?`<button class="button button-quiet" data-refund-sealed-pack="${escapeHtml(box.id)}">${language==='zh'?'检查退款':'Check refund'}</button>`:''}</div></article>`; }).join('') : `<div class="empty-state">${language==='zh'?'暂无卡包':'No packs'}</div>`;
@@ -1002,7 +1016,7 @@
     renderRewards();
   }
   function render() {
-    el('top-card-count').textContent = state.inventory.length;
+    el('top-card-count').textContent = onchainEnabled()&&walletAddress&&onchainOwnedCount!==null?onchainOwnedCount:state.inventory.length;
     renderShop(); renderCollection(); renderFusion(); renderMarket(); renderArena(); renderProfile();
   }
   function addDemoResources() {
@@ -1243,19 +1257,20 @@
   });
   el('catalog-search').addEventListener('input', event => { catalogQuery=event.target.value.trim(); renderCollection(); });
   el('market-sort').addEventListener('change', event => { marketSort=event.target.value; renderMarket(); });
-  el('wallet-connect').addEventListener('click',connectWallet);
+  el('wallet-connect').addEventListener('click',()=>walletAddress?switchView('profile'):connectWallet());
   el('mobile-menu').addEventListener('click', () => document.querySelector('.main-nav').classList.toggle('open'));
   function observeWalletProvider(provider) {
     if(!provider || typeof provider.on!=='function' || observedWalletProviders.has(provider)) return;
     observedWalletProviders.add(provider);
     provider.on('accountsChanged',async accounts=>{
-      walletAddress=accounts?.[0]||''; walletSigner=null; walletProvider=null; walletChainId=null; rewardRows=[]; referralStats=null;
+      walletAddress=accounts?.[0]||''; walletSigner=null; walletProvider=null; walletChainId=null; onchainOwnedCount=null; rewardRows=[]; referralStats=null;
+      state.inventory=[]; state.market=[]; state.sealedPacks=[];
       if(walletAddress) { walletProvider=new window.ethers.BrowserProvider(provider); walletSigner=await walletProvider.getSigner(); walletChainId=Number((await walletProvider.getNetwork()).chainId); }
-      if(onchainEnabled()&&walletAddress) await refreshOnchainState(); else { state.inventory=[]; state.market=[]; state.sealedPacks=[]; }
+      if(onchainEnabled()&&walletAddress) await refreshOnchainState();
       setWalletButton(); render();
     });
     provider.on('chainChanged',async()=>{
-      rewardRows=[]; referralStats=null;
+      onchainOwnedCount=null; rewardRows=[]; referralStats=null;
       if(walletAddress) { walletProvider=new window.ethers.BrowserProvider(provider); walletSigner=await walletProvider.getSigner(); walletChainId=Number((await walletProvider.getNetwork()).chainId); }
       await refreshOnchainState(); setWalletButton(); render();
     });
