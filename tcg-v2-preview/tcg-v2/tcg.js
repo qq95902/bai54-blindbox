@@ -617,15 +617,37 @@
   async function openOnchainPack(boxId) {
     const box=state.sealedPacks.find(item=>item.id===boxId);
     if(!box?.onchain||!packContract) return false;
+    if(activePack) return false;
     if(typeof packContract.openPack!=='function') throw new Error(language==='zh'?'页面脚本版本过旧，请强制刷新后再开包':'This page has an outdated script. Hard refresh before opening.');
     const packTokenId=await packContract.requestPackTokenId(box.requestId);
     if(!packNftContract||(await packNftContract.ownerOf(packTokenId)).toLowerCase()!==walletAddress.toLowerCase()) { toast(language==='zh'?'当前钱包不是卡包持有人':'This wallet does not own the pack'); return true; }
     if(!(await packContract.requestFulfilled(box.requestId))) { toast(language==='zh'?'可验证随机数尚未返回':'Verifiable randomness is still pending'); return true; }
     const already=await packContract.packOpened(box.requestId,0);
     if(already) { await refreshOnchainState(); return true; }
-    const tx=await packContract.openPack(box.requestId,0);
-    toast(language==='zh'?'开包交易已提交':'Opening transaction submitted');
-    const receipt=await tx.wait();
+    const pack=PACKS.find(item=>item.id===box.packId)||PACKS[0];
+    activePack={...box,pack,onchain:true,openingOnchain:true};
+    el('pack-results').hidden=true; el('pack-animation').hidden=false;
+    el('pack-animation').classList.remove('is-opening'); el('pack-animation').classList.add('is-pending');
+    el('pack-dialog').style.setProperty('--pack-accent',pack.color);
+    el('pack-animation-tier').textContent=language==='zh'?`${pack.nameZh} · 链上卡包`:`${pack.en} · ON-CHAIN PACK`;
+    el('pack-animation-label').textContent=language==='zh'?'请在钱包确认开包':'Confirm the opening in your wallet';
+    el('pack-dialog').showModal();
+    let receipt;
+    try {
+      const tx=await packContract.openPack(box.requestId,0);
+      el('pack-animation-label').textContent=language==='zh'?'交易已提交，等待链上确认…':'Transaction submitted · waiting for confirmation…';
+      toast(language==='zh'?'开包交易已提交':'Opening transaction submitted');
+      receipt=await tx.wait();
+      if(Number(receipt.status)!==1) throw new Error(language==='zh'?'链上开包失败，卡包仍保留':'On-chain opening failed; pack remains sealed');
+      el('pack-animation-label').textContent=language==='zh'?'链上已确认，正在读取卡牌…':'Confirmed on-chain · loading cards…';
+    } catch(error) {
+      activePack=null;
+      el('pack-animation').classList.remove('is-pending','is-opening');
+      if(el('pack-dialog').open) el('pack-dialog').close();
+      renderProfile();
+      throw error;
+    }
+    el('pack-animation-label').textContent=language==='zh'?'链上已确认，正在揭晓卡牌…':'Confirmed on-chain · revealing cards…';
     const iface=new window.ethers.Interface(packAbi);
     const opened=receipt.logs.map(log=>{try{return iface.parseLog(log);}catch{return null;}}).find(item=>item?.name==='PackOpened');
     if(!opened) throw new Error('PackOpened event missing from confirmed receipt');
@@ -665,17 +687,18 @@
   }
   function showChainPackReveal(box,cards) {
     const pack=PACKS.find(item=>item.id===box.packId)||PACKS[0];
+    activePack=null;
     el('pack-results').hidden=true; el('pack-animation').hidden=false;
-    el('pack-animation').classList.remove('is-opening'); el('pack-dialog').style.setProperty('--pack-accent',pack.color);
+    el('pack-animation').classList.remove('is-pending','is-opening'); el('pack-dialog').style.setProperty('--pack-accent',pack.color);
     el('pack-animation-tier').textContent=language==='zh'?`${pack.nameZh} · 链上卡包`:`${pack.en} · ON-CHAIN PACK`;
-    el('pack-animation-label').textContent=language==='zh'?'链上开包完成':'On-chain pack opened';
+    el('pack-animation-label').textContent=language==='zh'?'链上确认完成 · 正在翻卡…':'Confirmed on-chain · revealing…';
     el('pack-dialog').showModal(); requestAnimationFrame(()=>el('pack-animation').classList.add('is-opening'));
     packRevealTimer=setTimeout(()=>{
       packRevealTimer=null;if(!el('pack-dialog').open)return;
       el('pack-animation').hidden=true;el('result-title').textContent=language==='zh'?`${cards.length} 张链上NFT卡牌`:`${cards.length} on-chain NFT cards`;
       el('result-cards').innerHTML=cards.map((card,index)=>`<div class="result-card-item" style="--reveal-order:${index}">${cardMarkup(card)}</div>`).join('');
       el('pack-results').hidden=false;
-    },700);
+    },2050);
   }
   let toastTimer;
   let packRevealTimer = null;
