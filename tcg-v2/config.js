@@ -9,6 +9,7 @@ window.BAI_TCG_CONFIG = Object.freeze({
   "cards": "0x7400cA87b36aC3C794D0461407d5EAebee416c25",
   "cardsDeploymentBlock": 145565316,
   "market": "0xf675B2c7D013fC15303335727a5E9731b6e39725",
+  "marketDeploymentBlock": 145568874,
   "packSale": "0x089B2d547c7278d172bD9F397aA17A164987a097",
   "packNFT": "0x6c35d23baac5c6289c0b4D2F6c9ad195BCA14D5F",
   "token": "0xAA488659eea14aC40551E0eA5c67d65214f053b7",

@@ -305,7 +305,7 @@
     return value.replace(trimmed,result);
   }
   function localizeNode(node) {
-    if (!node || node.nodeType !== Node.TEXT_NODE || node.parentElement?.closest('script,style,canvas')) return;
+    if (!node || node.nodeType !== Node.TEXT_NODE || node.parentElement?.closest('script,style,canvas,#wallet-connect')) return;
     if (!originalText.has(node)) originalText.set(node,node.nodeValue);
     const source = originalText.get(node), next = language === 'en' ? source : translateText(source);
     if (node.nodeValue !== next) node.nodeValue = next;
@@ -313,7 +313,7 @@
   function localizeTree(root=document.body) {
     const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let node;
     while(node=walker.nextNode()) localizeNode(node);
-    const attrs=[...(root.matches?.('[placeholder],[aria-label],[title]')?[root]:[]),...(root.querySelectorAll?.('[placeholder],[aria-label],[title]')||[])];
+    const attrs=[...(root.matches?.('[placeholder],[aria-label],[title]')?[root]:[]),...(root.querySelectorAll?.('[placeholder],[aria-label],[title]')||[])].filter(element=>!element.closest('#wallet-connect'));
     attrs.forEach(element=>{
       if(!originalAttrs.has(element)) originalAttrs.set(element,{});
       const saved=originalAttrs.get(element);
@@ -335,7 +335,12 @@
     render(); localizeTree();
   }
   const el = id => document.getElementById(id);
-  const chainConfig = window.BAI_TCG_CONFIG || {};
+  const chainConfig = window.BAI_TCG_CONFIG || Object.freeze({
+    chainId:97, chainName:'BNB Smart Chain Testnet', rpcUrl:'https://bsc-testnet-dataseed.bnbchain.org', explorerUrl:'https://testnet.bscscan.com', apiUrl:'',
+    quoteToken:'0xdB6e83f45987ec85029c8530BD7f38C8117F0D47', cards:'0x7400cA87b36aC3C794D0461407d5EAebee416c25', cardsDeploymentBlock:145565316,
+    market:'0xf675B2c7D013fC15303335727a5E9731b6e39725', marketDeploymentBlock:145568874, packSale:'0x089B2d547c7278d172bD9F397aA17A164987a097', packNFT:'0x6c35d23baac5c6289c0b4D2F6c9ad195BCA14D5F',
+    token:'0xAA488659eea14aC40551E0eA5c67d65214f053b7', vault:'0x1EB827CdF1D2AF2a28FC13515c566196D819a043'
+  });
   const zeroAddress = '0x0000000000000000000000000000000000000000';
   const packAbi = [
     'function buyPacks(uint8 tier,uint8 quantity,address inviter) returns (uint256 requestId)',
@@ -381,7 +386,10 @@
     'function list(uint256 tokenId,uint128 price)',
     'function cancel(uint256 tokenId)',
     'function buy(uint256 tokenId)',
-    'function listings(uint256 tokenId) view returns(address seller,uint128 price,bool active)'
+    'function listings(uint256 tokenId) view returns(address seller,uint128 price,bool active)',
+    'event Listed(uint256 indexed tokenId,address indexed seller,uint256 price)',
+    'event ListingCancelled(uint256 indexed tokenId)',
+    'event Sold(uint256 indexed tokenId,address indexed seller,address indexed buyer,uint256 price,uint256 fee)'
   ];
   const rewardsAbi = [
     'function claimable(uint64 dayId,address rewardToken,address account) view returns(uint256)',
@@ -482,7 +490,52 @@
       ]);
       saleStateStatus='ready'; saleStateError='';
       renderShop();
+      await syncOnchainMarketFromChain();
     } catch(error) { saleStateStatus='error'; saleStateError=error?.message||String(error); console.warn('Read-only BSC state unavailable',error); renderShop(); }
+  }
+  let marketSyncPromise = null;
+  async function syncOnchainMarketFromChain() {
+    if(!onchainEnabled()||!publicProvider||!marketContract||!cardContract) return;
+    if(marketSyncPromise) return marketSyncPromise;
+    marketSyncPromise=(async()=>{
+      const startBlock=Number(chainConfig.marketDeploymentBlock||0);
+      if(!startBlock) return;
+      const endBlock=await publicProvider.getBlockNumber();
+      const events=[];
+      for(let from=startBlock;from<=endBlock;from+=2500) {
+        const to=Math.min(from+2499,endBlock);
+        const chunk=await Promise.all([
+          marketContract.queryFilter(marketContract.filters.Listed(),from,to),
+          marketContract.queryFilter(marketContract.filters.ListingCancelled(),from,to),
+          marketContract.queryFilter(marketContract.filters.Sold(),from,to)
+        ]);
+        events.push(...chunk.flat());
+      }
+      events.sort((a,b)=>a.blockNumber-b.blockNumber||a.index-b.index);
+      const active=new Map(); let volume=0n;
+      for(const event of events) {
+        const tokenId=String(event.args.tokenId);
+        if(event.fragment.name==='Listed') active.set(tokenId,{seller:event.args.seller,price:event.args.price});
+        else if(event.fragment.name==='Sold') { active.delete(tokenId); volume+=BigInt(event.args.price); }
+        else active.delete(tokenId);
+      }
+      const listings=await Promise.all([...active].map(async([tokenId,item])=>{
+        const [isActive,owner,code,price]=await Promise.all([
+          marketContract.listings(tokenId).then(value=>value.active),
+          cardContract.ownerOf(tokenId),
+          cardContract.codeOfToken(tokenId),
+          marketContract.listings(tokenId).then(value=>value.price)
+        ]);
+        if(!isActive||owner.toLowerCase()!==chainConfig.market.toLowerCase()) return null;
+        const codeName=`GC-${String(Number(code)).padStart(3,'0')}`;
+        if(!cardByCode.has(codeName)) return null;
+        return {id:tokenId,tokenId,code:codeName,price:Number(window.ethers.formatUnits(price,quoteDecimals)),priceRaw:String(price),seller:item.seller,listed:language==='zh'?'链上挂单':'On-chain',onchain:true};
+      }));
+      state.market=listings.filter(Boolean);
+      state.marketVolume=Number(window.ethers.formatUnits(volume,quoteDecimals));
+      save(); renderMarket();
+    })().catch(error=>{console.warn('Direct market scan failed',error);}).finally(()=>{marketSyncPromise=null;});
+    return marketSyncPromise;
   }
   async function connectWallet() {
     try {
@@ -930,6 +983,7 @@
     document.querySelector('.main-nav').classList.remove('open');
     window.scrollTo({top:0,behavior:'smooth'});
     render();
+    if(view==='market') syncOnchainMarketFromChain();
   }
   function closeOpenDialogs() {
     document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
@@ -1332,7 +1386,7 @@
   }
   document.addEventListener('keydown', event => { if (event.key === 'Escape') document.querySelector('.main-nav').classList.remove('open'); });
 
-  if(onchainEnabled()) { state.usdt=0; state.inventory=[]; state.market=[]; state.packHistory=[]; state.activity=[]; state.deck=[]; state.sealedPacks=(state.sealedPacks||[]).filter(item=>item.onchain); }
+  if(onchainEnabled()) { state.usdt=0; state.inventory=[]; state.market=[]; state.marketVolume=0; state.packHistory=[]; state.activity=[]; state.deck=[]; state.sealedPacks=(state.sealedPacks||[]).filter(item=>item.onchain); }
   setWalletButton();
   render();
   if(onchainEnabled()) loadPublicSaleState();
