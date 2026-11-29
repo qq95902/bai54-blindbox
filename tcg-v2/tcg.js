@@ -332,7 +332,7 @@
     document.querySelector('meta[name="description"]')?.setAttribute('content',language==='en'?'BAI TCG: Crypto Genesis — 75 original cards, four pack tiers, card collecting, forging, trading, and arena play.':'BAI TCG：加密创世纪，75 款原创卡牌、四档卡包、收藏、锻造、交易与竞技。');
     el('lang-zh')?.classList.toggle('active',language==='zh'); el('lang-en')?.classList.toggle('active',language==='en');
     el('lang-zh')?.setAttribute('aria-pressed',String(language==='zh')); el('lang-en')?.setAttribute('aria-pressed',String(language==='en'));
-    render(); localizeTree();
+    render(); setWalletButton(); localizeTree();
   }
   const el = id => document.getElementById(id);
   const chainConfig = window.BAI_TCG_CONFIG || Object.freeze({
