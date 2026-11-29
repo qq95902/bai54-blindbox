@@ -174,11 +174,11 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
 
 /* Collector card / NFT metadata treatment */
 .tcg-card { --rarity-color:#d4e0ea; border-radius:10px; background:linear-gradient(135deg,color-mix(in srgb,var(--rarity-color) 78%,#fff),#182432 28%,#0d141c 72%,color-mix(in srgb,var(--rarity-color) 35%,#10161e)); padding:1px; box-shadow:0 12px 30px #0008,0 0 0 1px #ffffff08; }
-.tcg-card.r-N { --rarity-color:#b8c5d5; }
-.tcg-card.r-R { --rarity-color:#52dfc0; }
-.tcg-card.r-SR { --rarity-color:#57c9ff; }
-.tcg-card.r-SSR { --rarity-color:#bd8cff; }
-.tcg-card.r-UR { --rarity-color:#ffb84d; }
+.tcg-card.r-R { --rarity-color:#b8c5d5; }
+.tcg-card.r-SR { --rarity-color:#52dfc0; }
+.tcg-card.r-S { --rarity-color:#57c9ff; }
+.tcg-card.r-SS { --rarity-color:#bd8cff; }
+.tcg-card.r-SSS { --rarity-color:#ffb84d; }
 .tcg-card-inner { border:1px solid color-mix(in srgb,var(--rarity-color) 45%,#263849); border-radius:9px; background:#0b1118; }
 .tcg-card-inner:after { opacity:.45; background:linear-gradient(125deg,transparent 0 28%,color-mix(in srgb,var(--rarity-color) 11%,transparent) 46%,transparent 59%); }
 .tcg-card-head { align-items:center; min-height:34px; padding:8px 9px 3px; color:#eff5f8; font:700 8px var(--mono); letter-spacing:.045em; }
@@ -266,9 +266,29 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
 .profile-metric b,.wallet-concept h2 { color:#f0f4f7; }
 .status-tag { border-color:#f0b90b4d; color:#e5c452; }
 .history-row { border-color:#263b4b; color:#c2ced7; }
-.sealed-pack-row { border-color:#3e4d4b; background:linear-gradient(100deg,#f0b90b0b,#101820); }
-.sealed-pack-row>span b { color:#eef4f6; }
-.sealed-pack-row>span small { color:#8fa1aa; }
+.sealed-pack-list { gap:12px; margin-bottom:18px; }
+.sealed-pack-row { --pack-accent:#f0b90b; display:grid; grid-template-columns:86px minmax(0,1fr) auto; align-items:center; gap:18px; padding:15px; border:1px solid color-mix(in srgb,var(--pack-accent) 43%,#2c3944); border-radius:12px; background:radial-gradient(ellipse at 5% 50%,color-mix(in srgb,var(--pack-accent) 12%,transparent),transparent 34%),linear-gradient(115deg,#141a20,#11161c); box-shadow:inset 0 1px #ffffff0a,0 12px 28px #0002; }
+.sealed-pack-art { position:relative; display:grid; place-items:center; width:78px; height:108px; overflow:hidden; border:1px solid color-mix(in srgb,var(--pack-accent) 87%,white); border-radius:8px 8px 12px 12px; background:linear-gradient(105deg,#ffffff42 0%,#ffffff08 9%,transparent 24% 67%,#ffffff25 80%,transparent 94%),linear-gradient(145deg,color-mix(in srgb,var(--pack-accent) 85%,white),color-mix(in srgb,var(--pack-accent) 56%,#181a1b) 49%,color-mix(in srgb,var(--pack-accent) 76%,#0c1014)); box-shadow:inset 4px 0 10px #fff2,inset -5px 0 13px #0008,0 9px 20px #0007,0 0 24px color-mix(in srgb,var(--pack-accent) 21%,transparent); transform:perspective(440px) rotateY(-8deg); }
+.sealed-pack-art:before { content:""; position:absolute; inset:8px; border:1px solid #fff6; border-radius:4px 4px 9px 9px; box-shadow:inset 0 0 22px #0004; pointer-events:none; }
+.sealed-pack-art:after { content:""; position:absolute; inset:14px 9px; background:linear-gradient(115deg,transparent 18%,#fff2 42%,transparent 63%); transform:translateX(-120%); animation:sealedPackShine 5s ease-in-out infinite; pointer-events:none; }
+.sealed-pack-crimp { position:absolute; z-index:1; top:4px; left:1px; right:1px; height:9px; border-top:1px solid #fff9; border-bottom:1px solid #0007; background:repeating-linear-gradient(90deg,#0003 0 2px,transparent 2px 4px),linear-gradient(#fff6,#0003 55%,#fff4); }
+.sealed-pack-crimp-bottom { top:auto; bottom:4px; }
+.sealed-pack-seal { z-index:2; width:78%; height:58%; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px; padding:5px; border:1px solid #fff5; border-radius:3px; background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--pack-accent) 25%,#17202a),#111821 73%); text-align:center; box-shadow:0 0 18px color-mix(in srgb,var(--pack-accent) 24%,transparent); }
+.sealed-pack-seal small,.sealed-pack-seal span { font:5px var(--mono); letter-spacing:.08em; color:#c4d0d5; }
+.sealed-pack-seal b { font:700 8px/1.2 var(--mono); letter-spacing:.06em; color:var(--pack-accent); overflow-wrap:anywhere; }
+.sealed-pack-art>i { position:absolute; z-index:3; top:13px; right:10px; color:#fff9; font-style:normal; font-size:12px; text-shadow:0 0 9px #fff; }
+.sealed-pack-details { min-width:0; display:flex; flex-direction:column; gap:7px; }
+.sealed-pack-details>small { font:8px var(--mono); letter-spacing:.15em; color:var(--pack-accent); }
+.sealed-pack-details>b { font-size:16px; color:#eff4f7; }
+.sealed-pack-details>span { font:10px var(--mono); color:#93a3ae; }
+.sealed-pack-details>span i { padding:0 5px; color:var(--pack-accent); font-style:normal; }
+.sealed-pack-actions { display:flex; align-items:flex-end; flex-direction:column; gap:8px; }
+.sealed-pack-actions .button { padding:9px 13px; white-space:nowrap; }
+.sealed-pack-actions .button-gold { border:1px solid color-mix(in srgb,var(--pack-accent) 78%,white); background:linear-gradient(120deg,color-mix(in srgb,var(--pack-accent) 91%,white),color-mix(in srgb,var(--pack-accent) 70%,#252018)); color:#11161a; }
+.sealed-pack-actions .button-gold span { padding-left:8px; }
+.sealed-pack-actions .button-quiet { padding:5px 8px; font-size:9px; }
+@keyframes sealedPackShine { 0%,42% { transform:translateX(-120%); } 65%,100% { transform:translateX(120%); } }
+@media(max-width:600px) { .sealed-pack-row { grid-template-columns:64px minmax(0,1fr); gap:12px; padding:11px; } .sealed-pack-art { width:60px; height:84px; } .sealed-pack-details>b { font-size:13px; } .sealed-pack-details>span { font-size:8px; } .sealed-pack-actions { grid-column:1/-1; flex-direction:row; justify-content:flex-end; align-items:center; } .sealed-pack-actions .button { padding:8px 10px; } }
 .site-footer { border-color:#293e4f; color:#8b9daa; }
 .site-footer a:hover,.site-footer button { color:#edc23d; }
 .site-footer button { background:transparent; }
