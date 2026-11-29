@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080b10">
-  <meta name="description" content="BAI TCG: Crypto Genesis — an original cyberpunk trading card demo with sealed packs, collectible cards, fusion, and a simulated player market.">
+  <meta name="description" content="BAI TCG: Crypto Genesis — 75 original cards, four pack tiers, card collecting, forging, trading, and arena play.">
   <title>BAI TCG · Crypto Genesis</title>
   <link rel="stylesheet" href="./tcg-v2/tcg.css">
   <link rel="stylesheet" href="./tcg-v2/pack-shop.css">
   <link rel="stylesheet" href="./tcg-v2/card-frame.css?v=20261127-3d">
-  <link rel="stylesheet" href="./tcg-v2/cyberpunk.css?v=20261127-bilingual">
+  <link rel="stylesheet" href="./tcg-v2/cyberpunk.css?v=20261130-sealed-pack-card">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -23,7 +23,7 @@
       <button class="nav-item" data-view="market">Trading Market</button>
       <button class="nav-item" data-view="arena">Arena</button>
     </nav>
-    <div class="top-actions"><div class="language-switch" role="group" aria-label="Language"><button id="lang-zh" type="button">中文</button><button id="lang-en" type="button">EN</button></div><span class="demo-pill"><i></i> LOCAL DEMO</span><button class="profile-button" data-view="profile"><span class="avatar">01</span><span>Collection</span><b id="top-card-count">0</b></button><button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button></div>
+    <div class="top-actions"><div class="language-switch" role="group" aria-label="Language"><button id="lang-zh" type="button">中文</button><button id="lang-en" type="button">EN</button></div><span class="demo-pill" id="network-pill"><i></i> LOCAL DEMO</span><button class="button button-quiet wallet-connect" id="wallet-connect" type="button">Connect Wallet</button><button class="profile-button" data-view="profile"><span class="avatar">01</span><span>Collection</span><b id="top-card-count">0</b></button><button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button></div>
   </header>
 
   <main id="app-main">
@@ -63,7 +63,7 @@
 
     <section class="view" id="view-catalog" data-view-panel="catalog">
       <div class="page-heading catalog-heading"><div><h1>Card Archive</h1></div><div class="completion-card"><div class="completion-ring" id="completion-ring"><b id="completion-percent">0%</b></div><span>Collected <b id="completion-count">0 / 75</b></span></div></div>
-      <div class="filter-bar"><div class="filter-tabs" id="catalog-filters"><button class="selected" data-rarity="all">All</button><button data-rarity="N">R</button><button data-rarity="R">SR</button><button data-rarity="SR">S</button><button data-rarity="SSR">SS</button><button data-rarity="UR">SSS</button></div><label class="search-box"><span>⌕</span><input id="catalog-search" placeholder="Search name, ID or element"></label></div>
+      <div class="filter-bar"><div class="filter-tabs" id="catalog-filters"><button class="selected" data-rarity="all">All</button><button data-rarity="R">R</button><button data-rarity="SR">SR</button><button data-rarity="S">S</button><button data-rarity="SS">SS</button><button data-rarity="SSS">SSS</button></div><label class="search-box"><span>⌕</span><input id="catalog-search" placeholder="Search name, ID or element"></label></div>
       <div class="catalog-grid" id="catalog-grid"></div>
     </section>
 
@@ -74,7 +74,7 @@
 
     <section class="view" id="view-market" data-view-panel="market">
       <div class="page-heading market-heading"><div><h1>Market</h1></div><div class="market-volume"><small>VOLUME</small><b id="market-volume">1,284.50 <i>USDT</i></b></div></div>
-      <div class="market-toolbar"><div class="filter-tabs" id="market-rarity"><button class="selected" data-rarity="all">All tiers</button><button data-rarity="N">R</button><button data-rarity="R">SR</button><button data-rarity="SR">S</button><button data-rarity="SSR">SS</button><button data-rarity="UR">SSS</button></div><select id="market-sort" aria-label="Sort by price"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><button class="button button-quiet" id="sell-card-button">＋ Sell</button></div>
+      <div class="market-toolbar"><div class="filter-tabs" id="market-rarity"><button class="selected" data-rarity="all">All tiers</button><button data-rarity="R">R</button><button data-rarity="SR">SR</button><button data-rarity="S">S</button><button data-rarity="SS">SS</button><button data-rarity="SSS">SSS</button></div><select id="market-sort" aria-label="Sort by price"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><button class="button button-quiet" id="sell-card-button">＋ Sell</button></div>
       <div class="market-grid" id="market-grid"></div>
     </section>
 
@@ -86,7 +86,7 @@
     <section class="view" id="view-profile" data-view-panel="profile">
       <div class="page-heading profile-heading"><div><h1>My Collection</h1></div><div class="profile-avatar">01</div></div>
       <div class="profile-metrics" id="profile-metrics"></div>
-      <div class="profile-columns"><div class="profile-panel"><div class="panel-heading"><h2>Sealed packs <b id="sealed-pack-count">0</b></h2></div><div id="sealed-pack-list" class="sealed-pack-list"></div><div class="panel-heading history-heading"><h2>Opening history</h2><span id="opened-pack-count">0</span></div><div id="pack-history" class="history-list"></div></div><div class="profile-panel"><div class="panel-heading"><h2>Activity</h2></div><div id="activity-history" class="history-list"></div></div></div>
+      <div class="profile-columns"><div class="profile-panel"><div class="panel-heading"><h2>Pending openings <b id="sealed-pack-count">0</b></h2></div><div id="sealed-pack-list" class="sealed-pack-list"></div><div class="panel-heading history-heading"><h2>Opening history</h2><span id="opened-pack-count">0</span></div><div id="pack-history" class="history-list"></div></div><div class="profile-panel"><div class="panel-heading"><h2>Rewards</h2><button class="button button-quiet" id="refresh-rewards">Refresh</button></div><div id="reward-summary" class="history-list"></div><div id="reward-claims" class="history-list"></div><div class="panel-heading history-heading"><h2>Invite</h2><button class="button button-quiet" id="copy-invite">Copy link</button></div><div id="invite-link" class="history-row"></div><div id="invite-stats" class="history-list"></div><div class="panel-heading history-heading"><h2>Activity</h2></div><div id="activity-history" class="history-list"></div></div></div>
       <div class="profile-actions"><button class="button button-quiet" id="reset-demo">Reset local demo</button></div>
     </section>
   </main>
@@ -95,6 +95,8 @@
   <dialog id="sell-dialog" class="sell-dialog"><button class="dialog-close" data-close-dialog aria-label="Close">×</button><h2>Sell a card</h2><label>Card<select id="sell-card-select"></select></label><label>Price<input id="sell-price" type="number" min="0.1" step="0.1" value="3.5"></label><button class="button button-gold full-button" id="confirm-listing">List</button></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer class="site-footer"><a href="./whitepaper.html">Whitepaper</a><span>BAI TCG · CRYPTO GENESIS</span><button id="footer-grant">Load demo</button></footer>
-  <script src="./tcg-v2/tcg.js?v=20261128-10000-packs-5-cards" defer></script>
+  <script src="./tcg-v2/vendor/ethers.umd.min.js" defer></script>
+  <script src="./tcg-v2/config.js?v=20261128" defer></script>
+  <script src="./tcg-v2/tcg.js?v=20261130-open-pack-abi" defer></script>
 </body>
 </html>
