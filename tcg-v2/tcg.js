@@ -273,9 +273,9 @@
     'Main navigation':'主导航','BNB CHAIN · CRYPTO GENESIS':'BNB 链 · 加密创世纪','Language':'语言','Discover':'发现','Card Packs':'卡包','Card Archive':'卡牌图鉴','Forge':'锻造','Trading Market':'交易市场','Arena':'竞技场','LOCAL DEMO':'本地演示','Collection':'卡册','Open menu':'打开菜单',
     'ORIGINAL TCG CARD SET':'原创 TCG 卡牌','Explore packs':'浏览卡包','View the archive':'查看图鉴','Cards':'卡牌','Rarity tiers':'稀有度','Pack tiers':'卡包档位','THE FIRST SIGNAL':'初始信号','CRYPTO ROOTS':'加密起源','Crypto Genesis motifs: Bitcoin, Ethereum and BNB Chain':'加密元素：比特币、以太币与 BNB Chain','Crypto':'加密','Genesis':'创世纪','GENESIS':'创世','S01 · GENESIS':'第 01 赛季 · 创世',
     'Choose a pack tier':'选择卡包档位','All':'全部','Collected':'已收集','Search name, ID or element':'搜索名称、编号或属性','3 × same card':'3 张相同卡牌','1 × next tier':'1 张高一级卡牌','Select cards':'选择卡牌','Select 3 cards':'选择 3 张卡牌','Sell':'出售','Market':'交易市场','VOLUME':'成交额','All tiers':'全部等级','Sort by price':'按价格排序','Featured':'推荐','Price: low to high':'价格从低到高','Price: high to low':'价格从高到低','My Collection':'我的卡册','My cards':'我的卡牌','Card archive':'卡牌图鉴','Team':'团队','Copy invite':'复制邀请链接','Pending openings':'待开包','Opening history':'开包记录','Activity':'动态','Reset local demo':'重置本地演示','Close':'关闭','Sell a card':'出售卡牌','Card':'卡牌','Price':'价格','List':'挂单','Whitepaper':'白皮书','Load demo':'载入演示数据',
-    'DEMO BALANCE':'演示余额','QUANTITY':'数量','Get pack':'开包','Sold out':'已售罄','Insufficient balance':'余额不足','BATCH':'批次','LEFT':'剩余','Common':'普通','Rare':'稀有','Super Rare':'超稀有','Epic':'史诗','Legendary':'传说','No cards match this search.':'没有符合条件的卡牌。','No cards':'暂无卡牌','No listings':'暂无挂单','No packs':'暂无卡包','No openings':'暂无开包记录','No activity':'暂无动态','SQUAD POWER':'队伍战力','Whitepaper':'白皮书','Opening history':'开包记录','CURRENT BATCH':'当前批次','Card designs':'卡面设计','Season packs':'赛季卡包','Card supply':'卡牌总量','Limited editions':'限量发行','Rarity tiers':'稀有等级','MAX ':'限量 ',
+    'DEMO BALANCE':'演示余额','QUANTITY':'数量','Get pack':'开包','Sold out':'已售罄','Insufficient balance':'余额不足','BATCH':'批次','LEFT':'剩余','Common':'普通','Rare':'稀有','Super Rare':'超稀有','Epic':'史诗','Legendary':'传说','No cards match this search.':'没有符合条件的卡牌。','No cards':'暂无卡牌','No listings':'暂无挂单','No packs':'暂无卡包','No openings':'暂无开包记录','No activity':'暂无动态','SQUAD POWER':'队伍战力','Whitepaper':'白皮书','Opening history':'开包记录','CURRENT BATCH':'当前批次','Limited editions':'限量发行','Rarity tiers':'稀有等级','MAX ':'限量 ',
     'Selected':'已选择','Cards':'张卡牌','Demo balance':'演示余额','Unique':'不同卡牌','card':'张卡','cards':'张卡','Open':'开启','Remove':'移除','Add to squad':'编入队伍','Select card':'选择卡牌','Squad':'队伍','Enemy':'敌方','Void Echo':'虚空回响','SQUAD POWER':'队伍战力','Battle':'开始战斗','CLEARED':'胜利','DEFEATED':'失败','Elements':'属性','Faction':'阵营','CURRENT BATCH':'当前批次','BATCH':'批次','LEFT':'剩余',
-    'GENESIS':'创世','GENESIS VAULT':'创世宝库','FIRST SPARK':'初火','FRONTIER KIT':'前线补给','STAR FORGE':'星铸','SEASON 01':'第 01 赛季','ORIGINAL CARD SET':'原创卡牌','CRYPTO GENESIS':'加密创世纪','BAI · GENESIS':'BAI · 创世','BAI TCG · CRYPTO GENESIS':'BAI TCG · 加密创世纪','CARD 018 / 075':'卡牌 018 / 075','BITCOIN':'比特币','BITCOIN · FIRE ELEMENT':'比特币 · 火属性','NOVA FORGE':'新星铸造','ETHER':'以太币','ETHEREUM':'以太坊','BNB CHAIN':'BNB Chain','FIRE ELEMENT':'火属性','GENESIS SSS':'创世 SSS','THE FIRST SIGNAL':'初始信号','Rarity':'稀有度','Legendary':'传说','JUST NOW':'刚刚','Just now':'刚刚','Buy':'购买','Sell':'出售','＋ Sell':'＋ 出售','Remove ×':'移出队伍 ×','Opening…':'开包中…','Pack opened':'卡包已开启','GENESIS PACK':'创世卡包','SEALED · SEASON 01':'已封装 · 第 01 赛季','Battle':'开始战斗','Open':'开启','Select card':'选择卡牌','Select 3 cards.':'请选择 3 张卡牌。','LOCAL DEMO':'本地演示','BNB CHAIN · CRYPTO GENESIS':'BNB 链 · 加密创世纪',
+    'GENESIS':'创世','GENESIS VAULT':'创世宝库','FIRST SPARK':'初火','FRONTIER KIT':'前线补给','STAR FORGE':'星铸','SEASON 01':'第 01 赛季','ORIGINAL CARD SET':'原创卡牌','CRYPTO GENESIS':'加密创世纪','BAI · GENESIS':'BAI · 创世','BAI TCG · CRYPTO GENESIS':'BAI TCG · 加密创世纪','BITCOIN':'比特币','BITCOIN · FIRE ELEMENT':'比特币 · 火属性','NOVA FORGE':'新星铸造','ETHER':'以太币','ETHEREUM':'以太坊','BNB CHAIN':'BNB Chain','FIRE ELEMENT':'火属性','GENESIS SSS':'创世 SSS','THE FIRST SIGNAL':'初始信号','Rarity':'稀有度','Legendary':'传说','JUST NOW':'刚刚','Just now':'刚刚','Buy':'购买','Sell':'出售','＋ Sell':'＋ 出售','Remove ×':'移出队伍 ×','Opening…':'开包中…','Pack opened':'卡包已开启','GENESIS PACK':'创世卡包','SEALED · SEASON 01':'已封装 · 第 01 赛季','Battle':'开始战斗','Open':'开启','Select card':'选择卡牌','Select 3 cards.':'请选择 3 张卡牌。','LOCAL DEMO':'本地演示','BNB CHAIN · CRYPTO GENESIS':'BNB 链 · 加密创世纪',
     'Reset demo?':'确定重置本地演示吗？','Demo loaded.':'演示数据已载入。','Reset.':'已重置。','Purchased.':'购买成功。','Listed.':'已挂单。','Sold':'已出售','No cards to sell.':'暂无可出售的卡牌。','Check card and price.':'请检查卡牌和价格。','Select 3 identical cards.':'请选择 3 张相同卡牌。','SSS is the top tier.':'SSS 已是最高等级。','Choose up to three forge materials.':'最多选择 3 张锻造材料。','Batch sold out.':'本批次已售罄。','Pack opened':'已开包','Card forge':'卡牌锻造','PVE simulation':'PVE 模拟','Demo market':'演示交易市场','Demo listing':'演示挂单','Sealed pack':'未开启卡包','Demo collection':'演示卡册'
   }));
   for (const card of CARDS) {
@@ -329,7 +329,7 @@
     try { localStorage.setItem(LANG_KEY,language); } catch {}
     document.documentElement.lang=language==='en'?'en':'zh-CN';
     document.title=language==='en'?'BAI TCG · Crypto Genesis':'BAI TCG · 加密创世纪';
-    document.querySelector('meta[name="description"]')?.setAttribute('content',language==='en'?'BAI TCG: Crypto Genesis — 75 original cards, four pack tiers, card collecting, forging, trading, and arena play.':'BAI TCG：加密创世纪，75 款原创卡牌、四档卡包、收藏、锻造、交易与竞技。');
+    document.querySelector('meta[name="description"]')?.setAttribute('content',language==='en'?'BAI TCG: Crypto Genesis — 75 original cards, four pack tiers, collecting, and on-chain trading.':'BAI TCG：加密创世纪，75 款原创卡牌、四档卡包、收藏、锻造、交易与竞技。');
     el('lang-zh')?.classList.toggle('active',language==='zh'); el('lang-en')?.classList.toggle('active',language==='en');
     el('lang-zh')?.setAttribute('aria-pressed',String(language==='zh')); el('lang-en')?.setAttribute('aria-pressed',String(language==='en'));
     render(); setWalletButton(); localizeTree();
@@ -429,7 +429,7 @@
     if(pill) pill.innerHTML=`<i></i> ${onchainEnabled()?(chainConfig.chainName||'BSC'):(language==='zh'?'本地演示':'LOCAL DEMO')}`;
   }
   async function ensureWalletNetwork(provider=getInjectedWallet()) {
-    if(!provider) throw new Error(language==='zh'?'未检测到浏览器钱包，请刷新页面或在 OKX 钱包内置浏览器打开':'No browser wallet detected. Refresh or open this page in the OKX Wallet browser.');
+    if(!provider) throw new Error(language==='zh'?'未检测到浏览器钱包，请刷新页面或在 OKX 钱包内置浏览器打开':'Wallet not detected');
     if(!onchainEnabled()) return;
     const target=Number(chainConfig.chainId), current=Number(await provider.request({method:'eth_chainId'}));
     if(current===target) return;
@@ -674,7 +674,7 @@
     if(!onchainEnabled()) { link.textContent=language==='zh'?'本地演示':'Local demo';stats.innerHTML=`<div class="team-unavailable">${language==='zh'?'演示模式不显示团队数据':'Team data is unavailable in demo mode'}</div>`;return; }
     if(!walletAddress) { link.textContent=language==='zh'?'连接钱包':'Connect wallet';stats.innerHTML=`<div class="team-unavailable">${language==='zh'?'连接钱包查看团队':'Connect wallet to view your team'}</div>`;return; }
     const url=new URL(location.href);url.searchParams.set('ref',walletAddress);link.innerHTML=`<input id="invite-url" readonly value="${escapeHtml(url.toString())}" aria-label="${language==='zh'?'邀请链接':'Invite link'}">`;
-    if(!chainConfig.apiUrl||!referralStats) {stats.innerHTML=`<div class="team-unavailable">${language==='zh'?'团队统计服务待接入':'Team indexer is not connected'}</div>`;return;}
+    if(!chainConfig.apiUrl||!referralStats) {stats.innerHTML=`<div class="team-unavailable">${language==='zh'?'暂不可用':'Unavailable'}</div>`;return;}
     const directVolume=Number(window.ethers.formatUnits(String(referralStats.directGrossRaw||'0'),quoteDecimals));
     const level2Volume=Number(window.ethers.formatUnits(String(referralStats.level2GrossRaw||'0'),quoteDecimals));
     const directMembers=referralStats.activeDirectMembers==null?'—':Number(referralStats.activeDirectMembers);
@@ -1054,7 +1054,7 @@
     const compatible = selectedValid.length === 3 && selectedValid.every(item => item.code === selectedValid[0].code);
     el('fuse-button').disabled = onchainEnabled() || !compatible;
     el('fuse-button').textContent = compatible ? 'Forge' : 'Forge';
-    el('fusion-inventory').innerHTML = onchainEnabled()?`<div class="empty-state">${language==='zh'?'合成合约尚未部署':'Fusion is not available on-chain'}</div>`:selectable.length ? selectable.map(item => `<button class="select-card ${selectedFusion.has(item.id)?'selected':''}" data-fusion-card="${item.id}">${cardMarkup(item)}</button>`).join('') : '<div class="empty-state">No cards</div>';
+    el('fusion-inventory').innerHTML = onchainEnabled()?`<div class="empty-state">${language==='zh'?'暂不可用':'Unavailable'}</div>`:selectable.length ? selectable.map(item => `<button class="select-card ${selectedFusion.has(item.id)?'selected':''}" data-fusion-card="${item.id}">${cardMarkup(item)}</button>`).join('') : '<div class="empty-state">No cards</div>';
   }
   function marketRarityOf(item) { return cardByCode.get(item.code)?.rarity || 'R'; }
   function renderMarket() {
@@ -1080,7 +1080,7 @@
   }
   function renderArena() {
     el('battle-button').disabled=onchainEnabled();
-    if(onchainEnabled()) el('battle-result').textContent=language==='zh'?'竞技合约尚未部署':'Arena contract is not deployed';
+    if(onchainEnabled()) el('battle-result').textContent=language==='zh'?'暂不可用':'Unavailable';
     state.deck = state.deck.filter(id => state.inventory.some(item => item.id === id)).slice(0,3);
     const power = deckPower();
     el('deck-power').textContent = String(power).padStart(3,'0');
@@ -1283,7 +1283,7 @@
     save(); render(); await refreshOnchainState(); toast(language==='zh'?'挂单已撤销':'Listing cancelled');
   }
   function battle() {
-    if(onchainEnabled()) { toast(language==='zh'?'竞技合约尚未部署':'Arena contract is not deployed'); return; }
+    if(onchainEnabled()) { toast(language==='zh'?'暂不可用':'Unavailable'); return; }
     if (state.deck.length < 3) { toast('Select 3 cards.'); return; }
     const cards = state.deck.map(id => cardByCode.get(state.inventory.find(item=>item.id===id).code));
     const power = deckPower();
