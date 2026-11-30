@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080b10">
-  <meta name="description" content="BAI TCG: Crypto Genesis — 75 original cards, four pack tiers, collecting, and on-chain trading.">
+  <meta name="description" content="BAI TCG: Crypto Genesis — 75 original cards, four pack tiers, card collecting, forging, trading, and arena play.">
   <title>BAI TCG · Crypto Genesis</title>
   <link rel="stylesheet" href="./tcg-v2/tcg.css">
   <link rel="stylesheet" href="./tcg-v2/pack-shop.css?v=20261130-pending-open-animation">
   <link rel="stylesheet" href="./tcg-v2/card-frame.css?v=20261127-3d">
-  <link rel="stylesheet" href="./tcg-v2/cyberpunk.css?v=20261130-full-metric-labels">
+  <link rel="stylesheet" href="./tcg-v2/cyberpunk.css?v=20261130-rarity-badge-align">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -40,7 +40,6 @@
           <article class="show-card show-card-back"><div class="show-card-frame"><small>BAI · GENESIS</small><strong>✦</strong><span>THE FIRST SIGNAL</span></div></article>
           <article class="show-card show-card-front"><div class="show-card-frame"><div class="card-topline"><small>SSS · GC-018</small><span>GENESIS</span></div><div class="character character-nova"><i></i><b>✧</b><span>✦</span></div><div class="show-card-name"><small>BITCOIN · FIRE ELEMENT</small><b>NOVA FORGE</b></div><div class="show-stats"><span>ATK <b>96</b></span><span>DEF <b>88</b></span><span>CRYPTO GENESIS</span></div></div></article>
           <div class="floating-chip chip-one">BNB CHAIN <b>01</b></div><div class="floating-chip chip-two">GENESIS <b>SSS</b></div>
-        
         </div>
       </div>
       <div class="crypto-constellation" aria-label="Crypto Genesis motifs: Bitcoin, Ethereum and BNB Chain">
@@ -86,7 +85,7 @@
     <section class="view" id="view-profile" data-view-panel="profile">
       <div class="page-heading profile-heading"><div><h1>My Collection</h1><p id="profile-wallet-address" class="profile-wallet-address"></p></div><div class="profile-avatar">01</div></div>
       <div class="profile-metrics" id="profile-metrics"></div>
-      <section class="profile-panel profile-cards-panel"><div class="panel-heading"><h2>My cards <b id="owned-card-total">0</b></h2><button class="button button-quiet" data-view="catalog">Card archive</button></div><div id="profile-card-grid" class="profile-owned-grid"></div></section>
+      <section class="profile-panel profile-cards-panel"><div class="panel-heading"><h2>My cards <b id="owned-card-total">0</b></h2><button class="button button-quiet" data-view="catalog">Card archive</button></div><div id="profile-rarity-filters" class="profile-rarity-filters" role="group" aria-label="Filter cards by rarity"></div><div id="profile-card-grid" class="profile-owned-grid"></div></section>
       <div class="profile-columns"><div class="profile-panel"><div class="panel-heading"><h2>Pending openings <b id="sealed-pack-count">0</b></h2></div><div id="sealed-pack-list" class="sealed-pack-list"></div><div class="panel-heading history-heading"><h2>Opening history</h2><span id="opened-pack-count">0</span></div><div id="pack-history" class="history-list"></div></div><div class="profile-panel"><div class="panel-heading"><h2>Team</h2><button class="button button-quiet" id="copy-invite">Copy invite</button></div><div id="invite-link" class="history-row"></div><div id="invite-stats" class="team-summary-grid"></div><div class="panel-heading history-heading"><h2>Rewards</h2><button class="button button-quiet" id="refresh-rewards">Refresh</button></div><div id="reward-summary" class="history-list"></div><div id="reward-claims" class="history-list"></div><div class="panel-heading history-heading"><h2>Activity</h2></div><div id="activity-history" class="history-list"></div></div></div>
       <div class="profile-actions"><button class="button button-quiet" id="reset-demo">Reset local demo</button></div>
     </section>
@@ -101,6 +100,6 @@
   </script>
   <script src="./tcg-v2/vendor/ethers.umd.min.js" defer></script>
   <script src="./tcg-v2/config.js?v=20261130-cards" defer></script>
-  <script src="./tcg-v2/tcg.js?v=20261130-copy-cleanup" defer></script>
+  <script src="./tcg-v2/tcg.js?v=20261130-profile-rarity-filter" defer></script>
 </body>
 </html>

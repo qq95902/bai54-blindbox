@@ -45,14 +45,13 @@ const diagnostics = (compiled.errors ?? []).filter((item) => item.severity === '
 if (diagnostics.length) throw new Error(diagnostics.map((x) => x.formattedMessage).join('\n'));
 const warnings = (compiled.errors ?? []).filter((item) => item.severity === 'warning');
 
-const server = ganache.server({
+const localChain = ganache.provider({
   logging: { quiet: true },
   chain: { chainId: 31337, hardfork: 'shanghai', allowUnlimitedContractSize: false },
   miner: { blockGasLimit: 40_000_000 },
   wallet: { totalAccounts: 8, defaultBalance: 100_000 }
 });
-await server.listen(0, '127.0.0.1');
-const provider = new BrowserProvider(server.provider);
+const provider = new BrowserProvider(localChain);
 const signers = await Promise.all(Array.from({ length: 6 }, (_, i) => provider.getSigner(i)));
 const [admin, alice, bob, carol, buyer, outsider] = signers;
 const addresses = await Promise.all(signers.map((s) => s.getAddress()));
@@ -124,11 +123,15 @@ function findGameSeed(day) {
         if (id <= 10) aliceSpecials++;
         else bobSpecials++;
       }
-      else if (id <= 10) aliceLosses++;
-      else bobLosses++;
+      else if (!won) {
+        if (id <= 10) aliceLosses++;
+        else bobLosses++;
+      }
     }
     if (wins >= 1 && specialCards === 3 && aliceSpecials > 0 && bobSpecials > 0 &&
-        aliceLosses >= 6 && bobLosses >= 6) return candidate;
+        aliceLosses >= 6 && bobLosses >= 6) {
+      return candidate;
+    }
   }
   throw new Error('Unable to find deterministic sandbox seed');
 }
@@ -242,7 +245,8 @@ try {
     else if (id <= 10) losingAlice.push(id);
     else losingBob.push(id);
   }
-  ok(winning.length > 0 && losingAlice.length >= 4 && losingBob.length >= 4, 'seed yields winners plus enough losing cards for two synthesis paths');
+  ok(winning.length > 0 && losingAlice.length >= 4 && losingBob.length >= 4,
+    'seed yields winners plus enough losing cards for two synthesis paths');
   if (winning.length) {
     const w = winning[0];
     const owner = await game.ownerOf(w);
@@ -394,6 +398,7 @@ try {
     report
   }, null, 2));
 } finally {
-  await server.close();
+  provider.destroy();
+  await localChain.disconnect();
   fs.rmSync(tempDir, { recursive: true, force: true });
 }

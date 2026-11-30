@@ -329,7 +329,7 @@
     try { localStorage.setItem(LANG_KEY,language); } catch {}
     document.documentElement.lang=language==='en'?'en':'zh-CN';
     document.title=language==='en'?'BAI TCG · Crypto Genesis':'BAI TCG · 加密创世纪';
-    document.querySelector('meta[name="description"]')?.setAttribute('content',language==='en'?'BAI TCG: Crypto Genesis — 75 original cards, four pack tiers, collecting, and on-chain trading.':'BAI TCG：加密创世纪，75 款原创卡牌、四档卡包、收藏、锻造、交易与竞技。');
+    document.querySelector('meta[name="description"]')?.setAttribute('content',language==='en'?'BAI TCG: Crypto Genesis — 75 original cards, four pack tiers, collecting, and on-chain trading.':'BAI TCG：加密创世纪，75 款原创卡牌、四档卡包、收藏与链上交易。');
     el('lang-zh')?.classList.toggle('active',language==='zh'); el('lang-en')?.classList.toggle('active',language==='en');
     el('lang-zh')?.setAttribute('aria-pressed',String(language==='zh')); el('lang-en')?.setAttribute('aria-pressed',String(language==='en'));
     render(); setWalletButton(); localizeTree();
@@ -429,7 +429,7 @@
     if(pill) pill.innerHTML=`<i></i> ${onchainEnabled()?(chainConfig.chainName||'BSC'):(language==='zh'?'本地演示':'LOCAL DEMO')}`;
   }
   async function ensureWalletNetwork(provider=getInjectedWallet()) {
-    if(!provider) throw new Error(language==='zh'?'未检测到浏览器钱包，请刷新页面或在 OKX 钱包内置浏览器打开':'Wallet not detected');
+    if(!provider) throw new Error(language==='zh'?'未检测到钱包':'Wallet not detected');
     if(!onchainEnabled()) return;
     const target=Number(chainConfig.chainId), current=Number(await provider.request({method:'eth_chainId'}));
     if(current===target) return;
@@ -811,6 +811,7 @@
   let packQuantity = 1;
   let selectedFusion = new Set();
   let catalogRarity = 'all';
+  let profileRarity = 'all';
   let marketRarity = 'all';
   let catalogQuery = '';
   let marketSort = 'featured';
@@ -1104,8 +1105,18 @@
     el('owned-card-total').textContent=String(ownedTotal);
     const rarityOrder={SSS:0,SS:1,S:2,SR:3,R:4};
     const ownedCards=[...counts.entries()].map(([code,count])=>({card:state.inventory.find(item=>item.code===code),count})).filter(item=>item.card&&cardByCode.has(item.card.code)).sort((a,b)=>(rarityOrder[cardByCode.get(a.card.code)?.rarity]??9)-(rarityOrder[cardByCode.get(b.card.code)?.rarity]??9)||a.card.code.localeCompare(b.card.code));
+    const rarityFilters=[{id:'all',grade:language==='zh'?'全部':'ALL'},...RARITIES.map(item=>({id:item.id,grade:item.grade}))];
+    el('profile-rarity-filters').innerHTML=rarityFilters.map(item=>{
+      const matching=ownedCards.filter(({card})=>item.id==='all'||cardByCode.get(card.code)?.rarity===item.id);
+      const copies=matching.reduce((sum,item)=>sum+item.count,0);
+      const designs=matching.length;
+      const countText=language==='zh'?`${copies} 张 · ${designs} 款`:`${copies} cards · ${designs} designs`;
+      const label=item.id==='all'?(language==='zh'?'全部等级':'All tiers'):`${item.grade} ${rarityName(rarityById.get(item.id))}`;
+      return `<button type="button" class="profile-rarity-chip ${profileRarity===item.id?'selected':''}" data-profile-rarity="${item.id}" aria-pressed="${profileRarity===item.id}"><span>${escapeHtml(label)}</span><b>${escapeHtml(countText)}</b></button>`;
+    }).join('');
+    const visibleCards=ownedCards.filter(({card})=>profileRarity==='all'||cardByCode.get(card.code)?.rarity===profileRarity);
     const noCardText=onchainCardsLoading?(language==='zh'?'正在从链上读取卡牌…':'Reading cards from chain…'):onchainCardsError?(language==='zh'?'卡面读取失败，请稍后刷新':'Could not load cards. Refresh and try again.'):(language==='zh'?'还没有卡牌':'No cards yet');
-    el('profile-card-grid').innerHTML=ownedCards.length?ownedCards.map(({card,count})=>`<div class="profile-owned-item">${cardMarkup(card,{count})}</div>`).join(''):`<div class="empty-state">${noCardText}</div>`;
+    el('profile-card-grid').innerHTML=visibleCards.length?visibleCards.map(({card,count})=>`<div class="profile-owned-item">${cardMarkup(card,{count})}</div>`).join(''):`<div class="empty-state">${ownedCards.length?(language==='zh'?'这个等级还没有卡牌':'No cards in this tier'):noCardText}</div>`;
     el('opened-pack-count').textContent = String(state.packHistory.length);
     el('sealed-pack-count').textContent = String(state.sealedPacks.length);
     el('sealed-pack-list').innerHTML = state.sealedPacks.length ? state.sealedPacks.slice().reverse().map(box => { const pack=PACKS.find(item=>item.id===box.packId); if(!pack)return ''; return `<article class="sealed-pack-row" style="--pack-accent:${escapeHtml(pack.color)}"><div class="sealed-pack-art" aria-label="${escapeHtml(packName(pack))}"><div class="sealed-pack-crimp"></div><div class="sealed-pack-seal"><small>BAI TCG · SEASON 01</small><b>${escapeHtml(pack.en)}</b><span>5 NFT CARDS</span></div><div class="sealed-pack-crimp sealed-pack-crimp-bottom"></div><i>✧</i></div><div class="sealed-pack-details"><small>${language==='zh'?'待开启卡包':'SEALED PACK NFT'}</small><b>${escapeHtml(packName(pack))}</b><span>#${escapeHtml(box.id.slice(-6))} <i>·</i> ${pack.count} ${language==='zh'?'张卡':'CARDS'}</span></div><div class="sealed-pack-actions"><button class="button button-gold" data-open-sealed-pack="${escapeHtml(box.id)}" ${activePack?.id===box.id?'disabled':''}>${language==='zh'?'开启卡包':'Open pack'} <span>↗</span></button>${box.onchain?`<button class="button button-quiet" data-refund-sealed-pack="${escapeHtml(box.id)}">${language==='zh'?'检查退款':'Check refund'}</button>`:''}</div></article>`; }).join('') : `<div class="empty-state">${language==='zh'?'暂无卡包':'No packs'}</div>`;
@@ -1341,6 +1352,8 @@
     if (filter) { catalogRarity=filter.dataset.rarity; document.querySelectorAll('#catalog-filters button').forEach(button=>button.classList.toggle('selected',button===filter)); renderCollection(); }
     const mfilter = event.target.closest('#market-rarity [data-rarity]');
     if (mfilter) { marketRarity=mfilter.dataset.rarity; document.querySelectorAll('#market-rarity button').forEach(button=>button.classList.toggle('selected',button===mfilter)); renderMarket(); }
+    const profileFilter = event.target.closest('#profile-rarity-filters [data-profile-rarity]');
+    if (profileFilter) { profileRarity=profileFilter.dataset.profileRarity; renderProfile(); }
     if (event.target.closest('#grant-demo, #footer-grant')) addDemoResources();
     if (event.target.closest('#fuse-button')) fuseCards();
     if (event.target.closest('#sell-card-button')) showSellDialog();
