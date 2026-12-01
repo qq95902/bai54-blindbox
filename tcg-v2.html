@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="./tcg-v2/tcg.css">
   <link rel="stylesheet" href="./tcg-v2/pack-shop.css?v=20261130-pending-open-animation">
   <link rel="stylesheet" href="./tcg-v2/card-frame.css?v=20261127-3d">
-  <link rel="stylesheet" href="./tcg-v2/cyberpunk.css?v=20261130-rarity-badge-align">
+  <link rel="stylesheet" href="./tcg-v2/cyberpunk.css?v=20261201-card-marquee-v3">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -42,6 +42,10 @@
           <div class="floating-chip chip-one">BNB CHAIN <b>01</b></div><div class="floating-chip chip-two">GENESIS <b>SSS</b></div>
         </div>
       </div>
+      <section class="opening-broadcast" id="opening-broadcast" hidden aria-label="Recent on-chain card openings">
+        <div class="opening-broadcast-label"><span class="opening-live-dot"></span><b id="opening-broadcast-title">开卡播报</b><small>LIVE ON-CHAIN PULLS</small></div>
+        <div class="opening-broadcast-window" aria-live="off"><div class="opening-broadcast-track" id="opening-broadcast-track"></div></div>
+      </section>
       <div class="crypto-constellation" aria-label="Crypto Genesis motifs: Bitcoin, Ethereum and BNB Chain">
         <div class="crypto-constellation-title"><span>CRYPTO ROOTS</span><i></i><small>BTC · ETH · BNB</small></div>
         <div class="crypto-asset crypto-btc"><span class="crypto-coin-mark">₿</span><span><b>BITCOIN</b><small>BTC</small></span></div>
@@ -91,15 +95,13 @@
     </section>
   </main>
 
+  <dialog id="card-preview-dialog" class="card-preview-dialog" aria-label="Card preview"><button class="dialog-close" data-close-dialog aria-label="Close">×</button><div id="card-preview-content"></div></dialog>
   <dialog id="pack-dialog" class="pack-dialog"><button class="dialog-close" data-close-dialog aria-label="Close">×</button><div id="pack-animation" class="pack-animation" aria-live="polite"><div class="pack-opening-light" aria-hidden="true"></div><div class="pack-visual"><i></i><b>BAI</b><span id="pack-animation-tier">GENESIS PACK</span><small>SEALED · SEASON 01</small></div><div class="pack-opening-shards" aria-hidden="true"><i>✦</i><i>✧</i><i>◇</i><i>✧</i></div><p id="pack-animation-label">Opening…</p></div><div id="pack-results" class="pack-results" hidden><h2 id="result-title">Pack opened</h2><div id="result-cards" class="result-card-grid"></div><div class="result-actions"><button class="button button-quiet" data-close-dialog>Close</button><button class="button button-gold" data-view="profile">Collection</button></div></div></dialog>
   <dialog id="sell-dialog" class="sell-dialog"><button class="dialog-close" data-close-dialog aria-label="Close">×</button><h2>Sell a card</h2><label>Card<select id="sell-card-select"></select></label><label>Price<input id="sell-price" type="number" min="0.1" step="0.1" value="3.5"></label><button class="button button-gold full-button" id="confirm-listing">List</button></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer class="site-footer"><a href="./whitepaper.html">Whitepaper</a><span>BAI TCG · CRYPTO GENESIS</span><button id="footer-grant">Load demo</button></footer>
-  <script>
-    window.BAI_TCG_CONFIG = window.BAI_TCG_CONFIG || Object.freeze({chainId:97,chainName:'BNB Smart Chain Testnet',rpcUrl:'https://bsc-testnet-dataseed.bnbchain.org',explorerUrl:'https://testnet.bscscan.com',apiUrl:'',quoteToken:'0xdB6e83f45987ec85029c8530BD7f38C8117F0D47',cards:'0x7400cA87b36aC3C794D0461407d5EAebee416c25',cardsDeploymentBlock:145565316,market:'0xf675B2c7D013fC15303335727a5E9731b6e39725',marketDeploymentBlock:145568874,packSale:'0x089B2d547c7278d172bD9F397aA17A164987a097',packNFT:'0x6c35d23baac5c6289c0b4D2F6c9ad195BCA14D5F',token:'0xAA488659eea14aC40551E0eA5c67d65214f053b7',vault:'0x1EB827CdF1D2AF2a28FC13515c566196D819a043'});
-  </script>
   <script src="./tcg-v2/vendor/ethers.umd.min.js" defer></script>
-  <script src="./tcg-v2/config.js?v=20261130-cards" defer></script>
-  <script src="./tcg-v2/tcg.js?v=20261130-profile-rarity-filter" defer></script>
+  <script src="./tcg-v2/config.js?v=20261201-release-check-v1" defer></script>
+  <script src="./tcg-v2/tcg.js?v=20261201-config-single-source-v1" defer></script>
 </body>
 </html>

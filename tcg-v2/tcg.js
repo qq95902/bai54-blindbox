@@ -335,21 +335,21 @@
     render(); setWalletButton(); localizeTree();
   }
   const el = id => document.getElementById(id);
-  const chainConfig = window.BAI_TCG_CONFIG || Object.freeze({
-    chainId:97, chainName:'BNB Smart Chain Testnet', rpcUrl:'https://bsc-testnet-dataseed.bnbchain.org', explorerUrl:'https://testnet.bscscan.com', apiUrl:'',
-    quoteToken:'0xdB6e83f45987ec85029c8530BD7f38C8117F0D47', cards:'0x7400cA87b36aC3C794D0461407d5EAebee416c25', cardsDeploymentBlock:145565316,
-    market:'0xf675B2c7D013fC15303335727a5E9731b6e39725', marketDeploymentBlock:145568874, packSale:'0x089B2d547c7278d172bD9F397aA17A164987a097', packNFT:'0x6c35d23baac5c6289c0b4D2F6c9ad195BCA14D5F',
-    token:'0xAA488659eea14aC40551E0eA5c67d65214f053b7', vault:'0x1EB827CdF1D2AF2a28FC13515c566196D819a043'
-  });
+  const chainConfig = window.BAI_TCG_CONFIG || Object.freeze({chainId:null,chainName:'Local Demo',rpcUrls:[],explorerUrl:'',apiUrl:''});
+  const saleControlEnabled = chainConfig.saleControlEnabled === true;
   const zeroAddress = '0x0000000000000000000000000000000000000000';
   const packAbi = [
     'function buyPacks(uint8 tier,uint8 quantity,address inviter) returns (uint256 requestId)',
+    'function saleEnabled() view returns (bool)',
+    'function saleController() view returns (address)',
+    'function setSaleEnabled(bool enabled)',
     'function packPrice(uint256 tier) view returns (uint256)',
     'function packsRemaining(uint256 tier) view returns (uint16)',
     'function currentCardOdds(uint8 tier) view returns (uint256[5])',
     'function remainingRarity(uint8 tier,uint8 rarity) view returns (uint16)',
     'function inviterOf(address buyer) view returns (address)',
     'function requestTime(uint256 requestId) view returns (uint64)',
+    'function requestPaid(uint256 requestId) view returns (uint256)',
     'function requestBuyer(uint256 requestId) view returns (address)',
     'function requestTier(uint256 requestId) view returns (uint8)',
     'function requestFulfilled(uint256 requestId) view returns (bool)',
@@ -362,13 +362,18 @@
     'function packReward(uint8 tier) view returns (uint256)',
     'function refundExpired(uint256 requestId)',
     'event PackPurchased(address indexed buyer,uint256 indexed requestId,uint8 tier,uint8 quantity,uint256 totalPaid,address inviter)',
-    'event PackOpened(address indexed buyer,uint256 indexed requestId,uint8 packIndex,uint256[5] tokenIds)'
+    'event PackOpened(address indexed buyer,uint256 indexed requestId,uint8 packIndex,uint256[5] tokenIds)',
+    'event PackRefunded(address indexed buyer,uint256 indexed requestId,uint8 tier,uint8 quantity,uint256 amount)'
   ];
   const packNftAbi = [
     'function ownerOf(uint256 tokenId) view returns (address)',
+    'function nextPackId() view returns (uint256)',
+    'function requestOfPack(uint256 tokenId) view returns (uint256)',
+    'function tierOfPack(uint256 tokenId) view returns (uint8)',
     'function transferable(uint256 tokenId) view returns (bool)',
     'event PackMinted(address indexed buyer,uint256 indexed requestId,uint256 indexed packId,uint8 tier)',
-    'event Transfer(address indexed from,address indexed to,uint256 indexed tokenId)'
+    'event Transfer(address indexed from,address indexed to,uint256 indexed tokenId)',
+    'event PackConsumed(uint256 indexed requestId,uint256 indexed packId,address indexed opener)'
   ];
   const cardAbi = [
     'function balanceOf(address owner) view returns (uint256)',
@@ -378,7 +383,9 @@
     'function codeOfToken(uint256 tokenId) view returns (uint8)',
     'function editionOfToken(uint256 tokenId) view returns (uint16)',
     'function editionCapOfCode(uint8 code) view returns (uint16)',
+    'function nextTokenId() view returns (uint256)',
     'function rarityOfCode(uint8 code) view returns (uint8)',
+    'event CardMinted(address indexed to,uint256 indexed tokenId,uint8 indexed code,uint8 rarity,uint16 edition,uint16 cap)',
     'function getPastEligibleWeight(address,uint64,uint8) view returns (uint64)',
     'function getPastTotalWeight(uint64,uint8) view returns (uint64)'
   ];
@@ -394,13 +401,16 @@
   const rewardsAbi = [
     'function claimable(uint64 dayId,address rewardToken,address account) view returns(uint256)',
     'function claim(uint64 dayId,address rewardToken) returns(uint256)',
+    'function claimCardAllocation(uint256 tokenId) returns(uint256)',
+    'function cardRewardClaimedForToken(uint256 tokenId) view returns(bool)',
+    'function cardRewardPerNFT() view returns(uint256)',
     'function baiToken() view returns(address)',
     'function quoteToken() view returns(address)'
   ];
   const quoteAbi = ['function decimals() view returns(uint8)','function balanceOf(address) view returns(uint256)','function allowance(address,address) view returns(uint256)','function approve(address,uint256) returns(bool)'];
   const configuredAddress = value => Boolean(window.ethers?.isAddress(value) && value !== zeroAddress);
   const onchainEnabled = () => ['quoteToken','cards','market','packSale','packNFT','token','vault'].every(key=>configuredAddress(chainConfig[key]));
-  let walletProvider = null, publicProvider = null, walletSigner = null, walletAddress = '', walletChainId = null, onchainOwnedCount = null, onchainCardsLoading = false, onchainCardsError = false, packContract = null, packNftContract = null, cardContract = null, quoteContract = null;
+  let walletProvider = null, publicProvider = null, readRpcFallbacks = [], readRpcProviders = [], readRpcIndex = 0, walletSigner = null, walletAddress = '', walletChainId = null, onchainOwnedCount = null, onchainCardsLoading = false, onchainCardsError = false, packContract = null, packNftContract = null, cardContract = null, quoteContract = null, packReader = null, packNftReader = null, cardReader = null, marketReader = null, quoteReader = null;
   const announcedWallets = [];
   const observedWalletProviders = new WeakSet();
   function getInjectedWallet() {
@@ -414,12 +424,164 @@
       || null;
   }
   let quoteDecimals = 18, onchainRemaining = null, onchainRarityRemaining = null, onchainOdds = null, onchainPrices = null;
-  let saleStateStatus = 'loading', saleStateError = '';
-  const readSaleCall = (label, read) => Promise.resolve().then(read).catch(error => {
-    const detail=error?.shortMessage||error?.reason||error?.message||String(error);
-    throw new Error(`${label}: ${detail}`);
-  });
+  let saleStateStatus = 'loading', saleStateError = '', onchainSaleEnabled = false, saleControllerAddress = '';
+  function bindReadProvider(provider,index=readRpcProviders.indexOf(provider)) {
+    if(!provider) return;
+    publicProvider=provider;
+    if(index>=0) { readRpcIndex=index; readRpcFallbacks=readRpcProviders.filter((_,i)=>i!==index); }
+    packReader=new window.ethers.Contract(chainConfig.packSale,packAbi,provider);
+    packNftReader=new window.ethers.Contract(chainConfig.packNFT,packNftAbi,provider);
+    cardReader=new window.ethers.Contract(chainConfig.cards,cardAbi,provider);
+    marketReader=new window.ethers.Contract(chainConfig.market,marketAbi,provider);
+    quoteReader=new window.ethers.Contract(chainConfig.quoteToken,quoteAbi,provider);
+  }
+  let readCallsInFlight=0, readCallWaiters=[];
+  const withReadTimeout = (promise, label, timeoutMs=9000) => Promise.race([
+    promise,
+    new Promise((_,reject)=>setTimeout(()=>reject(new Error(`${label}: read timed out after ${timeoutMs}ms`)),timeoutMs))
+  ]);
+  async function acquireReadSlot() { if(readCallsInFlight>=4) await new Promise(resolve=>readCallWaiters.push(resolve)); readCallsInFlight++; }
+  function releaseReadSlot() { readCallsInFlight--; readCallWaiters.shift()?.(); }
+  const readSaleCall = async(label,read) => {
+    await acquireReadSlot();
+    try {
+      let lastError;
+      const maxAttempts=Math.max(1,readRpcProviders.length);
+      for(let attempt=0;attempt<maxAttempts;attempt++) {
+        try { return await read(); }
+        catch(error) {
+          lastError=error;
+          const message=String(error?.shortMessage||error?.reason||error?.message||error).toLowerCase();
+          const retryable=/retry limit|rate.?limit|too many|429|network|timeout|fetch|502|503|504|missing response|server error|exceeded maximum/.test(message);
+          if(!retryable||attempt+1>=maxAttempts||!readRpcProviders.length) break;
+          const nextIndex=(readRpcIndex+1)%readRpcProviders.length;
+          bindReadProvider(readRpcProviders[nextIndex],nextIndex);
+          await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)));
+        }
+      }
+      const detail=lastError?.shortMessage||lastError?.reason||lastError?.message||String(lastError);
+      throw new Error(`${label}: ${detail}`);
+    } finally { releaseReadSlot(); }
+  };
+  async function readBlockNumber() {
+    let lastError;
+    const sources=[...readRpcProviders];
+    if(walletProvider&&!sources.includes(walletProvider)) sources.push(walletProvider);
+    for(let attempt=0;attempt<Math.max(1,sources.length);attempt++) {
+      try { return await withReadTimeout(publicProvider.getBlockNumber(),`RPC ${readRpcIndex+1}`,9000); }
+      catch(error) {
+        lastError=error;
+        if(!sources.length||attempt+1>=sources.length) break;
+        const nextIndex=(readRpcIndex+1)%readRpcProviders.length;
+        const nextProvider=sources[(attempt+1)%sources.length];
+        bindReadProvider(nextProvider,readRpcProviders.indexOf(nextProvider));
+      }
+    }
+    throw lastError||new Error('No working read-only RPC provider');
+  }
   let rewardContract = null, rewardRows = [], referralStats = null;
+  let marketScanStatus='idle', marketScanError='', marketVolumeAvailable=!onchainEnabled(), profileActivityStatus='idle', profileActivityError='', profileActivityPromise=null;
+  let openingBroadcasts=[], openingBroadcastStatus='idle', openingBroadcastPromise=null, openingBroadcastLastBlock=0;
+  async function queryFilterChunks(contract, filter, startBlock, endBlock, chunkSize=20000) {
+    const result=[];
+    async function queryRange(from,to) {
+      let error=null;
+      const providers=[...readRpcProviders];
+      if(walletProvider&&!providers.includes(walletProvider)) providers.push(walletProvider);
+      const sources=[contract,...providers.filter(provider=>provider!==publicProvider).map(provider=>contract.connect(provider))];
+      const reasonOf=caught=>{
+        let extra='';
+        try { extra=JSON.stringify({code:caught?.code,info:caught?.info,cause:caught?.cause?.message}); } catch {}
+        return `${caught?.shortMessage||''} ${caught?.message||''} ${extra}`.toLowerCase();
+      };
+      const canRetry=message=>/rate.?limit|too many|query returned|response size|more than|429|-32005|block range|limit exceeded|missing response|could not coalesce|unknown error|server error|timeout|network|connection|fetch|retry limit|request failed/.test(message);
+      const canSplit=message=>/rate.?limit|too many|query returned|response size|more than|429|-32005|block range|limit exceeded|missing response|could not coalesce|unknown error|server error/.test(message);
+      for(const source of sources) {
+        for(let attempt=0;attempt<2;attempt++) {
+          try { result.push(...await withReadTimeout(source.queryFilter(filter,from,to),`Event query ${from}-${to}`,9000)); return; }
+          catch(caught) {
+            error=caught;
+            const message=reasonOf(caught);
+            if(!canRetry(message)) break;
+            if(attempt<2) await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)));
+          }
+        }
+      }
+      const finalMessage=reasonOf(error||new Error('Unknown queryFilter error'));
+      if(canSplit(finalMessage)&&to-from>8) {
+        const middle=Math.floor((from+to)/2);
+        await queryRange(from,middle);
+        await queryRange(middle+1,to);
+        return;
+      }
+      throw error||new Error(`Could not read event blocks ${from}-${to}`);
+    }
+    const ranges=[];
+    for(let from=startBlock;from<=endBlock;from+=chunkSize) ranges.push([from,Math.min(from+chunkSize-1,endBlock)]);
+    for(let index=0;index<ranges.length;index+=3) await Promise.all(ranges.slice(index,index+3).map(([from,to])=>queryRange(from,to)));
+    return result;
+  }
+  function renderOpeningBroadcast() {
+    const root=el('opening-broadcast'), track=el('opening-broadcast-track');
+    if(!root||!track) return;
+    if(!onchainEnabled()) { root.hidden=true; return; }
+    const title=el('opening-broadcast-title');
+    title.textContent=language==='zh'?'开卡播报':'OPENING FEED';
+    root.setAttribute('aria-label',language==='zh'?'最近的链上开卡记录':'Recent on-chain card openings');
+    const cards=openingBroadcasts.flatMap(opening=>opening.cards.map(card=>({buyer:opening.buyer,card})));
+    const entries=cards.map(item=>{
+      const address=`${item.buyer.slice(0,6)}…${item.buyer.slice(-4)}`;
+      const source=language==='zh'?'开包':'PACK OPENED';
+      return `<article class="opening-broadcast-card"><div class="opening-broadcast-card-source"><span class="opening-live-dot"></span><span>${source}</span><b>${escapeHtml(address)}</b><small>#${escapeHtml(item.card.assetId)}</small></div>${cardMarkup(item.card)}</article>`;
+    }).join('');
+    if(!entries) {
+      track.classList.add('is-empty');
+      const message=openingBroadcastStatus==='loading'?(language==='zh'?'正在同步链上开包…':'Syncing on-chain openings…'):openingBroadcastStatus==='error'?(language==='zh'?'链上播报暂不可用':'On-chain feed unavailable'):(language==='zh'?'等待链上开包记录':'Waiting for on-chain openings');
+      track.innerHTML=`<div class="opening-broadcast-empty">${escapeHtml(message)}</div>`;
+      root.hidden=false;
+      return;
+    }
+    track.classList.remove('is-empty');
+    const copies=Math.max(1,Math.ceil((window.innerWidth+228)/(cards.length*246)));
+    const sequence=entries.repeat(copies);
+    track.innerHTML=`<div class="opening-broadcast-group">${sequence}</div><div class="opening-broadcast-group" aria-hidden="true">${sequence}</div>`;
+    root.hidden=false;
+  }
+  async function loadOpeningBroadcast(force=false) {
+    if(!onchainEnabled()||!publicProvider||!packContract||!cardContract) return;
+    if(openingBroadcastPromise) return openingBroadcastPromise;
+    if(!force&&openingBroadcastStatus==='ready') return;
+    openingBroadcastStatus='loading'; renderOpeningBroadcast();
+    openingBroadcastPromise=(async()=>{
+      const latest=await readBlockNumber();
+      const deployment=Number(chainConfig.packSaleDeploymentBlock||0);
+      const from=openingBroadcastLastBlock?openingBroadcastLastBlock+1:Math.max(deployment,latest-25000);
+      if(!deployment||from>latest) { openingBroadcastStatus='ready'; return; }
+      const packSource=packReader||packContract, cardSource=cardReader||cardContract;
+      const opens=await queryFilterChunks(packSource,packSource.filters.PackOpened(),from,latest);
+      if(!opens.length) { openingBroadcastLastBlock=latest; openingBroadcastStatus='ready'; return; }
+      const minted=await queryFilterChunks(cardSource,cardSource.filters.CardMinted(),from,latest);
+      const cardsByToken=new Map(minted.map(event=>[String(event.args.tokenId),event]));
+      const fresh=opens.map(event=>{
+        const tokenIds=Array.from(event.args.tokenIds||[],String);
+        const cards=tokenIds.map(tokenId=>{
+          const mint=cardsByToken.get(tokenId);
+          const card=mint&&cardByCode.get(`GC-${String(Number(mint.args.code)).padStart(3,'0')}`);
+          return card?{...card,assetId:tokenId,editionNumber:Number(mint.args.edition),editionSupply:Number(mint.args.cap)}:null;
+        }).filter(Boolean);
+        if(cards.length!==5) return null;
+        return {id:`${event.transactionHash}:${event.index??event.logIndex??0}`,buyer:String(event.args.buyer),cards,blockNumber:Number(event.blockNumber),transactionIndex:Number(event.transactionIndex||0)};
+      }).filter(Boolean);
+      const recentIds=new Set(openingBroadcasts.map(item=>item.id));
+      openingBroadcasts=[...fresh.filter(item=>!recentIds.has(item.id)),...openingBroadcasts].sort((a,b)=>b.blockNumber-a.blockNumber||b.transactionIndex-a.transactionIndex).slice(0,4);
+      openingBroadcastLastBlock=latest;
+      openingBroadcastStatus='ready';
+    })().catch(error=>{
+      openingBroadcastStatus='error';
+      console.warn('On-chain opening feed unavailable',error);
+    }).finally(()=>{openingBroadcastPromise=null;renderOpeningBroadcast();});
+    return openingBroadcastPromise;
+  }
   function setWalletButton() {
     const button=el('wallet-connect'); if(!button) return;
     button.textContent=walletAddress?`${walletAddress.slice(0,6)}…${walletAddress.slice(-4)}`:(language==='zh'?'连接钱包':'Connect Wallet');
@@ -437,7 +599,7 @@
     try { await provider.request({method:'wallet_switchEthereumChain',params:[{chainId}]}); }
     catch(error) {
       if(error.code!==4902) throw error;
-      await provider.request({method:'wallet_addEthereumChain',params:[{chainId,chainName:chainConfig.chainName||`BSC ${target}`,nativeCurrency:{name:target===56?'BNB':'tBNB',symbol:target===56?'BNB':'tBNB',decimals:18},rpcUrls:chainConfig.rpcUrl?[chainConfig.rpcUrl]:[],blockExplorerUrls:chainConfig.explorerUrl?[chainConfig.explorerUrl]:[]}]});
+      await provider.request({method:'wallet_addEthereumChain',params:[{chainId,chainName:chainConfig.chainName||`BSC ${target}`,nativeCurrency:{name:target===56?'BNB':'tBNB',symbol:target===56?'BNB':'tBNB',decimals:18},rpcUrls:chainConfig.rpcUrls||(chainConfig.rpcUrl?[chainConfig.rpcUrl]:[]),blockExplorerUrls:chainConfig.explorerUrl?[chainConfig.explorerUrl]:[]}]});
     }
   }
   async function refreshOnchainState() {
@@ -449,92 +611,107 @@
     packContract=new window.ethers.Contract(chainConfig.packSale,packAbi,walletSigner);
     packNftContract=new window.ethers.Contract(chainConfig.packNFT,packNftAbi,walletProvider);
     cardContract=new window.ethers.Contract(chainConfig.cards,cardAbi,walletProvider);
+    if(publicProvider) bindReadProvider(publicProvider);
+    else {
+      packReader=new window.ethers.Contract(chainConfig.packSale,packAbi,walletProvider);
+      packNftReader=new window.ethers.Contract(chainConfig.packNFT,packNftAbi,walletProvider);
+      cardReader=new window.ethers.Contract(chainConfig.cards,cardAbi,walletProvider);
+      marketReader=new window.ethers.Contract(chainConfig.market,marketAbi,walletProvider);
+      quoteReader=new window.ethers.Contract(chainConfig.quoteToken,quoteAbi,walletProvider);
+    }
     quoteContract=new window.ethers.Contract(chainConfig.quoteToken,quoteAbi,walletSigner);
     marketContract=new window.ethers.Contract(chainConfig.market,marketAbi,walletSigner);
     rewardContract=new window.ethers.Contract(chainConfig.vault,rewardsAbi,walletSigner);
-    quoteDecimals=Number(await readSaleCall('USDT decimals',()=>quoteContract.decimals()));
+    quoteDecimals=Number(await readSaleCall('USDT decimals',()=>quoteReader.decimals()));
     const tierIndexes=[0,1,2,3];
-    [state.usdt,onchainOwnedCount,onchainRemaining,onchainOdds,onchainRarityRemaining,onchainPrices]=await Promise.all([
-      readSaleCall('USDT balance',()=>quoteContract.balanceOf(walletAddress)).then(value=>Number(window.ethers.formatUnits(value,quoteDecimals))),
-      readSaleCall('Card balance',()=>cardContract.balanceOf(walletAddress)).then(Number),
-      Promise.all(tierIndexes.map(tier=>readSaleCall(`PackSale packsRemaining(${tier})`,()=>packContract.packsRemaining(tier)).then(Number))),
-      Promise.all(tierIndexes.map(tier=>readSaleCall(`PackSale currentCardOdds(${tier})`,()=>packContract.currentCardOdds(tier)))),
-      Promise.all(tierIndexes.map(tier=>Promise.all([0,1,2,3,4].map(rarity=>readSaleCall(`PackSale remainingRarity(${tier},${rarity})`,()=>packContract.remainingRarity(tier,rarity)).then(Number))))),
-      Promise.all(tierIndexes.map(tier=>readSaleCall(`PackSale packPrice(${tier})`,()=>packContract.packPrice(tier)).then(value=>Number(window.ethers.formatUnits(value,quoteDecimals)))))
+    [state.usdt,onchainOwnedCount,onchainRemaining,onchainOdds,onchainRarityRemaining,onchainPrices,onchainSaleEnabled,saleControllerAddress]=await Promise.all([
+      readSaleCall('USDT balance',()=>quoteReader.balanceOf(walletAddress)).then(value=>Number(window.ethers.formatUnits(value,quoteDecimals))),
+      readSaleCall('Card balance',()=>cardReader.balanceOf(walletAddress)).then(Number),
+      Promise.all(tierIndexes.map(tier=>readSaleCall(`PackSale packsRemaining(${tier})`,()=>packReader.packsRemaining(tier)).then(Number))),
+      Promise.all(tierIndexes.map(tier=>readSaleCall(`PackSale currentCardOdds(${tier})`,()=>packReader.currentCardOdds(tier)))),
+      Promise.all(tierIndexes.map(tier=>Promise.all([0,1,2,3,4].map(rarity=>readSaleCall(`PackSale remainingRarity(${tier},${rarity})`,()=>packReader.remainingRarity(tier,rarity)).then(Number))))),
+      Promise.all(tierIndexes.map(tier=>readSaleCall(`PackSale packPrice(${tier})`,()=>packReader.packPrice(tier)).then(value=>Number(window.ethers.formatUnits(value,quoteDecimals))))),
+      saleControlEnabled?readSaleCall('PackSale saleEnabled',()=>packReader.saleEnabled()):Promise.resolve(true),
+      saleControlEnabled?readSaleCall('PackSale saleController',()=>packReader.saleController()):Promise.resolve('')
     ]);
     saleStateStatus='ready'; saleStateError='';
     state.sealedPacks=state.sealedPacks.filter(item=>item.onchain&&item.owner?.toLowerCase()===walletAddress.toLowerCase());
     save(); setWalletButton(); render();
     if(chainConfig.apiUrl) await syncIndexedWallet();
-    else await syncOwnedCardsFromChain();
+    else { await syncOwnedCardsFromChain(); await syncOnchainProfileActivity(); }
   }
   async function loadPublicSaleState() {
     if(!onchainEnabled()||!chainConfig.rpcUrl) return;
     saleStateStatus='loading'; saleStateError=''; renderShop();
     try {
-      publicProvider=new window.ethers.JsonRpcProvider(chainConfig.rpcUrl,Number(chainConfig.chainId));
-      const network=await publicProvider.getNetwork();
-      if(Number(network.chainId)!==Number(chainConfig.chainId)) throw new Error('Read-only RPC chain ID mismatch');
+      const rpcUrls=chainConfig.rpcUrls?.length?chainConfig.rpcUrls:[chainConfig.rpcUrl];
+      const injected=getInjectedWallet();
+      const injectedReadProvider=injected?new window.ethers.BrowserProvider(injected):null;
+      readRpcProviders=[...rpcUrls.map(url=>new window.ethers.JsonRpcProvider(url,Number(chainConfig.chainId),{batchMaxCount:1})),...(injectedReadProvider?[injectedReadProvider]:[])];
+      readRpcIndex=0;
+      let rpcReady=false, rpcError=null;
+      for(let index=0;index<readRpcProviders.length;index++) {
+        try {
+          bindReadProvider(readRpcProviders[index],index);
+          const network=await publicProvider.getNetwork();
+          if(Number(network.chainId)!==Number(chainConfig.chainId)) throw new Error('Read-only RPC chain ID mismatch');
+          quoteDecimals=Number(await quoteReader.decimals());
+          rpcReady=true; break;
+        } catch(error) { rpcError=error; }
+      }
+      if(!rpcReady) throw rpcError||new Error('No working read-only RPC provider');
       packContract=new window.ethers.Contract(chainConfig.packSale,packAbi,publicProvider);
       packNftContract=new window.ethers.Contract(chainConfig.packNFT,packNftAbi,publicProvider);
       cardContract=new window.ethers.Contract(chainConfig.cards,cardAbi,publicProvider);
       marketContract=new window.ethers.Contract(chainConfig.market,marketAbi,publicProvider);
       quoteContract=new window.ethers.Contract(chainConfig.quoteToken,quoteAbi,publicProvider);
-      quoteDecimals=Number(await readSaleCall('USDT decimals',()=>quoteContract.decimals()));
       const tiers=[0,1,2,3];
-      [onchainRemaining,onchainOdds,onchainRarityRemaining,onchainPrices]=await Promise.all([
-        Promise.all(tiers.map(tier=>readSaleCall(`PackSale packsRemaining(${tier})`,()=>packContract.packsRemaining(tier)).then(Number))),
-        Promise.all(tiers.map(tier=>readSaleCall(`PackSale currentCardOdds(${tier})`,()=>packContract.currentCardOdds(tier)))),
-        Promise.all(tiers.map(tier=>Promise.all([0,1,2,3,4].map(rarity=>readSaleCall(`PackSale remainingRarity(${tier},${rarity})`,()=>packContract.remainingRarity(tier,rarity)).then(Number))))),
-        Promise.all(tiers.map(tier=>readSaleCall(`PackSale packPrice(${tier})`,()=>packContract.packPrice(tier)).then(value=>Number(window.ethers.formatUnits(value,quoteDecimals)))))
+      [onchainRemaining,onchainOdds,onchainRarityRemaining,onchainPrices,onchainSaleEnabled,saleControllerAddress]=await Promise.all([
+        Promise.all(tiers.map(tier=>readSaleCall(`PackSale packsRemaining(${tier})`,()=>packReader.packsRemaining(tier)).then(Number))),
+        Promise.all(tiers.map(tier=>readSaleCall(`PackSale currentCardOdds(${tier})`,()=>packReader.currentCardOdds(tier)))),
+        Promise.all(tiers.map(tier=>Promise.all([0,1,2,3,4].map(rarity=>readSaleCall(`PackSale remainingRarity(${tier},${rarity})`,()=>packReader.remainingRarity(tier,rarity)).then(Number))))),
+        Promise.all(tiers.map(tier=>readSaleCall(`PackSale packPrice(${tier})`,()=>packReader.packPrice(tier)).then(value=>Number(window.ethers.formatUnits(value,quoteDecimals))))),
+        saleControlEnabled?readSaleCall('PackSale saleEnabled',()=>packReader.saleEnabled()):Promise.resolve(true),
+        saleControlEnabled?readSaleCall('PackSale saleController',()=>packReader.saleController()):Promise.resolve('')
       ]);
       saleStateStatus='ready'; saleStateError='';
       renderShop();
+      loadOpeningBroadcast();
       await syncOnchainMarketFromChain();
     } catch(error) { saleStateStatus='error'; saleStateError=error?.message||String(error); console.warn('Read-only BSC state unavailable',error); renderShop(); }
   }
   let marketSyncPromise = null;
-  async function syncOnchainMarketFromChain() {
+  async function syncOnchainMarketFromChain(force=false) {
     if(!onchainEnabled()||!publicProvider||!marketContract||!cardContract) return;
+    // Keep the successful full-history scan in memory while users navigate.
+    // Replaying every market event on each tab visit quickly hits public RPC limits.
+    if(!force&&marketScanStatus==='ready') return;
     if(marketSyncPromise) return marketSyncPromise;
     marketSyncPromise=(async()=>{
-      const startBlock=Number(chainConfig.marketDeploymentBlock||0);
-      if(!startBlock) return;
-      const endBlock=await publicProvider.getBlockNumber();
-      const events=[];
-      for(let from=startBlock;from<=endBlock;from+=2500) {
-        const to=Math.min(from+2499,endBlock);
-        const chunk=await Promise.all([
-          marketContract.queryFilter(marketContract.filters.Listed(),from,to),
-          marketContract.queryFilter(marketContract.filters.ListingCancelled(),from,to),
-          marketContract.queryFilter(marketContract.filters.Sold(),from,to)
-        ]);
-        events.push(...chunk.flat());
+      const marketSource=marketReader||marketContract, cardsSource=cardReader||cardContract;
+      marketScanStatus='loading'; marketScanError=''; renderMarket();
+      const nextTokenId=Number(await readSaleCall('Cards nextTokenId',()=>cardsSource.nextTokenId()));
+      const tokenIds=Array.from({length:Math.max(0,nextTokenId-1)},(_,index)=>String(index+1));
+      const ownedByMarket=[];
+      for(let index=0;index<tokenIds.length;index+=32) {
+        const batch=tokenIds.slice(index,index+32);
+        const owners=await Promise.all(batch.map(tokenId=>readSaleCall(`Cards ownerOf(${tokenId})`,()=>cardsSource.ownerOf(tokenId))));
+        owners.forEach((owner,offset)=>{if(owner.toLowerCase()===chainConfig.market.toLowerCase()) ownedByMarket.push(batch[offset]);});
       }
-      events.sort((a,b)=>a.blockNumber-b.blockNumber||a.index-b.index);
-      const active=new Map(); let volume=0n;
-      for(const event of events) {
-        const tokenId=String(event.args.tokenId);
-        if(event.fragment.name==='Listed') active.set(tokenId,{seller:event.args.seller,price:event.args.price});
-        else if(event.fragment.name==='Sold') { active.delete(tokenId); volume+=BigInt(event.args.price); }
-        else active.delete(tokenId);
-      }
-      const listings=await Promise.all([...active].map(async([tokenId,item])=>{
-        const [isActive,owner,code,price]=await Promise.all([
-          marketContract.listings(tokenId).then(value=>value.active),
-          cardContract.ownerOf(tokenId),
-          cardContract.codeOfToken(tokenId),
-          marketContract.listings(tokenId).then(value=>value.price)
+      const listings=await Promise.all(ownedByMarket.map(async tokenId=>{
+        const [item,code]=await Promise.all([
+          readSaleCall(`Marketplace listings(${tokenId})`,()=>marketSource.listings(tokenId)),
+          readSaleCall(`Cards codeOfToken(${tokenId})`,()=>cardsSource.codeOfToken(tokenId))
         ]);
-        if(!isActive||owner.toLowerCase()!==chainConfig.market.toLowerCase()) return null;
+        if(!item.active) return null;
         const codeName=`GC-${String(Number(code)).padStart(3,'0')}`;
         if(!cardByCode.has(codeName)) return null;
-        return {id:tokenId,tokenId,code:codeName,price:Number(window.ethers.formatUnits(price,quoteDecimals)),priceRaw:String(price),seller:item.seller,listed:language==='zh'?'链上挂单':'On-chain',onchain:true};
+        return {id:tokenId,tokenId,code:codeName,price:Number(window.ethers.formatUnits(item.price,quoteDecimals)),priceRaw:String(item.price),seller:item.seller,listed:language==='zh'?'链上挂单':'On-chain',onchain:true};
       }));
       state.market=listings.filter(Boolean);
-      state.marketVolume=Number(window.ethers.formatUnits(volume,quoteDecimals));
-      save(); renderMarket();
-    })().catch(error=>{console.warn('Direct market scan failed',error);}).finally(()=>{marketSyncPromise=null;});
+      marketVolumeAvailable=false;
+      marketScanStatus='ready'; marketScanError=''; save(); renderMarket();
+    })().catch(error=>{marketScanStatus='error';marketScanError=error?.info?.error?.message||error?.error?.message||error?.cause?.message||error?.info?.payload?.error?.message||error?.shortMessage||error?.message||String(error);console.warn('Direct market scan failed',marketScanError);renderMarket();}).finally(()=>{marketSyncPromise=null;});
     return marketSyncPromise;
   }
   async function connectWallet() {
@@ -551,36 +728,26 @@
   }
   let marketContract = null;
   async function syncOwnedCardsFromChain() {
-    if(!cardContract||!walletProvider||!walletAddress) return;
+    if(!cardContract||!publicProvider||!walletAddress) return;
+    const cardsSource=cardReader||cardContract;
     const ownerAddress=walletAddress.toLowerCase();
-    const startBlock=Number(chainConfig.cardsDeploymentBlock||0);
-    if(!startBlock) { onchainCardsError=true; renderProfile(); return; }
     onchainCardsLoading=true; onchainCardsError=false; renderProfile();
     try {
-      const endBlock=await walletProvider.getBlockNumber();
-      const incoming=cardContract.filters.Transfer(null,ownerAddress);
-      const outgoing=cardContract.filters.Transfer(ownerAddress,null);
-      const eventsByLog=new Map();
-      for(let from=startBlock;from<=endBlock;from+=2500) {
-        const to=Math.min(from+2499,endBlock);
-        const [received,sent]=await Promise.all([
-          cardContract.queryFilter(incoming,from,to),
-          cardContract.queryFilter(outgoing,from,to)
-        ]);
-        for(const event of [...received,...sent]) eventsByLog.set(`${event.transactionHash}:${event.index}`,event);
+      const nextTokenId=Number(await readSaleCall('Cards nextTokenId',()=>cardsSource.nextTokenId()));
+      const tokenIds=Array.from({length:Math.max(0,nextTokenId-1)},(_,index)=>String(index+1));
+      const owned=[];
+      for(let index=0;index<tokenIds.length;index+=32) {
+        const batch=tokenIds.slice(index,index+32);
+        const owners=await Promise.all(batch.map(tokenId=>readSaleCall(`Cards ownerOf(${tokenId})`,()=>cardsSource.ownerOf(tokenId))));
+        owners.forEach((owner,offset)=>{if(owner.toLowerCase()===ownerAddress) owned.push(batch[offset]);});
       }
-      const owned=new Map();
-      const ordered=[...eventsByLog.values()].sort((a,b)=>a.blockNumber-b.blockNumber||a.index-b.index);
-      for(const event of ordered) {
-        const from=String(event.args.from).toLowerCase(),to=String(event.args.to).toLowerCase(),id=String(event.args.tokenId);
-        if(to===ownerAddress) owned.set(id,true);
-        if(from===ownerAddress&&from!==to) owned.delete(id);
-      }
-      const items=await Promise.all([...owned.keys()].map(async tokenId=>{
+      const items=await Promise.all(owned.map(async tokenId=>{
         const [codeNumber,edition,owner]=await Promise.all([
-          cardContract.codeOfToken(tokenId),cardContract.editionOfToken(tokenId),cardContract.ownerOf(tokenId)
+          readSaleCall(`Cards codeOfToken(${tokenId})`,()=>cardsSource.codeOfToken(tokenId)),
+          readSaleCall(`Cards editionOfToken(${tokenId})`,()=>cardsSource.editionOfToken(tokenId)),
+          readSaleCall(`Cards ownerOf(${tokenId})`,()=>cardsSource.ownerOf(tokenId))
         ]);
-        const cap=await cardContract.editionCapOfCode(Number(codeNumber));
+        const cap=await readSaleCall(`Cards editionCapOfCode(${codeNumber})`,()=>cardsSource.editionCapOfCode(Number(codeNumber)));
         return {tokenId,codeNumber:Number(codeNumber),edition:Number(edition),cap:Number(cap),owner};
       }));
       if(walletAddress.toLowerCase()===ownerAddress) state.inventory=items.filter(item=>item.owner.toLowerCase()===ownerAddress).map(item=>createOwnedCard(`GC-${String(item.codeNumber).padStart(3,'0')}`,{assetId:item.tokenId,editionNumber:item.edition,editionSupply:item.cap})).filter(item=>cardByCode.has(item.code));
@@ -590,6 +757,69 @@
     } finally {
       if(walletAddress.toLowerCase()===ownerAddress) { onchainCardsLoading=false; save(); render(); }
     }
+  }
+  async function syncOnchainProfileActivity() {
+    if(profileActivityPromise) return profileActivityPromise;
+    if(!walletAddress||!packContract||!packNftContract||!publicProvider) return;
+    const packsSource=packReader||packContract, packNftSource=packNftReader||packNftContract;
+    const owner=walletAddress.toLowerCase();
+    profileActivityStatus='loading'; profileActivityError=''; renderProfile();
+    profileActivityPromise=(async()=>{
+      const start=Number(chainConfig.packSaleDeploymentBlock||0), packStart=Number(chainConfig.packNFTDeploymentBlock||0);
+      if(!start||!packStart) throw new Error('Pack deployment blocks are missing');
+      const nextPackId=Number(await readSaleCall('PackNFT nextPackId',()=>packNftSource.nextPackId()));
+      const packIds=Array.from({length:Math.max(0,nextPackId-1)},(_,index)=>String(index+1));
+      const ownedPacks=[];
+      for(let index=0;index<packIds.length;index+=32) {
+        const batch=packIds.slice(index,index+32);
+        const owners=await Promise.all(batch.map(async packId=>{try{return await readSaleCall(`PackNFT ownerOf(${packId})`,()=>packNftSource.ownerOf(packId));}catch{return null;}}));
+        owners.forEach((packOwner,offset)=>{if(packOwner?.toLowerCase()===owner) ownedPacks.push(batch[offset]);});
+      }
+      const pending=await Promise.all(ownedPacks.map(async packId=>{
+        const [requestId,tier,fulfilled,paid]=await Promise.all([
+          readSaleCall(`PackNFT requestOfPack(${packId})`,()=>packNftSource.requestOfPack(packId)),
+          readSaleCall(`PackNFT tierOfPack(${packId})`,()=>packNftSource.tierOfPack(packId)),
+          readSaleCall(`PackSale requestFulfilled(${packId})`,()=>packsSource.requestFulfilled(packNftSource.requestOfPack(packId))),
+          readSaleCall(`PackSale requestPaid(${packId})`,()=>packsSource.requestPaid(packNftSource.requestOfPack(packId)))
+        ]);
+        const pack=PACKS[Number(tier)]||PACKS[0];
+        return {id:`chain-${requestId}`,requestId:String(requestId),packId:pack.id,price:Number(window.ethers.formatUnits(paid,quoteDecimals)),owner:walletAddress,onchain:true,fulfilled:Boolean(fulfilled),opened:false};
+      }));
+      state.sealedPacks=pending;
+      save(); renderProfile();
+      const end=await readBlockNumber();
+      const packEvents=await queryFilterChunks(packsSource,[['PackPurchased','PackOpened','PackRefunded']],start,end);
+      const purchases=packEvents.filter(event=>event.fragment.name==='PackPurchased'&&String(event.args.buyer).toLowerCase()===owner);
+      const opens=packEvents.filter(event=>event.fragment.name==='PackOpened'&&String(event.args.buyer).toLowerCase()===owner);
+      const refunds=packEvents.filter(event=>event.fragment.name==='PackRefunded'&&String(event.args.buyer).toLowerCase()===owner);
+      const consumed=await queryFilterChunks(packNftSource,packNftSource.filters.PackConsumed(null,null,owner),packStart,end);
+      const refunded=new Set(refunds.map(event=>String(event.args.requestId)));
+      const purchasesById=new Map(purchases.map(event=>[String(event.args.requestId),event]));
+      const opensById=new Map();
+      for(const event of opens) opensById.set(String(event.args.requestId),(opensById.get(String(event.args.requestId))||0)+1);
+      const consumedById=new Map(consumed.map(event=>[String(event.args.requestId),event]));
+      const activity=[...consumedById.entries()].map(([requestId,event])=>{
+        const purchase=purchasesById.get(requestId);
+        if(!purchase||refunded.has(requestId)) return null;
+        const tier=Number(purchase.args.tier), pack=PACKS[tier]||PACKS[0];
+        const packs=opensById.get(requestId)||1;
+        return {requestId,name:pack.en,packs,count:pack.count*packs,price:Number(window.ethers.formatUnits(purchase.args.totalPaid,quoteDecimals))*packs/Number(purchase.args.quantity||1),at:`Block ${event.blockNumber}`,blockNumber:event.blockNumber};
+      }).filter(Boolean);
+      state.packHistory=activity.sort((a,b)=>b.blockNumber-a.blockNumber);
+      const consumedIds=new Set(consumed.map(event=>String(event.args.requestId)));
+      // PackPurchased.inviter is not indexed, so the team view is derived from the same chain events.
+      const allPurchases=packEvents.filter(event=>event.fragment.name==='PackPurchased');
+      const allRefunds=packEvents.filter(event=>event.fragment.name==='PackRefunded');
+      const allRefunded=new Set(allRefunds.map(event=>String(event.args.requestId)));
+      const valid=allPurchases.filter(event=>!allRefunded.has(String(event.args.requestId)));
+      const direct= new Set(valid.filter(event=>String(event.args.inviter).toLowerCase()===owner).map(event=>String(event.args.buyer).toLowerCase()));
+      const level2= new Set(valid.filter(event=>direct.has(String(event.args.inviter).toLowerCase())).map(event=>String(event.args.buyer).toLowerCase()));
+      const directRows=valid.filter(event=>String(event.args.inviter).toLowerCase()===owner);
+      const level2Rows=valid.filter(event=>direct.has(String(event.args.inviter).toLowerCase()));
+      referralStats={activeDirectMembers:direct.size,activeLevel2Members:level2.size,directInvitePurchases:directRows.length,level2InvitePurchases:level2Rows.length,directGrossRaw:directRows.reduce((sum,event)=>sum+BigInt(event.args.totalPaid),0n).toString(),level2GrossRaw:level2Rows.reduce((sum,event)=>sum+BigInt(event.args.totalPaid),0n).toString()};
+      profileActivityStatus='ready'; profileActivityError=''; save(); renderProfile();
+    })().catch(error=>{profileActivityStatus='error';profileActivityError=error?.shortMessage||error?.message||String(error);console.warn('On-chain profile activity scan failed',error);renderProfile();}).finally(()=>{profileActivityPromise=null;});
+    return profileActivityPromise;
   }
   async function syncIndexedWallet() {
     const base=String(chainConfig.apiUrl||'').replace(/\/$/,'');
@@ -674,7 +904,7 @@
     if(!onchainEnabled()) { link.textContent=language==='zh'?'本地演示':'Local demo';stats.innerHTML=`<div class="team-unavailable">${language==='zh'?'演示模式不显示团队数据':'Team data is unavailable in demo mode'}</div>`;return; }
     if(!walletAddress) { link.textContent=language==='zh'?'连接钱包':'Connect wallet';stats.innerHTML=`<div class="team-unavailable">${language==='zh'?'连接钱包查看团队':'Connect wallet to view your team'}</div>`;return; }
     const url=new URL(location.href);url.searchParams.set('ref',walletAddress);link.innerHTML=`<input id="invite-url" readonly value="${escapeHtml(url.toString())}" aria-label="${language==='zh'?'邀请链接':'Invite link'}">`;
-    if(!chainConfig.apiUrl||!referralStats) {stats.innerHTML=`<div class="team-unavailable">${language==='zh'?'暂不可用':'Unavailable'}</div>`;return;}
+    if(!referralStats) {stats.innerHTML=`<div class="team-unavailable">${profileActivityStatus==='loading'?(language==='zh'?'正在读取团队数据…':'Loading team data…'):profileActivityStatus==='error'?(language==='zh'?'团队数据读取失败':'Could not load team data'):(language==='zh'?'正在读取团队数据…':'Loading team data…')} ${profileActivityStatus==='error'?'<button class="text-button" data-retry-profile-activity>'+(language==='zh'?'重试':'Retry')+'</button>':''}</div>`;return;}
     const directVolume=Number(window.ethers.formatUnits(String(referralStats.directGrossRaw||'0'),quoteDecimals));
     const level2Volume=Number(window.ethers.formatUnits(String(referralStats.level2GrossRaw||'0'),quoteDecimals));
     const directMembers=referralStats.activeDirectMembers==null?'—':Number(referralStats.activeDirectMembers);
@@ -700,6 +930,7 @@
   }
   async function buyOnchainPack(packId) {
     if(!walletAddress||!packContract||!quoteContract) { toast(language==='zh'?'请先连接钱包':'Connect a wallet first'); return; }
+    if(saleControlEnabled&&!(await packContract.saleEnabled())) { toast(language==='zh'?'卡包销售尚未开放':'Pack sales are not open yet'); return; }
     if(!(await packContract.packRewardsFunded())) { toast(language==='zh'?'卡包奖励尚未注入':'Pack rewards are not funded yet'); return; }
     const tier=PACKS.findIndex(item=>item.id===packId);
     if(tier<0) return;
@@ -722,7 +953,7 @@
     const box=state.sealedPacks.find(item=>item.id===boxId);
     if(!box?.onchain||!packContract) return false;
     if(activePack) return false;
-    if(typeof packContract.openPack!=='function') throw new Error(language==='zh'?'页面脚本版本过旧，请强制刷新后再开包':'This page has an outdated script. Hard refresh before opening.');
+    if(typeof packContract.openPack!=='function') throw new Error(language==='zh'?'开包功能暂不可用':'Pack opening is unavailable.');
     const packTokenId=await packContract.requestPackTokenId(box.requestId);
     if(!packNftContract||(await packNftContract.ownerOf(packTokenId)).toLowerCase()!==walletAddress.toLowerCase()) { toast(language==='zh'?'当前钱包不是卡包持有人':'This wallet does not own the pack'); return true; }
     if(!(await packContract.requestFulfilled(box.requestId))) { toast(language==='zh'?'可验证随机数尚未返回':'Verifiable randomness is still pending'); return true; }
@@ -800,7 +1031,7 @@
     packRevealTimer=setTimeout(()=>{
       packRevealTimer=null;if(!el('pack-dialog').open)return;
       el('pack-animation').hidden=true;el('result-title').textContent=language==='zh'?`${cards.length} 张链上NFT卡牌`:`${cards.length} on-chain NFT cards`;
-      el('result-cards').innerHTML=cards.map((card,index)=>`<div class="result-card-item" style="--reveal-order:${index}">${cardMarkup(card)}</div>`).join('');
+      el('result-cards').innerHTML=cards.map((card,index)=>`<div class="result-card-item" style="--reveal-order:${index}">${cardPreviewButtonMarkup(card)}</div>`).join('');
       el('pack-results').hidden=false;
     },2050);
   }
@@ -967,6 +1198,36 @@
       <div class="tcg-card-stats"><span>ATK <b>${base.atk}</b></span><span>DEF <b>${base.def}</b></span></div></div>
       ${ownedCount ? `<span class="owned-count">×${ownedCount}</span>` : ''}<span class="sr-only">${escapeHtml(rarityGrade(base.rarity))} · ${escapeHtml(rarityName(rarity) || base.rarity)} · ${escapeHtml(skillName)}: ${escapeHtml(skillDescription)}</span></article>`;
   }
+  function cardPreviewButtonMarkup(card, options = {}) {
+    const title=cardTitle(cardByCode.get(card.code) || card);
+    return `<button type="button" class="catalog-preview-button" data-preview-card="${escapeHtml(card.code)}" aria-label="${escapeHtml(language==='zh'?`放大查看${title}详情`:`Preview ${title}`)}">${cardMarkup(card,options)}</button>`;
+  }
+  function showCardPreview(code) {
+    const card=cardByCode.get(code);
+    if(!card) return;
+    const ownedAssets=state.inventory.filter(item=>item.code===code&&item.assetId).sort((a,b)=>/^\d+$/.test(a.assetId)&&/^\d+$/.test(b.assetId)?(BigInt(a.assetId)<BigInt(b.assetId)?-1:1):String(a.assetId).localeCompare(String(b.assetId)));
+    const owned=ownedAssets[0];
+    const rarity=rarityById.get(card.rarity);
+    const ids=ownedAssets.length?ownedAssets.map(item=>`<span class="card-preview-token" ${item.assetState==='On-chain NFT'?`data-card-allocation-token="${escapeHtml(item.assetId)}"`:''}>${item.assetState==='On-chain NFT'?'#':(language==='zh'?'演示编号 ':'Demo #')}${escapeHtml(item.assetId)} ${item.editionNumber?`<small>ED. ${String(item.editionNumber).padStart(3,'0')} / ${String(item.editionSupply || EDITION_SUPPLY_BY_CODE[code] || 0).padStart(3,'0')}</small>`:''}${item.assetState==='On-chain NFT'?`<button class="card-allocation-claim" data-claim-card-allocation="${escapeHtml(item.assetId)}" type="button">${language==='zh'?'检查领取状态':'Check claim'}</button>`:''}</span>`).join(''):(language==='zh'?'未持有链上 NFT':'No on-chain NFT owned');
+    el('card-preview-content').innerHTML=`<div class="card-preview-layout">${cardMarkup(owned || card,{count:inventoryCounts().get(code)})}<section class="card-preview-details"><h2>${escapeHtml(cardTitle(card))}</h2><dl><div><dt>${language==='zh'?'卡牌款式编号':'Design ID'}</dt><dd>${escapeHtml(card.code)}</dd></div><div><dt>${language==='zh'?'NFT Token ID · 该款版次':'NFT Token ID · Edition'}</dt><dd class="card-preview-token-list">${ids}</dd></div><div><dt>${language==='zh'?'稀有度':'Rarity'}</dt><dd>${escapeHtml(rarityGrade(card.rarity))} · ${escapeHtml(rarityName(rarity) || card.rarity)}</dd></div><div><dt>${language==='zh'?'属性':'Element'}</dt><dd>${escapeHtml(elementTitle(card.element))}</dd></div><div><dt>ATK / DEF</dt><dd>${card.atk} / ${card.def}</dd></div></dl></section></div>`;
+    el('card-preview-dialog').showModal();
+    refreshCardAllocationButtons();
+  }
+  async function refreshCardAllocationButtons() {
+    const buttons=[...document.querySelectorAll('[data-claim-card-allocation]')];
+    if(!buttons.length) return;
+    for(const button of buttons) {
+      const tokenId=button.dataset.claimCardAllocation;
+      button.disabled=true;
+      if(!walletAddress||!rewardContract||!cardReader) { button.textContent=language==='zh'?'连接钱包后领取':'Connect wallet to claim'; continue; }
+      try {
+        const [claimed,owner,amount]=await Promise.all([rewardContract.cardRewardClaimedForToken(tokenId),cardReader.ownerOf(tokenId),rewardContract.cardRewardPerNFT()]);
+        if(claimed) button.textContent=language==='zh'?'已领取':'Claimed';
+        else if(owner.toLowerCase()!==walletAddress.toLowerCase()) button.textContent=language==='zh'?'当前钱包非持有人':'Not current owner';
+        else { button.textContent=`${language==='zh'?'领取':'Claim'} ${window.ethers.formatUnits(amount,18)} BAI`; button.disabled=false; }
+      } catch(error) { button.textContent=language==='zh'?'领取状态读取失败':'Claim status unavailable'; }
+    }
+  }
   function inventoryCounts() {
     const counts = new Map();
     for (const owned of state.inventory) counts.set(owned.code, (counts.get(owned.code) || 0) + 1);
@@ -984,7 +1245,7 @@
     document.querySelector('.main-nav').classList.remove('open');
     window.scrollTo({top:0,behavior:'smooth'});
     render();
-    if(view==='market') syncOnchainMarketFromChain();
+    if(view==='market'&&(marketScanStatus==='idle'||marketScanStatus==='error')) syncOnchainMarketFromChain();
   }
   function closeOpenDialogs() {
     document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
@@ -1008,9 +1269,11 @@
     const connected=!onchainMode||Boolean(walletAddress&&walletProvider&&walletChainId===Number(chainConfig.chainId));
     const stateUnavailable=onchainMode&&saleStateStatus!=='ready';
     const errorLabel=saleStateError.split(':')[0];
-    const note = stateUnavailable ? (saleStateStatus==='wrong-network'?(language==='zh'?'请切换到 BNB 智能链测试网':'Switch to BNB Smart Chain Testnet'):(language==='zh'?`链上读取失败${errorLabel?`：${errorLabel}`:''}`:`On-chain read failed${errorLabel?`: ${errorLabel}`:''}`)) : !stockAvailable ? (language==='zh'?'已售罄':'Sold out') : !connected ? (language==='zh'?'请连接目标网络的钱包':'Connect a wallet on the target network') : !affordable ? (language==='zh'?'余额不足':'Insufficient balance') : '';
+    const saleClosed=onchainMode&&saleControlEnabled&&saleStateStatus==='ready'&&!onchainSaleEnabled;
+    const note = stateUnavailable ? (saleStateStatus==='wrong-network'?(language==='zh'?'请切换到 BNB 智能链测试网':'Switch to BNB Smart Chain Testnet'):(language==='zh'?`链上读取失败${errorLabel?`：${errorLabel}`:''}`:`On-chain read failed${errorLabel?`: ${errorLabel}`:''}`)) : saleClosed ? (language==='zh'?'卡包销售尚未开放':'Pack sales are not open yet') : !stockAvailable ? (language==='zh'?'已售罄':'Sold out') : !connected ? (language==='zh'?'请连接目标网络的钱包':'Connect a wallet on the target network') : !affordable ? (language==='zh'?'余额不足':'Insufficient balance') : '';
     const balanceLabel=onchainMode?(language==='zh'?'钱包余额':'WALLET BALANCE'):(language==='zh'?'演示余额':'DEMO BALANCE');
-    return `<div class="pack-order-controls"><div class="pack-balance-box"><small>${balanceLabel}</small><b>${formatMoney(state.usdt)} <i>USDT</i></b></div><div class="pack-quantity-box"><span>${language==='zh'?'数量':'QUANTITY'}</span><div class="quantity-stepper"><button data-pack-step="-1" aria-label="${language==='zh'?'减少卡包数量':'Decrease pack quantity'}" ${packQuantity<=1||onchainMode?'disabled':''}>−</button><b id="pack-quantity">${packQuantity}</b><button data-pack-step="1" aria-label="${language==='zh'?'增加卡包数量':'Increase pack quantity'}" ${packQuantity>=maxQuantity||onchainMode?'disabled':''}>＋</button></div></div></div><button class="pack-open-button" data-mint-selected-pack ${!stateUnavailable&&affordable&&stockAvailable&&connected?'':'disabled'}><span class="pack-open-icon">◆</span><span>${language==='zh'?'开包':'Get pack'}</span><b>${formatMoney(total)} <small>USDT</small></b></button>${note?`<p class="pack-order-note">${note}${stateUnavailable?` <button type="button" class="inline-retry" data-refresh-sale-state>${language==='zh'?'重试':'Retry'}</button>`:''}</p>`:''}`;
+    const isController=Boolean(saleControlEnabled&&walletAddress&&saleControllerAddress&&walletAddress.toLowerCase()===saleControllerAddress.toLowerCase());
+    return `<div class="pack-order-controls"><div class="pack-balance-box"><small>${balanceLabel}</small><b>${formatMoney(state.usdt)} <i>USDT</i></b></div><div class="pack-quantity-box"><span>${language==='zh'?'数量':'QUANTITY'}</span><div class="quantity-stepper"><button data-pack-step="-1" aria-label="${language==='zh'?'减少卡包数量':'Decrease pack quantity'}" ${packQuantity<=1||onchainMode?'disabled':''}>−</button><b id="pack-quantity">${packQuantity}</b><button data-pack-step="1" aria-label="${language==='zh'?'增加卡包数量':'Increase pack quantity'}" ${packQuantity>=maxQuantity||onchainMode?'disabled':''}>＋</button></div></div></div><button class="pack-open-button" data-mint-selected-pack ${!stateUnavailable&&!saleClosed&&affordable&&stockAvailable&&connected?'':'disabled'}><span class="pack-open-icon">◆</span><span>${language==='zh'?'开包':'Get pack'}</span><b>${formatMoney(total)} <small>USDT</small></b></button>${isController?`<button class="button button-quiet sale-control" data-sale-toggle="${onchainSaleEnabled?'false':'true'}">${onchainSaleEnabled?(language==='zh'?'关闭销售':'Close sales'):(language==='zh'?'开放销售':'Open sales')}</button>`:''}${note?`<p class="pack-order-note">${note}${stateUnavailable?` <button type="button" class="inline-retry" data-refresh-sale-state>${language==='zh'?'重试':'Retry'}</button>`:''}</p>`:''}`;
   }
   function renderOdds() {
     const pack = PACKS.find(item=>item.id===selectedPackId) || PACKS[0];
@@ -1035,7 +1298,7 @@
     el('completion-ring').style.setProperty('--progress', `${pct}%`);
     let cards = CARDS.filter(card => catalogRarity === 'all' || card.rarity === catalogRarity);
     if (catalogQuery) cards = cards.filter(card => `${card.name} ${card.en} ${card.code} ${elementTitle(card.element)} ${factionTitle(card.faction)} ${cardTitle(card)} ${(CARD_COPY[card.code] || []).join(' ')} ${CARD_CRYPTO_MOTIF[card.code] || ''}`.toLowerCase().includes(catalogQuery.toLowerCase()));
-    el('catalog-grid').innerHTML = cards.length ? cards.map(card => cardMarkup(card,{count:counts.get(card.code)})).join('') : '<div class="empty-state">No cards match this search.</div>';
+    el('catalog-grid').innerHTML = cards.length ? cards.map(card => cardPreviewButtonMarkup(card,{count:counts.get(card.code)})).join('') : '<div class="empty-state">No cards match this search.</div>';
     const featured = ['GC-074','GC-075','GC-071','GC-072','GC-068','GC-065'].map(code => cardByCode.get(code));
     el('featured-cards').innerHTML = featured.map(card => cardMarkup(card,{count:counts.get(card.code)})).join('');
   }
@@ -1062,15 +1325,15 @@
     let listings = state.market.filter(item => marketRarity === 'all' || marketRarityOf(item) === marketRarity);
     if (marketSort === 'low') listings = listings.sort((a,b) => a.price-b.price);
     if (marketSort === 'high') listings = listings.sort((a,b) => b.price-a.price);
-    el('market-grid').innerHTML = listings.length ? listings.map(item => {
+    el('market-grid').innerHTML = marketScanStatus==='loading'&&!listings.length ? `<div class="empty-state">${language==='zh'?'正在读取链上挂单…':'Loading on-chain listings…'}</div>` : marketScanStatus==='error'&&!listings.length ? `<div class="empty-state market-error">${language==='zh'?'市场读取失败，请重试':'Could not load the market. Retry.'} <button class="text-button" data-retry-market>${language==='zh'?'重试':'Retry'}</button></div>` : listings.length ? listings.map(item => {
       const card = cardByCode.get(item.code);
       const ownListing = item.seller === 'You · Local demo listing' || Boolean(walletAddress&&item.seller?.toLowerCase()===walletAddress.toLowerCase());
       const action = ownListing
         ? `<button data-market-cancel="${escapeHtml(item.id)}">${language==='zh'?'撤下挂单':'Cancel listing'}</button>`
         : `<button data-market-buy="${escapeHtml(item.id)}">${language==='zh'?'购买':'Buy'}</button>`;
       return `<article class="market-item">${cardMarkup(card)}<div class="market-item-info"><div><span>${escapeHtml(item.seller)}</span><small>${escapeHtml(language==='zh'&&item.listed==='Just now'?'刚刚':item.listed || 'Just now')}</small></div><div class="market-item-tag">${escapeHtml(rarityGrade(card.rarity))} · ${escapeHtml(elementTitle(card.element))}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b>${formatMoney(item.price)} <small>USDT</small></b></div>${action}</div></article>`;
-    }).join('') : '<div class="empty-state">No listings</div>';
-    el('market-volume').innerHTML = `${formatMoney(state.marketVolume)} <i>USDT</i>`;
+    }).join('') : `<div class="empty-state">${language==='zh'?'暂无挂单':'No listings'}</div>`;
+    el('market-volume').innerHTML = marketVolumeAvailable ? `${formatMoney(state.marketVolume)} <i>USDT</i>` : '—';
   }
   function deckPower() {
     return state.deck.reduce((sum,id) => {
@@ -1116,17 +1379,17 @@
     }).join('');
     const visibleCards=ownedCards.filter(({card})=>profileRarity==='all'||cardByCode.get(card.code)?.rarity===profileRarity);
     const noCardText=onchainCardsLoading?(language==='zh'?'正在从链上读取卡牌…':'Reading cards from chain…'):onchainCardsError?(language==='zh'?'卡面读取失败，请稍后刷新':'Could not load cards. Refresh and try again.'):(language==='zh'?'还没有卡牌':'No cards yet');
-    el('profile-card-grid').innerHTML=visibleCards.length?visibleCards.map(({card,count})=>`<div class="profile-owned-item">${cardMarkup(card,{count})}</div>`).join(''):`<div class="empty-state">${ownedCards.length?(language==='zh'?'这个等级还没有卡牌':'No cards in this tier'):noCardText}</div>`;
+    el('profile-card-grid').innerHTML=visibleCards.length?visibleCards.map(({card,count})=>`<div class="profile-owned-item">${cardPreviewButtonMarkup(card,{count})}</div>`).join(''):`<div class="empty-state">${ownedCards.length?(language==='zh'?'这个等级还没有卡牌':'No cards in this tier'):noCardText}</div>`;
     el('opened-pack-count').textContent = String(state.packHistory.length);
     el('sealed-pack-count').textContent = String(state.sealedPacks.length);
     el('sealed-pack-list').innerHTML = state.sealedPacks.length ? state.sealedPacks.slice().reverse().map(box => { const pack=PACKS.find(item=>item.id===box.packId); if(!pack)return ''; return `<article class="sealed-pack-row" style="--pack-accent:${escapeHtml(pack.color)}"><div class="sealed-pack-art" aria-label="${escapeHtml(packName(pack))}"><div class="sealed-pack-crimp"></div><div class="sealed-pack-seal"><small>BAI TCG · SEASON 01</small><b>${escapeHtml(pack.en)}</b><span>5 NFT CARDS</span></div><div class="sealed-pack-crimp sealed-pack-crimp-bottom"></div><i>✧</i></div><div class="sealed-pack-details"><small>${language==='zh'?'待开启卡包':'SEALED PACK NFT'}</small><b>${escapeHtml(packName(pack))}</b><span>#${escapeHtml(box.id.slice(-6))} <i>·</i> ${pack.count} ${language==='zh'?'张卡':'CARDS'}</span></div><div class="sealed-pack-actions"><button class="button button-gold" data-open-sealed-pack="${escapeHtml(box.id)}" ${activePack?.id===box.id?'disabled':''}>${language==='zh'?'开启卡包':'Open pack'} <span>↗</span></button>${box.onchain?`<button class="button button-quiet" data-refund-sealed-pack="${escapeHtml(box.id)}">${language==='zh'?'检查退款':'Check refund'}</button>`:''}</div></article>`; }).join('') : `<div class="empty-state">${language==='zh'?'暂无卡包':'No packs'}</div>`;
-    el('pack-history').innerHTML = state.packHistory.length ? state.packHistory.slice(0,10).map(item => { const pack=PACKS.find(value=>value.en.toLowerCase()===String(item.name).toLowerCase()); return `<div class="history-row"><span>${escapeHtml(pack?packName(pack):item.name)} ×${item.packs || 1} · ${item.count} ${language==='zh'?'张卡牌':item.count===1?'card':'cards'} · ${item.at}</span><b>-${formatMoney(item.price)} USDT</b></div>`; }).join('') : '<div class="empty-state">No openings</div>';
+    el('pack-history').innerHTML = state.packHistory.length ? state.packHistory.slice(0,10).map(item => { const pack=PACKS.find(value=>value.en.toLowerCase()===String(item.name).toLowerCase()); return `<div class="history-row"><span>${escapeHtml(pack?packName(pack):item.name)} ×${item.packs || 1} · ${item.count} ${language==='zh'?'张卡牌':item.count===1?'card':'cards'} · ${item.at}</span><b>-${formatMoney(item.price)} USDT</b></div>`; }).join('') : profileActivityStatus==='loading'?`<div class="empty-state">${language==='zh'?'正在读取开包记录…':'Loading opening history…'}</div>`:profileActivityStatus==='error'?`<div class="empty-state">${language==='zh'?'开包记录读取失败':'Could not load opening history'} <button class="text-button" data-retry-profile-activity>${language==='zh'?'重试':'Retry'}</button></div>`:`<div class="empty-state">${language==='zh'?'暂无开包记录':'No openings'}</div>`;
     el('activity-history').innerHTML = state.activity.length ? state.activity.slice(0,12).map(item => `<div class="history-row"><span>${escapeHtml(item.text)}</span><b>${escapeHtml(item.at)}</b></div>`).join('') : '<div class="empty-state">No activity</div>';
     renderRewards();
   }
   function render() {
     el('top-card-count').textContent = onchainEnabled()&&walletAddress&&onchainOwnedCount!==null?onchainOwnedCount:state.inventory.length;
-    renderShop(); renderCollection(); renderFusion(); renderMarket(); renderArena(); renderProfile();
+    renderOpeningBroadcast(); renderShop(); renderCollection(); renderFusion(); renderMarket(); renderArena(); renderProfile();
   }
   function addDemoResources() {
     if(onchainEnabled()) { toast(language==='zh'?'链上模式不支持演示资产':'Demo assets are disabled in on-chain mode'); return; }
@@ -1189,7 +1452,7 @@
       activePack = null; save(); render();
       el('pack-animation').hidden = true;
       el('result-title').textContent = language==='zh'?`${cards.length} 张卡牌`:`${cards.length} cards`;
-      el('result-cards').innerHTML = cards.map((card,index) => `<div class="result-card-item" style="--reveal-order:${Math.min(index,12)}">${cardMarkup(card)}</div>`).join('');
+      el('result-cards').innerHTML = cards.map((card,index) => `<div class="result-card-item" style="--reveal-order:${Math.min(index,12)}">${cardPreviewButtonMarkup(card)}</div>`).join('');
       el('result-cards').scrollTop = 0;
       el('pack-results').hidden = false;
     }, 2100);
@@ -1270,7 +1533,7 @@
     state.inactiveMarketTokenIds=state.inactiveMarketTokenIds.filter(id=>String(id)!==String(card.assetId));
     state.market.unshift({id:String(card.assetId),tokenId:String(card.assetId),code:Number(card.code.slice(-3)),price:Number(window.ethers.formatUnits(price,quoteDecimals)),priceRaw:price.toString(),seller:walletAddress,onchain:true,listed:'Just now'});
     save(); render();
-    el('sell-dialog').close(); await refreshOnchainState(); toast(language==='zh'?'已在链上挂单':'Card listed on-chain');
+    el('sell-dialog').close(); marketScanStatus='idle'; await refreshOnchainState(); await syncOnchainMarketFromChain(true); toast(language==='zh'?'已在链上挂单':'Card listed on-chain');
   }
   async function buyOnchainListing(listing) {
     if(!walletAddress||!quoteContract||!marketContract) throw new Error('Connect wallet on the configured BSC network first');
@@ -1282,7 +1545,7 @@
     const codeNumber=Number(listing.code),edition=Number(await cardContract.editionOfToken(listing.tokenId)),cap=Number(await cardContract.editionCapOfCode(codeNumber));
     state.inventory.push(createOwnedCard(`GC-${String(codeNumber).padStart(3,'0')}`,{assetId:String(listing.tokenId),editionNumber:edition,editionSupply:cap}));
     state.market=state.market.filter(item=>String(item.tokenId)!==String(listing.tokenId));
-    save(); render(); await refreshOnchainState(); toast(language==='zh'?'购买完成':'Purchase confirmed');
+    save(); render(); marketScanStatus='idle'; await refreshOnchainState(); await syncOnchainMarketFromChain(true); toast(language==='zh'?'购买完成':'Purchase confirmed');
   }
   async function cancelOnchainListing(listing) {
     if(!walletAddress||!marketContract) throw new Error('Connect wallet on the configured BSC network first');
@@ -1291,7 +1554,7 @@
     const codeNumber=Number(listing.code),edition=Number(await cardContract.editionOfToken(listing.tokenId)),cap=Number(await cardContract.editionCapOfCode(codeNumber));
     state.inventory.push(createOwnedCard(`GC-${String(codeNumber).padStart(3,'0')}`,{assetId:String(listing.tokenId),editionNumber:edition,editionSupply:cap}));
     state.market=state.market.filter(item=>String(item.tokenId)!==String(listing.tokenId));
-    save(); render(); await refreshOnchainState(); toast(language==='zh'?'挂单已撤销':'Listing cancelled');
+    save(); render(); marketScanStatus='idle'; await refreshOnchainState(); await syncOnchainMarketFromChain(true); toast(language==='zh'?'挂单已撤销':'Listing cancelled');
   }
   function battle() {
     if(onchainEnabled()) { toast(language==='zh'?'暂不可用':'Unavailable'); return; }
@@ -1315,11 +1578,24 @@
   document.addEventListener('click', event => {
     if (event.target.closest('#lang-zh')) { setLanguage('zh'); return; }
     if (event.target.closest('#lang-en')) { setLanguage('en'); return; }
+    const previewCard=event.target.closest('[data-preview-card]');
+    if(previewCard) { showCardPreview(previewCard.dataset.previewCard); return; }
     if (event.target.closest('[data-refresh-sale-state]')) { if(walletAddress) refreshOnchainState().catch(error=>{saleStateStatus='error';renderShop();toast(error?.shortMessage||error?.message||'Unable to read sale state')}); else loadPublicSaleState(); return; }
+    const saleToggle=event.target.closest('[data-sale-toggle]');
+    if(saleToggle) {
+      if(!walletAddress||!walletSigner||!saleControllerAddress||walletAddress.toLowerCase()!==saleControllerAddress.toLowerCase()) { toast(language==='zh'?'只有部署钱包可以调整销售状态':'Only the deployment wallet can change sale status'); return; }
+      saleToggle.disabled=true;
+      (async()=>{ await (await packContract.setSaleEnabled(saleToggle.dataset.saleToggle==='true')).wait(); await refreshOnchainState(); toast(language==='zh'?(onchainSaleEnabled?'卡包销售已开放':'卡包销售已关闭'):(onchainSaleEnabled?'Pack sales opened':'Pack sales closed')); })().catch(error=>{saleToggle.disabled=false;toast(error?.shortMessage||error?.message||'Could not change sale status')});
+      return;
+    }
     if (event.target.closest('#refresh-rewards')) { refreshClaimableRewards().catch(error=>toast(error?.shortMessage||error?.message||'Unable to refresh rewards')); return; }
+    if (event.target.closest('[data-retry-market]')) { syncOnchainMarketFromChain(true); return; }
+    if (event.target.closest('[data-retry-profile-activity]')) { syncOnchainProfileActivity(); return; }
     if (event.target.closest('#copy-invite')) { const input=el('invite-url'); if(!input) {toast(language==='zh'?'请先连接钱包':'Connect wallet first');return;} input.select(); navigator.clipboard?.writeText(input.value).then(()=>toast(language==='zh'?'邀请链接已复制':'Invite link copied')).catch(()=>{document.execCommand('copy');toast(language==='zh'?'邀请链接已复制':'Invite link copied');}); return; }
     const claimButton=event.target.closest('[data-claim-reward]');
     if(claimButton) { const [token,day]=claimButton.dataset.claimReward.split(':'); claimButton.disabled=true; claimReward(token,Number(day)).catch(error=>{claimButton.disabled=false;toast(error?.shortMessage||error?.message||'Reward claim failed');}); return; }
+    const cardAllocationButton=event.target.closest('[data-claim-card-allocation]');
+    if(cardAllocationButton) { const tokenId=cardAllocationButton.dataset.claimCardAllocation; cardAllocationButton.disabled=true; (async()=>{const tx=await rewardContract.claimCardAllocation(tokenId);await tx.wait();await refreshOnchainState();await refreshCardAllocationButtons();toast(language==='zh'?'NFT 持有人份额已领取':'NFT holder allocation claimed');})().catch(error=>{cardAllocationButton.disabled=false;toast(error?.shortMessage||error?.message||'Card allocation claim failed')}); return; }
     const viewButton = event.target.closest('[data-view]');
     if (viewButton) { event.preventDefault(); switchView(viewButton.dataset.view); }
     const tierButton = event.target.closest('[data-select-pack]');
@@ -1375,7 +1651,7 @@
     observedWalletProviders.add(provider);
     provider.on('accountsChanged',async accounts=>{
       walletAddress=accounts?.[0]||''; walletSigner=null; walletProvider=null; walletChainId=null; onchainOwnedCount=null; onchainCardsLoading=false; onchainCardsError=false; rewardRows=[]; referralStats=null;
-      state.inventory=[]; state.market=[]; state.sealedPacks=[];
+      state.inventory=[]; state.market=[]; state.sealedPacks=[]; state.packHistory=[]; profileActivityStatus='idle'; referralStats=null;
       if(walletAddress) { walletProvider=new window.ethers.BrowserProvider(provider); walletSigner=await walletProvider.getSigner(); walletChainId=Number((await walletProvider.getNetwork()).chainId); }
       if(onchainEnabled()&&walletAddress) await refreshOnchainState();
       setWalletButton(); render();
@@ -1402,7 +1678,10 @@
   if(onchainEnabled()) { state.usdt=0; state.inventory=[]; state.market=[]; state.marketVolume=0; state.packHistory=[]; state.activity=[]; state.deck=[]; state.sealedPacks=(state.sealedPacks||[]).filter(item=>item.onchain); }
   setWalletButton();
   render();
-  if(onchainEnabled()) loadPublicSaleState();
+  if(onchainEnabled()) {
+    loadPublicSaleState();
+    window.setInterval(()=>{if(!document.hidden) loadOpeningBroadcast(true);},90_000);
+  }
   document.documentElement.lang=language==='en'?'en':'zh-CN';
   document.title=language==='en'?'BAI TCG · Crypto Genesis':'BAI TCG · 加密创世纪';
   el('lang-zh').classList.toggle('active',language==='zh'); el('lang-en').classList.toggle('active',language==='en');

@@ -121,6 +121,25 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
 .floating-chip b { color:var(--gold2); }
 .chip-one { left:0; top:16%; }
 .chip-two { right:0; bottom:16%; }
+.opening-broadcast { display:block; margin:14px 0 24px; overflow:hidden; border:1px solid #334958; border-radius:9px; background:linear-gradient(100deg,#101821,#0b1118 72%,#111820); box-shadow:inset 0 1px #ffffff0a,0 15px 36px #0004; }
+.opening-broadcast[hidden] { display:none; }
+.opening-broadcast-label { display:flex; min-height:48px; align-items:center; gap:10px; padding:0 17px; border-bottom:1px solid #2a3e4d; color:#dce6ec; white-space:nowrap; }
+.opening-broadcast-label>b { font-size:12px; letter-spacing:.11em; }
+.opening-broadcast-label>small { margin-left:auto; color:#7890a0; font:8px var(--mono); letter-spacing:.1em; }
+.opening-live-dot { width:7px; height:7px; flex:none; border-radius:50%; background:#55dfbb; box-shadow:0 0 12px #55dfbb99; }
+.opening-broadcast-window { min-width:0; overflow:hidden; padding:17px 0 19px; mask-image:linear-gradient(90deg,transparent 0%,#000 2%,#000 98%,transparent 100%); }
+.opening-broadcast-track { display:flex; width:max-content; align-items:flex-start; animation:openingBroadcastScroll 92s linear infinite; }
+.opening-broadcast-track.is-empty { width:100%; animation:none; }
+.opening-broadcast:hover .opening-broadcast-track,.opening-broadcast:focus-within .opening-broadcast-track { animation-play-state:paused; }
+.opening-broadcast-group { display:flex; flex:none; align-items:flex-start; gap:18px; padding:0 18px; }
+.opening-broadcast-card { display:flex; width:clamp(190px,16vw,228px); flex:none; flex-direction:column; gap:7px; }
+.opening-broadcast-card-source { display:flex; min-width:0; align-items:center; gap:7px; padding:0 2px; color:#8da2b1; font:7px var(--mono); letter-spacing:.04em; }
+.opening-broadcast-card-source .opening-live-dot { width:5px; height:5px; }
+.opening-broadcast-card-source>b { margin-left:auto; overflow:hidden; color:#c4d0d8; font:7px var(--mono); text-overflow:ellipsis; }
+.opening-broadcast-card-source>small { flex:none; color:#a8b7c1; font:7px var(--mono); }
+.opening-broadcast-card>.tcg-card { width:100%; }
+.opening-broadcast-empty { display:flex; align-items:center; min-height:130px; padding:0 24px; color:#8295a4; font-size:12px; }
+@keyframes openingBroadcastScroll { to { transform:translateX(-50%); } }
 .crypto-constellation { margin:14px 0 24px; border:1px solid #314859; border-radius:9px; background:#0d141bcc; box-shadow:inset 0 1px #ffffff0b; }
 .crypto-constellation-title { color:#8195a6; }
 .crypto-coin-mark { color:var(--gold); }
@@ -168,7 +187,9 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
 .filter-tabs button.selected { color:#17140a; background:#f0b90b; }
 .search-box, .market-toolbar select { border-color:#314657; background:#111923; color:#d5dfe8; }
 .catalog-grid { gap:17px; }
-.catalog-grid>.tcg-card { min-width:0; }
+.catalog-preview-button { display:block; width:100%; min-width:0; padding:0; border:0; background:transparent; color:inherit; text-align:left; cursor:zoom-in; }
+.catalog-preview-button:focus-visible { outline:2px solid var(--gold); outline-offset:3px; border-radius:10px; }
+.catalog-preview-button>.tcg-card { width:100%; min-width:0; }
 
 /* Collector card / NFT metadata treatment */
 .tcg-card { --rarity-color:#d4e0ea; border-radius:10px; background:linear-gradient(135deg,color-mix(in srgb,var(--rarity-color) 78%,#fff),#182432 28%,#0d141c 72%,color-mix(in srgb,var(--rarity-color) 35%,#10161e)); padding:1px; box-shadow:0 12px 30px #0008,0 0 0 1px #ffffff08; }
@@ -179,13 +200,13 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
 .tcg-card.r-SSS { --rarity-color:#ffb84d; }
 .tcg-card-inner { border:1px solid color-mix(in srgb,var(--rarity-color) 45%,#263849); border-radius:9px; background:#0b1118; }
 .tcg-card-inner:after { opacity:.45; background:linear-gradient(125deg,transparent 0 28%,color-mix(in srgb,var(--rarity-color) 11%,transparent) 46%,transparent 59%); }
-.tcg-card-head { align-items:center; min-height:34px; padding:8px 9px 3px; color:#eff5f8; font:700 8px var(--mono); letter-spacing:.045em; }
-.tcg-card-head>b { max-width:64%; color:#ecf3f7; font:700 9px var(--sans); letter-spacing:.055em; line-height:1.25; }
+.tcg-card-head { align-items:center; gap:5px; min-height:34px; padding:8px 9px 3px; color:#eff5f8; font:700 8px var(--mono); letter-spacing:.045em; }
+.tcg-card-head>b { min-width:0; max-width:58%; overflow:hidden; color:#ecf3f7; font:700 9px var(--sans); letter-spacing:.055em; line-height:1.25; text-overflow:ellipsis; white-space:nowrap; }
 .rarity-badge { border:1px solid color-mix(in srgb,var(--rarity-color) 63%,transparent); border-radius:3px; padding:4px 6px; background:color-mix(in srgb,var(--rarity-color) 12%,#091018); color:var(--rarity-color); font:700 7px var(--mono); white-space:nowrap; }
 .rarity-badge i { opacity:.5; font-style:normal; }
 .tcg-card-meta { display:flex; justify-content:space-between; gap:4px; min-height:19px; padding:1px 9px 4px; color:#8fa2b2; font:6px var(--mono); letter-spacing:.025em; }
 .tcg-card-meta i { color:#f0b90b; font-style:normal; }
-.catalog-grid > .tcg-card .rarity-badge { display:inline-flex; width:108px; flex:0 0 108px; justify-content:center; text-align:center; }
+.catalog-grid > .tcg-card .rarity-badge { display:inline-flex; width:auto; max-width:45%; min-width:0; flex:0 1 auto; justify-content:center; overflow:hidden; text-overflow:ellipsis; text-align:center; }
 .tcg-card-art { position:relative; margin:0 7px; aspect-ratio:.83; overflow:hidden; border:1px solid color-mix(in srgb,var(--rarity-color) 43%,#293b4b); border-radius:5px; background:#121923; }
 .tcg-card-art.has-illustration:before { background:linear-gradient(180deg,#09101800 56%,#081019b8 100%),linear-gradient(90deg,#07101a55,transparent 18% 78%,#07101a44); }
 .tcg-card-art.has-illustration:after { inset:4px; border:1px solid color-mix(in srgb,var(--rarity-color) 51%,transparent); border-radius:3px; box-shadow:inset 0 0 20px #06090d70,0 0 12px color-mix(in srgb,var(--rarity-color) 17%,transparent); }
@@ -267,6 +288,7 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
 .history-row { border-color:#263b4b; color:#c2ced7; }
 .profile-wallet-address { margin:8px 0 0; color:#8fa3b2; font:9px var(--mono); letter-spacing:.04em; overflow-wrap:anywhere; }
 .profile-cards-panel { margin:16px 0; }
+.profile-owned-item>.catalog-preview-button { height:100%; }
 .profile-rarity-filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
 .profile-rarity-chip { display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:118px; padding:9px 12px; border:1px solid #304556; border-radius:6px; background:#0c141c; color:#b7c6d1; text-align:left; cursor:pointer; transition:border-color .18s ease,background .18s ease,transform .18s ease; }
 .profile-rarity-chip:hover { border-color:#8d9eac; transform:translateY(-1px); }
@@ -315,7 +337,21 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
 .site-footer a:hover,.site-footer button { color:#edc23d; }
 .site-footer button { background:transparent; }
 .toast { border-color:#597175; background:#111b22; color:#eef4f6; box-shadow:0 15px 44px #0009; }
-.pack-dialog,.sell-dialog { border-color:#6c5c2b; background:radial-gradient(ellipse at 50% 22%,#152631,#0b1118 72%); box-shadow:0 24px 100px #000b; }
+.pack-dialog,.sell-dialog,.card-preview-dialog { border-color:#6c5c2b; background:radial-gradient(ellipse at 50% 22%,#152631,#0b1118 72%); box-shadow:0 24px 100px #000b; }
+.card-preview-dialog { width:min(760px,calc(100vw - 24px)); max-height:90vh; overflow:auto; }
+.card-preview-dialog::backdrop { background:#02060bd9; backdrop-filter:blur(5px); }
+.card-preview-layout { display:grid; grid-template-columns:minmax(220px,300px) minmax(0,1fr); align-items:center; gap:22px; padding:18px 10px 10px; }
+.card-preview-layout>.tcg-card { width:100%; }
+.card-preview-details h2 { margin:0 0 16px; color:#f0f5f8; font-size:22px; }
+.card-preview-details dl { display:grid; gap:0; margin:0; border-top:1px solid #ffffff1a; }
+.card-preview-details dl>div { display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid #ffffff1a; }
+.card-preview-details dt { color:#93a5b3; font-size:11px; }
+.card-preview-details dd { margin:0; color:#f0b90b; font:700 11px var(--mono); text-align:right; overflow-wrap:anywhere; }
+.card-preview-token-list { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+.card-preview-token { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:7px; }
+.card-preview-token small { color:#94a7b5; font:8px var(--mono); }
+.card-allocation-claim { padding:5px 8px; border:1px solid #d7ad42; border-radius:6px; background:#1a2025; color:#f1c84f; font:8px var(--mono); cursor:pointer; }
+.card-allocation-claim:disabled { opacity:.65; cursor:default; }
 .pack-results h2,.sell-dialog h2 { color:#f0f5f8; }
 .dialog-close { color:#bdcbd3; }
 .rwa-note b { color:#f0d166; }
@@ -336,6 +372,19 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
   .catalog-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
 @media (max-width: 790px) {
+  .opening-broadcast { margin:10px 0 16px; }
+  .opening-broadcast-label { min-height:42px; gap:7px; padding:0 12px; }
+  .opening-broadcast-label>b { font-size:10px; }
+  .opening-broadcast-label>small { font-size:7px; }
+  .opening-broadcast-window { overflow-x:auto; padding:12px 0 14px; overscroll-behavior-inline:contain; scroll-snap-type:x proximity; scrollbar-width:none; touch-action:pan-x pan-y; }
+  .opening-broadcast-window::-webkit-scrollbar { display:none; }
+  .opening-broadcast-track { animation-duration:75s; }
+  .opening-broadcast-group { gap:12px; padding-inline:12px; }
+  .opening-broadcast-card { width:min(48vw,190px); scroll-snap-align:start; }
+  .opening-broadcast-card-source { font-size:6px; }
+  .opening-broadcast-card-source>b { font-size:6px; }
+  .opening-broadcast-card-source>small { font-size:6px; }
+  .opening-broadcast-empty { min-height:100px; font-size:10px; }
   .topbar { height:66px; padding-inline:17px; }
   .topbar::after { left:17px; right:17px; }
   .main-nav { top:65px; border:1px solid #324859; background:#0c131a; box-shadow:0 20px 35px #000a; }
@@ -363,20 +412,21 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
   .page-heading h1,.arena-hero h1 { font-size:44px; }
   .catalog-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
   .tcg-card-head { min-height:30px; padding:6px 6px 2px; }
-  .tcg-card-head>b { font-size:7px; }
-  .rarity-badge { padding:3px 4px; font-size:6px; }
-  .catalog-grid > .tcg-card .rarity-badge { width:88px; flex-basis:88px; }
-  .tcg-card-meta { padding-inline:6px; font-size:5px; }
+  .tcg-card-head>b { font-size:10px; }
+  .rarity-badge { padding:4px 5px; font-size:8px; }
+  .catalog-grid > .tcg-card .rarity-badge { max-width:45%; }
+  .tcg-card-meta { padding-inline:6px; font-size:8px; }
   .tcg-card-art { margin-inline:5px; }
   .tcg-card-skill { min-height:47px; margin-inline:5px; padding:6px; }
-  .tcg-card-skill p { font-size:7px; }
-  .tcg-card-chain-marks { margin-inline:6px; font-size:4px; }
-  .tcg-card-chain-marks span:first-child { font-size:5px; }
+  .tcg-card-skill p { font-size:9px; }
+  .tcg-card-chain-marks { margin-inline:6px; font-size:7px; }
+  .tcg-card-chain-marks span:first-child { font-size:8px; }
   .tcg-card-stats { margin-inline:6px; }
-  .nft-edition { left:6px; bottom:6px; font-size:4px; }
+  .nft-edition { left:6px; bottom:6px; font-size:7px; }
+  .crypto-crest small,.tcg-card-number { font-size:8px; }
   .crypto-crest { width:30px; height:33px; top:6px; right:6px; }
   .crypto-crest b { font-size:13px; }
-  .element-glyph { right:6px; bottom:6px; min-width:24px; height:18px; font-size:6px; }
+  .element-glyph { right:6px; bottom:6px; min-width:24px; height:18px; font-size:8px; }
   .rarity-odds { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .rarity-odds>div { padding:9px; }
   .pack-stage-inner { grid-template-columns:1fr; }
@@ -391,6 +441,7 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
   .profile-columns { grid-template-columns:1fr; }
   .profile-owned-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
+@media (prefers-reduced-motion:reduce) { .opening-broadcast-window { overflow-x:auto; } .opening-broadcast-track { animation:none; } }
 @media (max-width: 460px) {
   .brand { gap:9px; }
   .brand small { font-size:6px; }
@@ -407,16 +458,47 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
   .catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
   .profile-owned-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
   .tcg-card-head>b { max-width:58%; font-size:8px; }
-  .tcg-card-meta { font-size:6px; }
+  .tcg-card-meta { font-size:8px; }
+  .rarity-badge { font-size:8px; }
   .tcg-card-skill { min-height:49px; }
-  .tcg-card-skill>span { font-size:6px; }
+  .tcg-card-skill>span { font-size:8px; }
   .tcg-card-skill p { font-size:8px; }
-  .tcg-card-chain-marks { font-size:5px; }
-  .tcg-card-chain-marks span:first-child { font-size:6px; }
+  .tcg-card-chain-marks { font-size:7px; }
+  .tcg-card-chain-marks span:first-child { font-size:8px; }
   .page-heading h1 { font-size:39px; }
   .market-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .market-item-info { padding:8px; }
   .market-item-info button { padding:8px 4px; font-size:8px; }
+}
+@media (max-width: 790px) {
+  .topbar { gap:8px; padding-inline:12px; }
+  .top-actions { min-width:0; gap:5px; }
+  .brand { min-width:0; flex:1 1 auto; gap:7px; }
+  .brand-mark { flex:none; width:29px; height:29px; }
+  .brand b { font-size:11px; }
+  .brand small { font-size:5px; }
+  .wallet-connect { white-space:nowrap; padding:8px 9px; font-size:9px; }
+  .mobile-menu { flex:none; }
+}
+@media (max-width: 460px) {
+  .topbar { padding-inline:10px; gap:5px; }
+  .top-actions { gap:4px; }
+  .language-switch { flex:none; padding:2px; }
+  .language-switch button { min-width:25px; padding:5px 5px; font-size:8px; }
+  .wallet-connect { width:42px; height:34px; overflow:hidden; padding:0; font-size:0!important; }
+  .wallet-connect::after { content:"连接"; font-size:9px; }
+  html[lang="en"] .wallet-connect::after { content:"Link"; }
+  .profile-button { flex:none; min-width:47px; }
+  .mobile-menu { width:32px; padding:4px; }
+  .pack-tier-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:visible; }
+  .pack-tier { min-width:0; }
+}
+@media (max-width: 600px) {
+  .card-preview-dialog { width:calc(100vw - 20px); padding:18px 12px; }
+  .card-preview-layout { grid-template-columns:minmax(0,1fr); gap:14px; padding:20px 4px 4px; }
+  .card-preview-layout>.tcg-card { width:min(300px,100%); margin-inline:auto; }
+  .card-preview-details h2 { margin-bottom:10px; font-size:18px; }
+  .card-preview-details dl>div { padding:9px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }

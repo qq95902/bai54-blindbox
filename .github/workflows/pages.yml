@@ -47,6 +47,8 @@ jobs:
             rsync -a preview-source/tcg-v2-preview/ site/tcg-v2-preview/
           fi
           rsync -a preview-source/tcg-v2/ site/tcg-v2-preview/tcg-v2/
+          mkdir -p site/tcg-v2-preview/assets/tcg
+          rsync -a preview-source/assets/tcg/ site/tcg-v2-preview/assets/tcg/
           cp preview-source/tcg-v2.html site/tcg-v2-preview/tcg-v2.html
           cp preview-source/whitepaper.html site/tcg-v2-preview/whitepaper.html
           mkdir -p site/tcg-v2-preview/tcg-v2/vendor
@@ -57,9 +59,12 @@ jobs:
         if: github.ref_name == 'feature/bai-tcg-v2'
         run: |
           test -f site/tcg-v2-preview/tcg-v2.html
+          test -f site/tcg-v2-preview/tcg-v2/tcg.css
+          test -f site/tcg-v2-preview/tcg-v2/card-frame.css
           test -f site/tcg-v2-preview/tcg-v2/config.js
           test -f site/tcg-v2-preview/tcg-v2/tcg.js
           test -f site/tcg-v2-preview/tcg-v2/vendor/ethers.umd.min.js
+          test -f site/tcg-v2-preview/assets/tcg/GC-001-anime-v2.jpg
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
