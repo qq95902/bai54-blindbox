@@ -873,13 +873,20 @@
 @media (max-width: 440px) {
   .catalog-grid > .tcg-card .tcg-card-inner { padding: 6px; }
   .catalog-grid > .tcg-card .tcg-card-head { min-height: 24px; }
-  .catalog-grid > .tcg-card .tcg-card-head > b { font-size: 10px; }
-  .catalog-grid > .tcg-card .rarity-badge { padding: 3px 5px; font-size: 7px; }
-  .catalog-grid > .tcg-card .tcg-card-meta { min-height: 18px; font-size: 6px; }
+  .catalog-grid > .tcg-card .tcg-card-head > b { font-size: 11px; }
+  .catalog-grid > .tcg-card .rarity-badge { padding: 3px 5px; font-size: 9px; }
+  .catalog-grid > .tcg-card .tcg-card-meta { min-height: 20px; font-size: 9px; }
   .catalog-grid > .tcg-card .crypto-crest { top: 7px; right: 7px; width: 31px; height: 34px; }
+  .catalog-grid > .tcg-card .crypto-crest small { font-size: 7px; }
   .catalog-grid > .tcg-card .tcg-card-name { min-height: 25px; padding-top: 6px; }
+  .catalog-grid > .tcg-card .tcg-card-name small,
+  .catalog-grid > .tcg-card .tcg-card-skill > span,
+  .catalog-grid > .tcg-card .tcg-card-skill p { font-size: 9px; }
   .catalog-grid > .tcg-card .tcg-card-skill { min-height: 42px; padding: 6px; }
-  .catalog-grid > .tcg-card .tcg-card-stats { min-height: 21px; gap: 8px; padding-top: 6px; }
+  .catalog-grid > .tcg-card .tcg-card-stats { min-height: 23px; gap: 8px; padding-top: 6px; font-size: 8px; }
+  .catalog-grid > .tcg-card .tcg-card-stats b { font-size: 10px; }
+  .catalog-grid > .tcg-card .tcg-card-number,
+  .catalog-grid > .tcg-card .nft-edition { font-size: 8px; }
 }
 
 .tcg-card-sprite {
