@@ -23,7 +23,7 @@ services:
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-bai_app}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-bai}
       DATABASE_SSL: disable
-      TRUSTED_PROXY_IPS: 172.30.0.2
+      TRUSTED_PROXY_IPS: 172.30.0.5
     restart: unless-stopped
     expose: ["8080"]
     depends_on:
@@ -81,7 +81,7 @@ services:
         condition: service_healthy
     networks:
       tcg-private:
-        ipv4_address: 172.30.0.2
+        ipv4_address: 172.30.0.5
     logging:
       driver: json-file
       options:
