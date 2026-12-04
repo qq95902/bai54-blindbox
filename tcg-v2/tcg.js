@@ -272,7 +272,7 @@
   const ZH_TEXT = new Map(Object.entries({
     'Main navigation':'主导航','BNB CHAIN · CRYPTO GENESIS':'BNB 链 · 加密创世纪','Language':'语言','Discover':'发现','Card Packs':'卡包','Card Archive':'卡牌图鉴','Forge':'锻造','Trading Market':'交易市场','Arena':'竞技场','LOCAL DEMO':'本地演示','Collection':'卡册','Open menu':'打开菜单',
     'ORIGINAL TCG CARD SET':'原创 TCG 卡牌','Explore packs':'浏览卡包','View the archive':'查看图鉴','Cards':'卡牌','Rarity tiers':'稀有度','Pack tiers':'卡包档位','THE FIRST SIGNAL':'初始信号','CRYPTO ROOTS':'加密起源','Crypto Genesis motifs: Bitcoin, Ethereum and BNB Chain':'加密元素：比特币、以太币与 BNB Chain','Crypto':'加密','Genesis':'创世纪','GENESIS':'创世','S01 · GENESIS':'第 01 赛季 · 创世',
-    'Choose a pack tier':'选择卡包档位','All':'全部','Collected':'已收集','Search name, ID or element':'搜索名称、编号或属性','3 × same card':'3 张相同卡牌','1 × next tier':'1 张高一级卡牌','Select cards':'选择卡牌','Select 3 cards':'选择 3 张卡牌','Sell':'出售','Market':'交易市场','VOLUME':'成交额','All tiers':'全部等级','Sort by price':'按价格排序','Featured':'推荐','Price: low to high':'价格从低到高','Price: high to low':'价格从高到低','My Collection':'我的卡册','My cards':'我的卡牌','Card archive':'卡牌图鉴','Team':'团队','Copy invite':'复制邀请链接','Pending openings':'待开包','Opening history':'开包记录','Activity':'动态','Reset local demo':'重置本地演示','Close':'关闭','Sell a card':'出售卡牌','Card':'卡牌','Price':'价格','List':'挂单','Whitepaper':'白皮书','Load demo':'载入演示数据',
+    'Choose a pack tier':'选择卡包档位','All':'全部','Collected':'已收集','Search name, ID or element':'搜索名称、编号或属性','3 × same card':'3 张相同卡牌','1 × next tier':'1 张高一级卡牌','Select cards':'选择卡牌','Select 3 cards':'选择 3 张卡牌','Sell':'出售','Market':'交易市场','Token Swap':'代币交易','SWAP TOKENS':'代币兑换','You pay':'支付','You receive (estimated)':'预计收到','Minimum received':'最低到账','BAI transfer tax':'BAI 转账税','Route':'交易路由','Slippage':'滑点','Checking pool…':'正在检查流动性池…','Pool not found':'尚未创建流动性池','Quote unavailable':'当前无法报价','Connect wallet':'连接钱包','Switch network':'切换测试网','Enter amount':'输入金额','Approve token':'授权代币','Confirm swap':'确认兑换','Transaction pending':'交易处理中','Swap complete':'兑换完成','No balance':'余额不足','BSC TESTNET':'BSC 测试网','Swap BAI and test USDT through PancakeSwap. Your wallet signs every transaction.':'通过 PancakeSwap 兑换 BAI 与测试 USDT。每笔交易都由你的钱包签名。','Testnet tokens have no real-world value. Confirm token, amount, and minimum received in your wallet.':'测试网代币没有现实价值。请在钱包确认代币、数量和最低到账量。','Trades execute on BNB Smart Chain. The website provides quotes; it never holds your assets or wallet keys.':'交易在 BNB 智能链执行。网站只提供报价，不保管资产或钱包私钥。','VOLUME':'成交额','All tiers':'全部等级','Sort by price':'按价格排序','Featured':'推荐','Price: low to high':'价格从低到高','Price: high to low':'价格从高到低','My Collection':'我的卡册','My cards':'我的卡牌','Card archive':'卡牌图鉴','Team':'团队','Copy invite':'复制邀请链接','Pending openings':'待开包','Opening history':'开包记录','Activity':'动态','Reset local demo':'重置本地演示','Close':'关闭','Sell a card':'出售卡牌','Card':'卡牌','Price':'价格','List':'挂单','Whitepaper':'白皮书','Load demo':'载入演示数据',
     'DEMO BALANCE':'演示余额','QUANTITY':'数量','Get pack':'开包','Sold out':'已售罄','Insufficient balance':'余额不足','BATCH':'批次','LEFT':'剩余','Common':'普通','Rare':'稀有','Super Rare':'超稀有','Epic':'史诗','Legendary':'传说','No cards match this search.':'没有符合条件的卡牌。','No cards':'暂无卡牌','No listings':'暂无挂单','No packs':'暂无卡包','No openings':'暂无开包记录','No activity':'暂无动态','SQUAD POWER':'队伍战力','Whitepaper':'白皮书','Opening history':'开包记录','CURRENT BATCH':'当前批次','75 card designs':'75 款卡牌','10,000 packs':'10,000 个卡包','50,000 cards':'50,000 张卡牌','Limited editions':'限量发行','Rarity tiers':'稀有等级','MAX ':'限量 ',
     'Selected':'已选择','Cards':'张卡牌','Demo balance':'演示余额','Unique':'不同卡牌','card':'张卡','cards':'张卡','Open':'开启','Remove':'移除','Add to squad':'编入队伍','Select card':'选择卡牌','Squad':'队伍','Enemy':'敌方','Void Echo':'虚空回响','SQUAD POWER':'队伍战力','Battle':'开始战斗','CLEARED':'胜利','DEFEATED':'失败','Elements':'属性','Faction':'阵营','CURRENT BATCH':'当前批次','BATCH':'批次','LEFT':'剩余',
     'GENESIS':'创世','GENESIS VAULT':'创世宝库','FIRST SPARK':'初火','FRONTIER KIT':'前线补给','STAR FORGE':'星铸','SEASON 01':'第 01 赛季','ORIGINAL CARD SET':'原创卡牌','CRYPTO GENESIS':'加密创世纪','BAI · GENESIS':'BAI · 创世','BAI TCG · CRYPTO GENESIS':'BAI TCG · 加密创世纪','BITCOIN':'比特币','BITCOIN · FIRE ELEMENT':'比特币 · 火属性','NOVA FORGE':'新星铸造','ETHER':'以太币','ETHEREUM':'以太坊','BNB CHAIN':'BNB Chain','FIRE ELEMENT':'火属性','GENESIS SSS':'创世 SSS','THE FIRST SIGNAL':'初始信号','Rarity':'稀有度','Legendary':'传说','JUST NOW':'刚刚','Just now':'刚刚','Buy':'购买','Sell':'出售','＋ Sell':'＋ 出售','Remove ×':'移出队伍 ×','Opening…':'开包中…','Pack opened':'卡包已开启','GENESIS PACK':'创世卡包','SEALED · SEASON 01':'已封装 · 第 01 赛季','Battle':'开始战斗','Open':'开启','Select card':'选择卡牌','Select 3 cards.':'请选择 3 张卡牌。','LOCAL DEMO':'本地演示','BNB CHAIN · CRYPTO GENESIS':'BNB 链 · 加密创世纪',
@@ -408,6 +408,9 @@
     'function quoteToken() view returns(address)'
   ];
   const quoteAbi = ['function decimals() view returns(uint8)','function balanceOf(address) view returns(uint256)','function allowance(address,address) view returns(uint256)','function approve(address,uint256) returns(bool)'];
+  const swapTokenAbi = [...quoteAbi,'function buyTaxBps() view returns(uint16)','function sellTaxBps() view returns(uint16)','function dexFactory() view returns(address)','function quoteToken() view returns(address)'];
+  const swapFactoryAbi = ['function getPair(address,address) view returns(address)'];
+  const swapRouterAbi = ['function factory() view returns(address)','function getAmountsOut(uint256,address[]) view returns(uint256[])','function swapExactTokensForTokensSupportingFeeOnTransferTokens(uint256,uint256,address[],address,uint256)'];
   const configuredAddress = value => Boolean(window.ethers?.isAddress(value) && value !== zeroAddress);
   const onchainEnabled = () => ['quoteToken','cards','market','packSale','packNFT','token','vault'].every(key=>configuredAddress(chainConfig[key]));
   let walletProvider = null, publicProvider = null, readRpcFallbacks = [], readRpcProviders = [], readRpcIndex = 0, walletSigner = null, walletAddress = '', walletChainId = null, onchainOwnedCount = null, onchainCardsLoading = false, onchainCardsError = false, packContract = null, packNftContract = null, cardContract = null, quoteContract = null, packReader = null, packNftReader = null, cardReader = null, marketReader = null, quoteReader = null;
@@ -424,6 +427,7 @@
       || null;
   }
   let quoteDecimals = 18, onchainRemaining = null, onchainRarityRemaining = null, onchainOdds = null, onchainPrices = null;
+  let swapDirection='buy', swapPoolState='loading', swapPoolAddress='', swapError='', swapQuoteRaw=null, swapQuoteInput='', swapQuoteSeq=0, swapQuoteTimer=null, swapBalances={bai:null,quote:null}, swapBuyTaxBps=Number(chainConfig.buyTaxBps??300), swapSellTaxBps=Number(chainConfig.sellTaxBps??500), swapLastTx='', swapPending=false;
   let saleStateStatus = 'loading', saleStateError = '', onchainSaleEnabled = false, saleControllerAddress = '';
   function bindReadProvider(provider,index=readRpcProviders.indexOf(provider)) {
     if(!provider) return;
@@ -584,6 +588,7 @@
   }
   function setWalletButton() {
     const button=el('wallet-connect'); if(!button) return;
+    button.dataset.connected=String(Boolean(walletAddress));
     button.textContent=walletAddress?`${walletAddress.slice(0,6)}…${walletAddress.slice(-4)}`:(language==='zh'?'连接钱包':'Connect Wallet');
     button.title=walletAddress?walletAddress:'';
     button.setAttribute('aria-label',walletAddress?(language==='zh'?`打开个人中心 ${walletAddress}`:`Open profile ${walletAddress}`):(language==='zh'?'连接钱包':'Connect wallet'));
@@ -607,7 +612,7 @@
     saleStateStatus='loading'; saleStateError='';
     const network=await walletProvider.getNetwork();
     walletChainId=Number(network.chainId);
-    if(walletChainId!==Number(chainConfig.chainId)) { saleStateStatus='wrong-network'; onchainRemaining=null; onchainRarityRemaining=null; setWalletButton(); renderShop(); return; }
+    if(walletChainId!==Number(chainConfig.chainId)) { saleStateStatus='wrong-network'; onchainRemaining=null; onchainRarityRemaining=null; setWalletButton(); renderShop(); renderSwap(); return; }
     packContract=new window.ethers.Contract(chainConfig.packSale,packAbi,walletSigner);
     packNftContract=new window.ethers.Contract(chainConfig.packNFT,packNftAbi,walletProvider);
     cardContract=new window.ethers.Contract(chainConfig.cards,cardAbi,walletProvider);
@@ -636,7 +641,7 @@
     ]);
     saleStateStatus='ready'; saleStateError='';
     state.sealedPacks=state.sealedPacks.filter(item=>item.onchain&&item.owner?.toLowerCase()===walletAddress.toLowerCase());
-    save(); setWalletButton(); render();
+    save(); setWalletButton(); render(); await refreshSwapBalances();
     if(chainConfig.apiUrl) await syncIndexedWallet();
     else { await syncOwnedCardsFromChain(); await syncOnchainProfileActivity(); }
   }
@@ -677,8 +682,9 @@
       saleStateStatus='ready'; saleStateError='';
       renderShop();
       loadOpeningBroadcast();
+      loadSwapPool();
       await syncOnchainMarketFromChain();
-    } catch(error) { saleStateStatus='error'; saleStateError=error?.message||String(error); console.warn('Read-only BSC state unavailable',error); renderShop(); }
+    } catch(error) { saleStateStatus='error'; saleStateError=error?.message||String(error); console.warn('Read-only BSC state unavailable',error); renderShop(); swapPoolState='error'; swapError=saleStateError; renderSwap(); }
   }
   let marketSyncPromise = null;
   async function syncOnchainMarketFromChain(force=false) {
@@ -1245,6 +1251,7 @@
     document.querySelector('.main-nav').classList.remove('open');
     window.scrollTo({top:0,behavior:'smooth'});
     render();
+    if(view==='swap') { refreshSwapBalances().catch(()=>{}); requestSwapQuote(); }
     if(view==='market'&&(marketScanStatus==='idle'||marketScanStatus==='error')) syncOnchainMarketFromChain();
   }
   function closeOpenDialogs() {
@@ -1342,6 +1349,123 @@
       return sum + (card ? card.atk + Math.round(card.def*.55) : 0);
     },0);
   }
+  function formatSwapAmount(value,decimals) {
+    if(value===null||value===undefined) return '—';
+    const number=Number(window.ethers.formatUnits(value,decimals));
+    return Number.isFinite(number)?number.toLocaleString(language==='zh'?'zh-CN':'en-US',{maximumFractionDigits:6}):'—';
+  }
+  function swapContracts(provider=publicProvider) {
+    if(!provider||!configuredAddress(chainConfig.swapRouter)||!configuredAddress(chainConfig.swapFactory)) throw new Error(language==='zh'?'Swap 合约配置缺失':'Swap contracts are not configured');
+    return {
+      router:new window.ethers.Contract(chainConfig.swapRouter,swapRouterAbi,provider),
+      factory:new window.ethers.Contract(chainConfig.swapFactory,swapFactoryAbi,provider),
+      bai:new window.ethers.Contract(chainConfig.token,swapTokenAbi,provider),
+      quote:new window.ethers.Contract(chainConfig.quoteToken,quoteAbi,provider)
+    };
+  }
+  async function loadSwapPool() {
+    if(!onchainEnabled()||!publicProvider) { swapPoolState='unavailable'; swapError=language==='zh'?'链上配置不可用':'On-chain configuration unavailable'; renderSwap(); return; }
+    swapPoolState='loading'; swapError=''; renderSwap();
+    try {
+      const {router,factory,bai}=swapContracts();
+      const [routerFactory,tokenFactory,tokenQuote,buyTax,sellTax]=await Promise.all([
+        router.factory(),bai.dexFactory(),bai.quoteToken(),bai.buyTaxBps(),bai.sellTaxBps()
+      ]);
+      if(routerFactory.toLowerCase()!==chainConfig.swapFactory.toLowerCase()||tokenFactory.toLowerCase()!==chainConfig.swapFactory.toLowerCase()||tokenQuote.toLowerCase()!==chainConfig.quoteToken.toLowerCase()) throw new Error(language==='zh'?'Router、Factory 与 BAI 代币配置不匹配':'Router, factory, and BAI token configuration mismatch');
+      swapBuyTaxBps=Number(buyTax); swapSellTaxBps=Number(sellTax);
+      swapPoolAddress=await factory.getPair(chainConfig.token,chainConfig.quoteToken);
+      if(swapPoolAddress===zeroAddress||await publicProvider.getCode(swapPoolAddress)==='0x') { swapPoolState='missing'; swapError=language==='zh'?'尚未创建 BAI/测试 USDT 交易池':'BAI/test USDT pool has not been created'; }
+      else { swapPoolState='ready'; swapError=''; }
+    } catch(error) { swapPoolState='error'; swapPoolAddress=''; swapError=error?.shortMessage||error?.message||String(error); }
+    renderSwap();
+    await refreshSwapBalances();
+    requestSwapQuote();
+  }
+  async function refreshSwapBalances() {
+    if(!walletAddress||!publicProvider||!onchainEnabled()) { swapBalances={bai:null,quote:null}; renderSwap(); return; }
+    try {
+      const {bai,quote}=swapContracts();
+      const [baiBalance,quoteBalance]=await Promise.all([bai.balanceOf(walletAddress),quote.balanceOf(walletAddress)]);
+      swapBalances={bai:baiBalance,quote:quoteBalance};
+    } catch { swapBalances={bai:null,quote:null}; }
+    renderSwap();
+  }
+  function renderSwap() {
+    const status=el('swap-pool-status'),inputSymbol=el('swap-input-symbol'),outputSymbol=el('swap-output-symbol'),inputBalance=el('swap-input-balance'),outputBalance=el('swap-output-balance'),output=el('swap-output'),minimum=el('swap-minimum'),tax=el('swap-tax'),button=el('swap-submit'),warning=el('swap-warning');
+    if(!status||!button) return;
+    const buying=swapDirection==='buy',inputToken=buying?'quote':'bai',outputToken=buying?'bai':'quote';
+    if(inputSymbol) inputSymbol.textContent=buying?'tUSDT':'BAI';
+    if(outputSymbol) outputSymbol.textContent=buying?'BAI':'tUSDT';
+    if(inputBalance) inputBalance.textContent=`${language==='zh'?'余额':'Balance'} ${formatSwapAmount(swapBalances[inputToken],buying?quoteDecimals:18)}`;
+    if(outputBalance) outputBalance.textContent=`${language==='zh'?'余额':'Balance'} ${formatSwapAmount(swapBalances[outputToken],buying?18:quoteDecimals)}`;
+    status.textContent=swapPoolState==='loading'?(language==='zh'?'正在检查流动性池…':'Checking pool…'):swapPoolState==='ready'?(language==='zh'?'流动性池已就绪':'Pool ready'):swapPoolState==='missing'?(language==='zh'?'尚未创建流动性池':'Pool not found'):swapPoolState==='error'?(language==='zh'?'无法读取交易池':'Pool check failed'):(language==='zh'?'等待链上连接':'Waiting for chain');
+    status.className=`swap-pool-status ${swapPoolState}`;
+    const errorNote=el('swap-error'); if(errorNote) { errorNote.hidden=!['error','unavailable'].includes(swapPoolState); errorNote.textContent=errorNote.hidden?'':(swapError|| (language==='zh'?'请检查网络与合约配置':'Check network and contract configuration')); }
+    const quoteReady=Boolean(swapQuoteRaw&&swapQuoteInput===el('swap-amount')?.value);
+    if(output) output.textContent=quoteReady?formatSwapAmount(swapQuoteRaw.amountOut,buying?18:quoteDecimals):'—';
+    if(minimum) minimum.textContent=quoteReady?`${formatSwapAmount(swapQuoteRaw.minOut,buying?18:quoteDecimals)} ${buying?'BAI':'tUSDT'}`:'—';
+    if(tax) tax.textContent=`${((buying?swapBuyTaxBps:swapSellTaxBps)/100).toFixed(2)}% BAI`;
+    if(warning) warning.textContent=language==='zh'?'测试网代币没有现实价值。请在钱包确认代币、数量和最低到账量。':'Testnet tokens have no real-world value. Confirm token, amount, and minimum received in your wallet.';
+    if(swapLastTx) { const link=el('swap-transaction'); if(link) { link.hidden=false; link.innerHTML=`${language==='zh'?'最近交易':'Recent transaction'}: <a href="${escapeHtml((chainConfig.explorerUrl||'https://testnet.bscscan.com')+'/tx/'+swapLastTx)}" target="_blank" rel="noopener noreferrer">${escapeHtml(swapLastTx.slice(0,10)+'…'+swapLastTx.slice(-8))}</a>`; } }
+    button.disabled=false;
+    button.textContent=language==='zh'?(walletAddress?(walletChainId!==Number(chainConfig.chainId)?'切换测试网':buying?'买入 BAI':'卖出 BAI'):'连接钱包'):(walletAddress?(walletChainId!==Number(chainConfig.chainId)?'Switch network':buying?'Buy BAI':'Sell BAI'):'Connect wallet');
+    if(swapPending) { button.disabled=true; button.textContent=language==='zh'?'交易处理中…':'Transaction pending…'; }
+    if(walletAddress&&walletChainId===Number(chainConfig.chainId)) {
+      if(swapPoolState!=='ready'||!quoteReady) button.disabled=true;
+      else if(swapBalances[inputToken]!==null&&swapQuoteRaw.amountIn>swapBalances[inputToken]) { button.disabled=true; button.textContent=language==='zh'?'余额不足':'Insufficient balance'; }
+    }
+    const retry=el('swap-retry'); if(retry) retry.hidden=swapPoolState==='ready'||swapPoolState==='loading';
+  }
+  async function requestSwapQuote() {
+    const sequence=++swapQuoteSeq,amountField=el('swap-amount'),amount=amountField?.value?.trim()||'';
+    swapQuoteRaw=null; swapQuoteInput=amount; renderSwap();
+    if(!amount||!publicProvider||swapPoolState!=='ready') return;
+    try {
+      const buying=swapDirection==='buy',amountIn=window.ethers.parseUnits(amount,buying?quoteDecimals:18);
+      if(amountIn<=0n) return;
+      const {router}=swapContracts(),taxBps=buying?swapBuyTaxBps:swapSellTaxBps;
+      const routerInput=buying?amountIn:amountIn*BigInt(10_000-taxBps)/10_000n;
+      const path=buying?[chainConfig.quoteToken,chainConfig.token]:[chainConfig.token,chainConfig.quoteToken];
+      const amounts=await router.getAmountsOut(routerInput,path);
+      if(sequence!==swapQuoteSeq) return;
+      const grossOut=amounts[amounts.length-1],netOut=buying?grossOut*BigInt(10_000-swapBuyTaxBps)/10_000n:grossOut;
+      const slippage=BigInt(el('swap-slippage')?.value||100),minOut=netOut*(10_000n-slippage)/10_000n;
+      swapQuoteRaw={amountIn,amountOut:netOut,minOut}; swapQuoteInput=amount; swapError='';
+    } catch(error) {
+      if(sequence!==swapQuoteSeq) return;
+      swapQuoteRaw=null; swapError=error?.shortMessage||error?.message||String(error);
+    }
+    renderSwap();
+  }
+  async function submitSwap() {
+    if(!walletAddress) { await connectWallet(); return; }
+    if(!walletProvider||!walletSigner) throw new Error(language==='zh'?'请先连接钱包':'Connect your wallet first');
+    if(walletChainId!==Number(chainConfig.chainId)) {
+      const injected=getInjectedWallet(); await ensureWalletNetwork(injected);
+      walletProvider=new window.ethers.BrowserProvider(injected); walletSigner=await walletProvider.getSigner(); walletChainId=Number((await walletProvider.getNetwork()).chainId);
+      await refreshSwapBalances(); renderSwap(); return;
+    }
+    if(swapPoolState!=='ready') throw new Error(language==='zh'?'尚未创建流动性池，暂时不能交易':'No liquidity pool is available yet');
+    await requestSwapQuote();
+    if(!swapQuoteRaw||swapQuoteInput!==el('swap-amount')?.value) throw new Error(language==='zh'?'无法取得有效报价':'Could not obtain a valid quote');
+    const {router,bai,quote}=swapContracts(walletSigner),buying=swapDirection==='buy',inputToken=buying?quote:bai;
+    const {amountIn,minOut}=swapQuoteRaw,path=buying?[chainConfig.quoteToken,chainConfig.token]:[chainConfig.token,chainConfig.quoteToken],button=el('swap-submit');
+    swapPending=true; button.disabled=true; button.textContent=language==='zh'?'请在钱包确认…':'Confirm in wallet…';
+    try {
+      const allowance=await inputToken.allowance(walletAddress,chainConfig.swapRouter);
+      if(allowance<amountIn) {
+        button.textContent=language==='zh'?'等待代币授权…':'Approve token…';
+        await (await inputToken.approve(chainConfig.swapRouter,amountIn)).wait();
+      }
+      button.textContent=language==='zh'?'等待兑换确认…':'Confirm swap…';
+      const tx=await router.swapExactTokensForTokensSupportingFeeOnTransferTokens(amountIn,minOut,path,walletAddress,Math.floor(Date.now()/1000)+600);
+      const receipt=await tx.wait(); swapLastTx=receipt.hash||tx.hash;
+      await refreshSwapBalances(); await requestSwapQuote();
+      toast(language==='zh'?'兑换已确认':'Swap confirmed');
+    } finally { swapPending=false; renderSwap(); }
+  }
+  function scheduleSwapQuote() { clearTimeout(swapQuoteTimer); swapQuoteTimer=setTimeout(()=>requestSwapQuote(),350); }
+  function toggleSwapDirection() { swapDirection=swapDirection==='buy'?'sell':'buy'; swapQuoteRaw=null; renderSwap(); scheduleSwapQuote(); }
   function renderArena() {
     el('battle-button').disabled=onchainEnabled();
     if(onchainEnabled()) el('battle-result').textContent=language==='zh'?'暂不可用':'Unavailable';
@@ -1389,7 +1513,7 @@
   }
   function render() {
     el('top-card-count').textContent = onchainEnabled()&&walletAddress&&onchainOwnedCount!==null?onchainOwnedCount:state.inventory.length;
-    renderOpeningBroadcast(); renderShop(); renderCollection(); renderFusion(); renderMarket(); renderArena(); renderProfile();
+    renderOpeningBroadcast(); renderShop(); renderCollection(); renderFusion(); renderMarket(); renderSwap(); renderArena(); renderProfile();
   }
   function addDemoResources() {
     if(onchainEnabled()) { toast(language==='zh'?'链上模式不支持演示资产':'Demo assets are disabled in on-chain mode'); return; }
@@ -1578,6 +1702,9 @@
   document.addEventListener('click', event => {
     if (event.target.closest('#lang-zh')) { setLanguage('zh'); return; }
     if (event.target.closest('#lang-en')) { setLanguage('en'); return; }
+    if (event.target.closest('#swap-direction')) { toggleSwapDirection(); return; }
+    if (event.target.closest('#swap-retry')) { loadSwapPool(); return; }
+    if (event.target.closest('#swap-submit')) { submitSwap().catch(error=>{toast(error?.shortMessage||error?.message||'Swap failed');renderSwap();}); return; }
     const previewCard=event.target.closest('[data-preview-card]');
     if(previewCard) { showCardPreview(previewCard.dataset.previewCard); return; }
     if (event.target.closest('[data-refresh-sale-state]')) { if(walletAddress) refreshOnchainState().catch(error=>{saleStateStatus='error';renderShop();toast(error?.shortMessage||error?.message||'Unable to read sale state')}); else loadPublicSaleState(); return; }
@@ -1643,6 +1770,8 @@
     renderProfile();
   });
   el('catalog-search').addEventListener('input', event => { catalogQuery=event.target.value.trim(); renderCollection(); });
+  el('swap-amount').addEventListener('input',scheduleSwapQuote);
+  el('swap-slippage').addEventListener('change',scheduleSwapQuote);
   el('market-sort').addEventListener('change', event => { marketSort=event.target.value; renderMarket(); });
   el('wallet-connect').addEventListener('click',()=>walletAddress?switchView('profile'):connectWallet());
   el('mobile-menu').addEventListener('click', () => document.querySelector('.main-nav').classList.toggle('open'));
@@ -1678,6 +1807,8 @@
   if(onchainEnabled()) { state.usdt=0; state.inventory=[]; state.market=[]; state.marketVolume=0; state.packHistory=[]; state.activity=[]; state.deck=[]; state.sealedPacks=(state.sealedPacks||[]).filter(item=>item.onchain); }
   setWalletButton();
   render();
+  const startupView=new URLSearchParams(window.location.search).get('view');
+  if(startupView&&el(`view-${startupView}`)) switchView(startupView);
   if(onchainEnabled()) {
     loadPublicSaleState();
     window.setInterval(()=>{if(!document.hidden) loadOpeningBroadcast(true);},90_000);
