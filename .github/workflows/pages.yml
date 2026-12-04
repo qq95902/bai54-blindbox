@@ -31,59 +31,46 @@ jobs:
           ref: main
           path: site
       - name: Set up Node for the wallet runtime
-        if: github.ref_name == 'feature/bai-tcg-v2'
+        if: github.ref_name != 'main'
         uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install the pinned wallet runtime
-        if: github.ref_name == 'feature/bai-tcg-v2'
+        if: github.ref_name != 'main'
         working-directory: preview-source
         run: npm install --prefix ../wallet-runtime --no-save --ignore-scripts --package-lock=false ethers@6.17.0
-      - name: Assemble TCG at the site root
-        if: github.ref_name == 'feature/bai-tcg-v2'
+      - name: Assemble isolated TCG preview
+        if: github.ref_name != 'main'
         run: |
-          cp site/index.html site/legacy-blindbox.html
-          mkdir -p site/tcg-v2 site/assets/tcg site/tcg-v2/vendor
+          # Publish the current TCG app at the canonical domain root, with no versioned URL.
           rsync -a preview-source/tcg-v2/ site/tcg-v2/
-          rsync -a preview-source/assets/tcg/ site/assets/tcg/
+          mkdir -p site/assets/tcg
+          if [ -d preview-source/assets/tcg ]; then
+            rsync -a preview-source/assets/tcg/ site/assets/tcg/
+          else
+            rsync -a preview-source/tcg-v2-preview/assets/tcg/ site/assets/tcg/
+          fi
           cp preview-source/tcg-v2.html site/index.html
-          cat > site/tcg-v2.html <<'EOF'
-          <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./"><link rel="canonical" href="./"><title>BAI TCG</title><script>location.replace("./");</script></head><body><a href="./">Open BAI TCG</a></body></html>
-          EOF
-          cat > site/tcg-v2/index.html <<'EOF'
-          <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"><title>BAI TCG</title><script>location.replace("../");</script></head><body><a href="../">Open BAI TCG</a></body></html>
-          EOF
+          cp preview-source/tcg-v2.html site/tcg-v2.html
           cp preview-source/whitepaper.html site/whitepaper.html
           cp preview-source/mobile-preview.html site/mobile-preview.html
+          mkdir -p site/tcg-v2/vendor
           cp wallet-runtime/node_modules/ethers/dist/ethers.umd.min.js site/tcg-v2/vendor/
           cp wallet-runtime/node_modules/ethers/LICENSE.md site/tcg-v2/vendor/ETHERS-LICENSE.md
-          sed -i 's|href="./tcg-v2.html"|href="./"|; s/20261130-pending-open-animation/20261204-root/; s/20261201-mobile-readable/20261204-root/; s/20261201-card-marquee-v3/20261204-root/; s/20261201-release-check-v1/20261204-root/; s/20261201-config-single-source-v1/20261204-root/' site/index.html
           touch site/.nojekyll
-      - name: Verify TCG root assets
-        if: github.ref_name == 'feature/bai-tcg-v2'
-        run: |
-          test -f site/index.html
-          test -f site/tcg-v2/config.js
-          test -f site/tcg-v2/tcg.js
-          test -f site/tcg-v2/tcg.css
-          test -f site/tcg-v2/card-frame.css
-          test -f site/tcg-v2/vendor/ethers.umd.min.js
-          test -f site/assets/tcg/GC-001-anime-v2.jpg
-          test -f site/mobile-preview.html
-          grep -q 'BAI TCG · Crypto Genesis' site/index.html
-          ! grep -q 'href="./tcg-v2.html"' site/index.html
-          grep -q 'location.replace("./")' site/tcg-v2.html
-          grep -q 'location.replace("../")' site/tcg-v2/index.html
-      - name: Assemble isolated TCG preview
-        if: github.ref_name == 'feature/bai-tcg-v2'
-        run: |
+
+          # Keep the isolated preview URL available for regression checks.
           mkdir -p site/tcg-v2-preview
           if [ -d preview-source/tcg-v2-preview ]; then
             rsync -a preview-source/tcg-v2-preview/ site/tcg-v2-preview/
           fi
           rsync -a preview-source/tcg-v2/ site/tcg-v2-preview/tcg-v2/
           mkdir -p site/tcg-v2-preview/assets/tcg
-          rsync -a preview-source/assets/tcg/ site/tcg-v2-preview/assets/tcg/
+          if [ -d preview-source/assets/tcg ]; then
+            rsync -a preview-source/assets/tcg/ site/tcg-v2-preview/assets/tcg/
+          else
+            rsync -a preview-source/tcg-v2-preview/assets/tcg/ site/tcg-v2-preview/assets/tcg/
+          fi
           cp preview-source/tcg-v2.html site/tcg-v2-preview/tcg-v2.html
           cp preview-source/whitepaper.html site/tcg-v2-preview/whitepaper.html
           mkdir -p site/tcg-v2-preview/tcg-v2/vendor
@@ -91,7 +78,7 @@ jobs:
           cp wallet-runtime/node_modules/ethers/LICENSE.md site/tcg-v2-preview/tcg-v2/vendor/ETHERS-LICENSE.md
           touch site/tcg-v2-preview/.nojekyll
       - name: Verify isolated preview assets
-        if: github.ref_name == 'feature/bai-tcg-v2'
+        if: github.ref_name != 'main'
         run: |
           test -f site/tcg-v2-preview/tcg-v2.html
           test -f site/tcg-v2-preview/tcg-v2/tcg.css
@@ -100,6 +87,13 @@ jobs:
           test -f site/tcg-v2-preview/tcg-v2/tcg.js
           test -f site/tcg-v2-preview/tcg-v2/vendor/ethers.umd.min.js
           test -f site/tcg-v2-preview/assets/tcg/GC-001-anime-v2.jpg
+          test -f site/index.html
+          test -f site/mobile-preview.html
+          test -f site/tcg-v2/tcg.css
+          test -f site/tcg-v2/config.js
+          test -f site/tcg-v2/tcg.js
+          test -f site/tcg-v2/vendor/ethers.umd.min.js
+          test -f site/assets/tcg/GC-001-anime-v2.jpg
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site

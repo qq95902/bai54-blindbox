@@ -1,0 +1,40 @@
+{
+  "totalPacks": 10000,
+  "packsByTier": [
+    5000,
+    3000,
+    1500,
+    500
+  ],
+  "cardsPerPack": 5,
+  "nftMinted": 50000,
+  "sealedPacksMinted": 10000,
+  "baiPackRewardsFunded": "92500.0",
+  "baiPackRewardsPaid": "92500.0",
+  "baiInitialAllocation": {
+    "total": "100000000.0",
+    "liquidity": "39907500.0",
+    "liquidityAndPackRewards": "40000000.0",
+    "privateSaleAndMarketing": "10000000.0",
+    "nftHolders": "50000000.0",
+    "packRewards": "92500.0",
+    "perCardNFT": "1000.0",
+    "remainingCardClaims": "50000000.0"
+  },
+  "raritySupply": {
+    "R": 43525,
+    "SR": 4875,
+    "S": 1275,
+    "SS": 288,
+    "SSS": 37
+  },
+  "grossUsdt": "173800.0",
+  "liquidityUsdt": "86900.0",
+  "firstLevelReferralUsdt": "17379.812",
+  "secondLevelReferralUsdt": "5214.1316",
+  "operationsUsdt": "64306.0564",
+  "totalTransactions": 1269,
+  "totalGasUsed": "15450449347",
+  "elapsedSeconds": "4114.7",
+  "chain": "local sandbox (chainId 31337, mock USDT + mock VRF)"
+}
