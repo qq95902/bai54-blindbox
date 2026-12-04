@@ -175,7 +175,7 @@
 .pack-results { max-height: calc(90vh - 50px); }
 
 @media(max-width:620px) {
-  .result-card-grid { grid-template-columns: repeat(3,minmax(0,1fr)); max-height: 48vh; }
+  .result-card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); max-height: 48vh; }
   .pack-results { padding: 7px 2px 2px; }
   .pack-results h2 { font-size: 20px; margin-bottom: 12px; }
   .result-actions { position: sticky; bottom: 0; padding: 8px 2px 2px; background: linear-gradient(transparent,#191b1a 22%); }
@@ -208,3 +208,4 @@
 .rarity-odds-summary{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;padding:8px 15px;border-bottom:1px solid #ffffff12;color:#8c958d;font:8px var(--mono)}
 .rarity-odds-summary b{margin-left:5px;color:#e7d297;font:inherit}
 @media(max-width:560px){.rarity-odds{grid-template-columns:repeat(2,minmax(0,1fr))}.rarity-odds>div:nth-child(odd){border-right:0}.rarity-odds>div:last-child{border-right:0}.rarity-odds>.rarity-odds-heading{grid-column:1/-1}}
+@media(max-width:360px){.result-card-grid{grid-template-columns:minmax(0,1fr)}}

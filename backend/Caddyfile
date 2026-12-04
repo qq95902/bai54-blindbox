@@ -1,0 +1,10 @@
+baitcg.shop, www.baitcg.shop {
+	encode zstd gzip
+	root * /srv/site
+	file_server
+}
+
+{$API_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy api:8080
+}

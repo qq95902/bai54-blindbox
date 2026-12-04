@@ -116,17 +116,23 @@ try {
   await tx(cards.finalizeCatalog());
   ok(await cards.catalogFinalized() && await cards.catalogCursor() === 75n, '75-card catalog finalizes only after edition caps and metadata validate');
   const vault = await deploy('contracts/BAITCGCore.sol', 'BAITCGRewardsVault', [address[0], await cards.getAddress(), await usdt.getAddress()]);
-  const token = await deploy('contracts/BAITCGCore.sol', 'BAITCGToken', [parseUnits('100000000', 18), 300, 500, 150, 250, address[1], address[2], address[6], await factory.getAddress(), await usdt.getAddress(), await vault.getAddress()]);
+  const token = await deploy('contracts/BAITCGCore.sol', 'BAITCGToken', [parseUnits('1000000000', 18), 300, 500, 150, 250, address[1], address[2], address[7], address[6], await factory.getAddress(), await usdt.getAddress(), await vault.getAddress()]);
   const market = await deploy('contracts/BAITCGCore.sol', 'BAITCGMarketplace', [await cards.getAddress(), await usdt.getAddress(), await vault.getAddress(), 500]);
   const price = parseUnits('1.88', 18);
   const packNFT = await deploy('contracts/BAITCGCore.sol', 'BAITCGPackNFT', [address[0], 'ipfs://bafybeiexample/']);
   const packSale = await deploy('contracts/BAITCGCore.sol', 'BAITCGPackSale', [await vrf.getAddress(), `0x${'11'.repeat(32)}`, 1, 3, 1_500_000, true, await usdt.getAddress(), await cards.getAddress(), await packNFT.getAddress(), await token.getAddress(), address[7], address[6], [price, parseUnits('8.88',18), parseUnits('28.88',18), parseUnits('188.88',18)]]);
+  const sharedTreasurySale = await deploy('contracts/BAITCGCore.sol', 'BAITCGPackSale', [await vrf.getAddress(), `0x${'22'.repeat(32)}`, 2, 3, 1_500_000, true, await usdt.getAddress(), await cards.getAddress(), await packNFT.getAddress(), await token.getAddress(), address[7], address[7], [price, parseUnits('8.88',18), parseUnits('28.88',18), parseUnits('188.88',18)]]);
+  ok((await sharedTreasurySale.liquidityWallet()).toLowerCase() === (await sharedTreasurySale.operationsWallet()).toLowerCase(), 'test deployment accepts a shared liquidity and operations treasury');
   process.stdout.write(`Contracts USDT=${await usdt.getAddress()} BAI=${await token.getAddress()} market=${await market.getAddress()} packNFT=${await packNFT.getAddress()} packs=${await packSale.getAddress()}\n`);
   await tx(vault.setSources(await token.getAddress(), await market.getAddress()));
   await tx(packNFT.setMinter(await packSale.getAddress()));
   await tx(cards.setMinter(await packSale.getAddress()));
+  ok(!(await packSale.saleEnabled()), 'pack sales start closed after deployment until an authorized launch');
+  await revert('sales cannot open before pack rewards are funded', () => packSale.setSaleEnabled(true));
+  await revert('buyers cannot open the sale', () => packSale.connect(buyer).setSaleEnabled(true));
+  await revert('buyers cannot purchase while the sale is closed', () => packSale.connect(buyer).buyPacks(0,1,ZeroAddress));
   await tx(token.connect(direct).fundPackRewards(await packSale.getAddress()));
-  await tx(token.connect(direct).transfer(address[8],parseUnits('1000',18)));
+  await tx(token.connect(liquidity).transfer(address[8],parseUnits('1000',18)));
   await tx(factory.setPair(address[8]));
   const tierPackCaps = [5_000,3_000,1_500,500];
   const tierRarityCaps = [[23_500,1_250,213,35,2],[12_900,1_650,375,68,7],[5_625,1_350,412,98,15],[1_500,625,275,87,13]];
@@ -139,9 +145,12 @@ try {
     'four pack price points match deployment input');
   ok(await packSale.packRewardsFunded() && await token.balanceOf(await packSale.getAddress())===parseUnits('92500',18),
     'sale reward inventory is funded exactly once with the 92,500 BAI reserve');
+  await tx(packSale.setSaleEnabled(true));
+  ok(await packSale.saleEnabled(), 'the deployment controller can open the funded pack sale');
   ok((await Promise.all([0,1,2,3].map(index=>packSale.packReward(index)))).every((value,index)=>value===[1n,5n,15n,100n][index]*10n**18n),
     'the four tiers have fixed 1 / 5 / 15 / 100 BAI rewards per pack');
-  ok(await token.balanceOf(address[1]) === parseUnits('10000000',18), '10% private-sale and 90% ecosystem supply allocation totals the fixed token supply');
+  ok(await token.balanceOf(address[1]) === parseUnits('100000000',18) && (await token.balanceOf(address[7]))+(await token.balanceOf(address[8])) === parseUnits('399907500',18) && await token.nftHolderAllocation() === parseUnits('500000000',18) && await token.balanceOf(await vault.getAddress()) === parseUnits('500000000',18), '1 billion supply allocates 40% to liquidity and pack rewards, 10% to private sale and marketing, and the full 50% to NFT holders');
+  ok(await vault.cardRewardPerNFT() === parseUnits('10000',18) && await vault.remainingCardRewardPool() === parseUnits('500000000',18), 'the full 500 million BAI NFT-holder allocation divides evenly into 10,000 BAI across 50,000 card NFTs');
   await tx(usdt.mint(address[2], price));
   await tx(usdt.mint(address[1], price));
   await tx(usdt.connect(direct).approve(await packSale.getAddress(), price));
@@ -171,7 +180,7 @@ try {
   await tx(packSale.connect(direct).openPack(1, 0));
   await tx(packSale.connect(thirdParty).openPack(2, 0));
   ok(await cards.nextTokenId() === 11n, 'two packs reveal exactly ten NFT cards');
-  ok(await token.balanceOf(address[2])===parseUnits('89906501',18) && await token.balanceOf(address[4])===parseUnits('1',18),
+  ok(await token.balanceOf(address[2])===parseUnits('1',18) && await token.balanceOf(address[4])===parseUnits('1',18),
     'pack opening pays tier BAI rewards to the current NFT holder after an unopened pack transfer');
   ok((await usdt.balanceOf(address[7])) - liquidityBefore === price, 'exactly 50% of each pack payment reaches the liquidity wallet');
   ok((await usdt.balanceOf(address[3])) - secondBefore === price * 13n / 100n, 'inviter receives 10% direct plus 3% second-level referral across the two test purchases');
@@ -198,6 +207,12 @@ try {
   await tx(market.connect(buyer2).buy(1));
   ok(await cards.ownerOf(1) === address[5], 'market purchase transfers the escrowed NFT to the buyer');
   ok((await vault.unallocated(await usdt.getAddress())) - marketVaultBefore === parseUnits('0.5',18), '5% market fee is routed to the SSS-card reward vault');
+  await tx(cards.connect(thirdParty).transferFrom(address[4],address[5],6));
+  const claimBefore=await token.balanceOf(address[5]);
+  await tx(vault.connect(buyer2).claimCardAllocation(6));
+  ok(await token.balanceOf(address[5])-claimBefore===parseUnits('10000',18) && await vault.cardRewardClaimedForToken(6), 'the current NFT owner claims its full 10,000 BAI allocation once after receiving the NFT');
+  await revert('an address that does not own the NFT cannot claim its allocation',()=>vault.connect(direct).claimCardAllocation(2));
+  await revert('the same NFT allocation cannot be claimed twice',()=>vault.connect(buyer2).claimCardAllocation(6));
 
   const pair = address[8];
   const pairBefore = await token.balanceOf(pair);

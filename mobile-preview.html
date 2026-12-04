@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090d12">
+  <title>BAI TCG · 手机端检视</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#182637,#090d12 55%);color:#edf2f5;font:14px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.preview-shell{display:grid;justify-items:center;gap:14px;padding:24px 14px 30px}.preview-heading{width:min(100%,720px);display:flex;align-items:center;justify-content:space-between;gap:16px}.preview-heading h1{margin:0;font-size:20px;letter-spacing:.02em}.preview-heading p{margin:5px 0 0;color:#94a3af;font-size:13px}.sizes{display:flex;gap:6px;overflow:auto;max-width:100%;padding:4px}.sizes button{flex:none;border:1px solid #344758;border-radius:999px;background:#111923;color:#c6d2dc;padding:8px 11px;font:12px ui-monospace,monospace;cursor:pointer}.sizes button.active{border-color:#e8b80d;color:#f8cf35;background:#e8b80d16}.stage{width:100%;display:grid;justify-items:center;overflow:hidden;padding:6px 0 18px}.device{--scale:1;position:relative;flex:none;width:calc(var(--device-width) + 22px);height:calc(var(--device-height) + 100px);padding:10px;border:1px solid #4b5964;border-radius:40px;background:#080b0f;box-shadow:0 28px 80px #000a,0 0 0 5px #131a21;transform:scale(var(--scale));transform-origin:top center}.device-status{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;color:#f0f4f7;font-size:12px;font-weight:700}.island{position:absolute;left:50%;top:13px;width:95px;height:23px;transform:translateX(-50%);border-radius:999px;background:#000}.browser-bar{height:36px;margin:0 5px 9px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:#19212a;color:#dce3e9;font-size:12px}.browser-bar span{color:#9aa8b5}.screen{width:var(--device-width);height:var(--device-height);overflow:hidden;border-radius:14px;background:#080b10}.screen iframe{display:block;width:100%;height:100%;border:0;background:#080b10}.home-indicator{position:absolute;bottom:15px;left:50%;width:110px;height:4px;transform:translateX(-50%);border-radius:99px;background:#f5f6f7}.caption{width:min(100%,720px);color:#93a2af;font-size:12px;text-align:center}.caption b{color:#f0c52f}@media(max-height:760px){.preview-shell{padding-top:12px;gap:8px}.preview-heading{align-items:flex-start}.preview-heading h1{font-size:17px}}
+  </style>
+</head>
+<body>
+  <main class="preview-shell">
+    <header class="preview-heading"><div><h1>手机端检视窗口</h1><p>嵌入真实站点页面，可直接点导航检查不同功能。</p></div></header>
+    <nav class="sizes" aria-label="手机视口尺寸">
+      <button data-width="360" data-height="780">360 × 780</button><button data-width="375" data-height="812">375 × 812</button><button class="active" data-width="390" data-height="844">390 × 844</button><button data-width="430" data-height="932">430 × 932</button><button data-width="550" data-height="900">550 × 900</button>
+    </nav>
+    <section class="stage"><div class="device" id="device"><div class="device-status"><span>9:41</span><span>5G&nbsp; ▰</span></div><div class="island"></div><div class="browser-bar"><span>🔒&nbsp; baitcg.shop · 预览</span></div><div class="screen"><iframe title="BAI TCG 手机端网站预览" src="./tcg-v2.html?view=swap"></iframe></div><div class="home-indicator"></div></div></section>
+    <p class="caption"><b>交易预览连接 BSC 测试网。</b>测试代币没有现实价值；未创建流动性池时页面会显示无报价状态。</p>
+  </main>
+  <script>
+    const device=document.getElementById('device'),buttons=[...document.querySelectorAll('[data-width]')];let selected={width:390,height:844};
+    function resize(){const shellPadding=42,availableWidth=window.innerWidth-shellPadding,scale=Math.min(.82,availableWidth/(selected.width+36));device.style.setProperty('--device-width',`${selected.width}px`);device.style.setProperty('--device-height',`${selected.height}px`);device.style.setProperty('--scale',String(Math.max(.5,scale)));device.parentElement.style.height=`${(selected.height+100)*Math.max(.5,scale)+24}px`;}
+    buttons.forEach(button=>button.addEventListener('click',()=>{selected={width:Number(button.dataset.width),height:Number(button.dataset.height)};buttons.forEach(item=>item.classList.toggle('active',item===button));resize();}));window.addEventListener('resize',resize);resize();
+  </script>
+</body>
+</html>

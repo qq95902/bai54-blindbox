@@ -1,5 +1,5 @@
 import http from 'node:http';
-import { timingSafeEqual } from 'node:crypto';
+import { createCipheriv, createDecipheriv, randomBytes, timingSafeEqual } from 'node:crypto';
 import { ethers } from 'ethers';
 import { loadConfig } from './config.mjs';
 import { createPool, migrate, heartbeat } from './db.mjs';
@@ -15,6 +15,51 @@ let activeProvider = 0;
 const publicOrigins = new Set((process.env.PUBLIC_SITE_ORIGINS || 'https://qq95902.github.io')
   .split(',').map((origin) => origin.trim()).filter(Boolean));
 const apiReadsByIp = new Map();
+const physicalClaimChallenges = new Map();
+
+function physicalClaimKey() {
+  const value = process.env.PHYSICAL_CLAIMS_ENCRYPTION_KEY || '';
+  if (!/^[0-9a-f]{64}$/i.test(value)) return null;
+  return Buffer.from(value, 'hex');
+}
+
+function physicalClaimsConfigured() {
+  const adminToken = process.env.PHYSICAL_CLAIMS_ADMIN_TOKEN || '';
+  return Boolean(physicalClaimKey() && adminToken.length >= 32 && !adminToken.startsWith('REPLACE_'));
+}
+
+function encryptShippingData(value) {
+  const key = physicalClaimKey();
+  if (!key) return null;
+  const iv = randomBytes(12);
+  const cipher = createCipheriv('aes-256-gcm', key, iv);
+  const ciphertext = Buffer.concat([cipher.update(JSON.stringify(value), 'utf8'), cipher.final()]);
+  return { iv: iv.toString('hex'), tag: cipher.getAuthTag().toString('hex'), ciphertext: ciphertext.toString('hex') };
+}
+
+function decryptShippingData(row) {
+  const key = physicalClaimKey();
+  if (!key) throw new Error('PHYSICAL_CLAIMS_ENCRYPTION_KEY is not configured');
+  const decipher = createDecipheriv('aes-256-gcm', key, Buffer.from(row.encryption_iv, 'hex'));
+  decipher.setAuthTag(Buffer.from(row.encryption_tag, 'hex'));
+  return JSON.parse(Buffer.concat([decipher.update(Buffer.from(row.shipping_ciphertext, 'hex')), decipher.final()]).toString('utf8'));
+}
+
+async function readJsonBody(req, maxBytes = 12_000) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > maxBytes) throw Object.assign(new Error('request_too_large'), { statusCode: 413 });
+    chunks.push(chunk);
+  }
+  try { return JSON.parse(Buffer.concat(chunks).toString('utf8')); }
+  catch { throw Object.assign(new Error('invalid_json'), { statusCode: 400 }); }
+}
+
+function isSafeField(value, maxLength) {
+  return typeof value === 'string' && value.trim().length > 0 && value.trim().length <= maxLength && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value);
+}
 
 function isRateLimited(ip, pathname, now = Date.now()) {
   const limit = pathname === '/v1/cards' || pathname === '/v1/tcg/cards' ? 60 : 120;
@@ -50,7 +95,7 @@ async function getChainStatus() {
 }
 
 function routeTemplate(pathname) {
-  if (pathname === '/healthz' || pathname === '/readyz' || pathname === '/metrics' || pathname === '/v1/status' || ['/v1/cards','/v1/tcg/cards','/v1/tcg/packs','/v1/tcg/market','/v1/tcg/referrals','/v1/tcg/rewards'].includes(pathname)) return pathname;
+  if (pathname === '/healthz' || pathname === '/readyz' || pathname === '/metrics' || pathname === '/v1/status' || ['/v1/cards','/v1/tcg/cards','/v1/tcg/packs','/v1/tcg/market','/v1/tcg/referrals','/v1/tcg/rewards','/v1/tcg/physical-claims/status','/v1/tcg/physical-claims/challenge','/v1/tcg/physical-claims','/v1/admin/tcg/physical-claims'].includes(pathname)) return pathname;
   return '/not-found';
 }
 
@@ -80,7 +125,7 @@ const server = http.createServer(async (req, res) => {
   if (origin && publicOrigins.has(origin)) {
     res.setHeader('access-control-allow-origin', origin);
     res.setHeader('vary', 'Origin');
-    res.setHeader('access-control-allow-methods', 'GET, OPTIONS');
+    res.setHeader('access-control-allow-methods', 'GET, POST, OPTIONS');
     res.setHeader('access-control-allow-headers', 'content-type');
   }
   let status = 500;
@@ -93,8 +138,90 @@ const server = http.createServer(async (req, res) => {
         status = 429; return json(res, status, { error: 'rate_limited' });
       }
     }
+    if (req.method === 'POST' && pathname.startsWith('/v1/tcg/physical-claims')) {
+      const ip = resolveClientIp(req.socket.remoteAddress, req.headers['x-forwarded-for'], config.trustedProxyIps);
+      if (isRateLimited(ip, pathname)) { res.setHeader('retry-after', '60'); status = 429; return json(res, status, { error: 'rate_limited' }); }
+    }
     if (req.method === 'OPTIONS' && origin && publicOrigins.has(origin)) {
       status = 204; res.writeHead(status); return res.end();
+    }
+    if (req.method === 'GET' && pathname === '/v1/tcg/physical-claims/status') {
+      status = 200; return json(res, status, { available: physicalClaimsConfigured() });
+    }
+    if (req.method === 'POST' && pathname === '/v1/tcg/physical-claims/challenge') {
+      if (!origin || !publicOrigins.has(origin)) { status = 403; return json(res, status, { error: 'origin_not_allowed' }); }
+      const body = await readJsonBody(req, 2048);
+      if (!ethers.isAddress(body.address) || !/^\d{1,20}$/.test(String(body.tokenId || ''))) { status = 400; return json(res, status, { error: 'invalid_wallet_or_token' }); }
+      if (!physicalClaimsConfigured()) { status = 503; return json(res, status, { error: 'physical_claims_not_configured' }); }
+      const address = ethers.getAddress(body.address);
+      const tokenId = String(body.tokenId);
+      const nonce = randomBytes(24).toString('hex');
+      const expiresAt = Date.now() + 5 * 60_000;
+      const message = [
+        'BAI TCG · Physical Card Claim',
+        `Origin: ${origin}`,
+        `Wallet: ${address}`,
+        `Card Token ID: ${tokenId}`,
+        `Chain ID: ${config.chainId}`,
+        `Nonce: ${nonce}`,
+        `Expires: ${new Date(expiresAt).toISOString()}`,
+        'Sign to authorize this off-chain shipping request. This does not send a blockchain transaction.'
+      ].join('\n');
+      for (const [key, value] of physicalClaimChallenges) if (value.expiresAt <= Date.now()) physicalClaimChallenges.delete(key);
+      if (physicalClaimChallenges.size > 10_000) physicalClaimChallenges.delete(physicalClaimChallenges.keys().next().value);
+      physicalClaimChallenges.set(`${address.toLowerCase()}:${tokenId}`, { message, expiresAt, origin });
+      status = 200; return json(res, status, { message, expiresAt });
+    }
+    if (req.method === 'POST' && pathname === '/v1/tcg/physical-claims') {
+      if (!origin || !publicOrigins.has(origin)) { status = 403; return json(res, status, { error: 'origin_not_allowed' }); }
+      if (!physicalClaimsConfigured()) { status = 503; return json(res, status, { error: 'physical_claims_not_configured' }); }
+      const body = await readJsonBody(req);
+      if (!ethers.isAddress(body.address) || !/^\d{1,20}$/.test(String(body.tokenId || '')) || typeof body.signature !== 'string') { status = 400; return json(res, status, { error: 'invalid_claim' }); }
+      const address = ethers.getAddress(body.address);
+      const tokenId = String(body.tokenId);
+      const challengeKey = `${address.toLowerCase()}:${tokenId}`;
+      const challenge = physicalClaimChallenges.get(challengeKey);
+      if (!challenge || challenge.expiresAt <= Date.now() || challenge.origin !== origin) { physicalClaimChallenges.delete(challengeKey); status = 401; return json(res, status, { error: 'challenge_expired' }); }
+      let signer;
+      try { signer = ethers.verifyMessage(challenge.message, body.signature); }
+      catch { status = 401; return json(res, status, { error: 'invalid_signature' }); }
+      physicalClaimChallenges.delete(challengeKey);
+      if (signer.toLowerCase() !== address.toLowerCase()) { status = 401; return json(res, status, { error: 'wallet_signature_mismatch' }); }
+      const fields = ['recipient','phone','country','region','city','postalCode','addressLine1'];
+      const limits = { recipient:100, phone:40, country:80, region:100, city:100, postalCode:24, addressLine1:240 };
+      if (body.privacyConsent !== true || fields.some(field => !isSafeField(body[field], limits[field])) || (body.addressLine2 !== undefined && body.addressLine2 !== '' && !isSafeField(body.addressLine2, 240)) || (body.deliveryNote !== undefined && body.deliveryNote !== '' && !isSafeField(body.deliveryNote, 240))) {
+        status = 400; return json(res, status, { error: 'invalid_shipping_fields' });
+      }
+      let owner;
+      try {
+        await getChainStatus();
+        owner = await new ethers.Contract(config.contracts.cards, ['function ownerOf(uint256) view returns(address)'], providers[activeProvider]).ownerOf(tokenId);
+      } catch (error) {
+        if (error?.code === 'CALL_EXCEPTION') { status = 404; return json(res, status, { error: 'card_not_found' }); }
+        status = 503; return json(res, status, { error: 'owner_verification_unavailable' });
+      }
+      if (owner.toLowerCase() !== address.toLowerCase()) { status = 403; return json(res, status, { error: 'wallet_does_not_own_card' }); }
+      const sealed = encryptShippingData(Object.fromEntries([...fields,'addressLine2','deliveryNote'].map(field => [field, String(body[field] || '').trim()])));
+      if (!sealed) { status = 503; return json(res, status, { error: 'physical_claims_not_configured' }); }
+      try {
+        const result = await pool.query(
+          `INSERT INTO physical_card_claims(chain_id,wallet_address,token_id,privacy_consent,shipping_ciphertext,encryption_iv,encryption_tag)
+           VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING id,created_at`,
+          [config.chainId,address.toLowerCase(),tokenId,body.privacyConsent,sealed.ciphertext,sealed.iv,sealed.tag]
+        );
+        status = 201; return json(res, status, { claimId: result.rows[0].id, status: 'received', createdAt: result.rows[0].created_at });
+      } catch (error) {
+        if (error.code === '23505') { status = 409; return json(res, status, { error: 'card_already_claimed' }); }
+        throw error;
+      }
+    }
+    if (req.method === 'GET' && pathname === '/v1/admin/tcg/physical-claims') {
+      const token = process.env.PHYSICAL_CLAIMS_ADMIN_TOKEN || '';
+      const actual = Buffer.from(req.headers.authorization || '');
+      const expected = Buffer.from(`Bearer ${token}`);
+      if (!token || actual.length !== expected.length || !timingSafeEqual(actual, expected)) { status = 404; return json(res, status, { error: 'not_found' }); }
+      const { rows } = await pool.query(`SELECT id,chain_id,wallet_address,token_id,status,privacy_consent,privacy_consent_at,created_at,shipping_ciphertext,encryption_iv,encryption_tag FROM physical_card_claims ORDER BY created_at DESC LIMIT 500`);
+      status = 200; return json(res, status, { claims: rows.map(row => ({ id: row.id, chainId: Number(row.chain_id), wallet: row.wallet_address, tokenId: row.token_id, status: row.status, privacyConsent: row.privacy_consent, privacyConsentAt: row.privacy_consent_at, createdAt: row.created_at, shipping: decryptShippingData(row) })) });
     }
     if (req.method === 'GET' && pathname === '/healthz') {
       status = 200; return json(res, status, { status: 'ok' });
@@ -118,12 +245,31 @@ const server = http.createServer(async (req, res) => {
          ORDER BY service_name`
       );
       const cursor = await pool.query('SELECT contract_address, block_number FROM indexer_cursors WHERE chain_id = $1 ORDER BY contract_address', [config.chainId]);
+      const cursorByAddress = new Map(cursor.rows.map((row) => [row.contract_address.toLowerCase(), Number(row.block_number)]));
+      const safeHead = Math.max(0, chain.blockNumber - config.confirmations);
+      const indexerContracts = Object.entries(config.contracts).map(([name, address]) => {
+        const blockNumber = cursorByAddress.get(address.toLowerCase()) ?? null;
+        return { name, address: address.toLowerCase(), blockNumber, lagBlocks: blockNumber === null ? null : Math.max(0, safeHead - blockNumber) };
+      });
+      const indexerService = rows.find((row) => row.service_name === 'indexer');
+      const completeCursors = indexerContracts.every((item) => item.blockNumber !== null);
+      const maxLagBlocks = completeCursors ? Math.max(...indexerContracts.map((item) => item.lagBlocks)) : null;
+      const maxAllowedLagBlocks = config.indexerMaxLagBlocks;
+      const indexerReady = Boolean(indexerService && completeCursors && maxLagBlocks <= maxAllowedLagBlocks);
       status = 200;
       return json(res, status, {
         chainId: config.chainId,
         latestBlock: chain.blockNumber,
         indexedContracts: cursor.rows.map((row) => ({ address: row.contract_address, blockNumber: Number(row.block_number) })),
-        services: rows.map((row) => ({ name: row.service_name, instance: row.instance_id, heartbeatAt: row.heartbeat_at, details: row.details }))
+        services: rows.map((row) => ({ name: row.service_name, instance: row.instance_id, heartbeatAt: row.heartbeat_at, details: row.details })),
+        indexer: {
+          running: Boolean(indexerService),
+          ready: indexerReady,
+          safeHead,
+          maxLagBlocks,
+          maxAllowedLagBlocks,
+          contracts: indexerContracts
+        }
       });
     }
     if (req.method === 'GET' && ['/v1/cards','/v1/tcg/cards'].includes(pathname)) {
@@ -284,8 +430,8 @@ const server = http.createServer(async (req, res) => {
     status = 404;
     return json(res, status, { error: 'not_found' });
   } catch (error) {
-    status = 500;
-    return json(res, status, { error: 'internal_error', requestId: id });
+    status = error.statusCode || 500;
+    return json(res, status, { error: status < 500 ? error.message : 'internal_error', requestId: id });
   } finally {
     const durationMs = Number(process.hrtime.bigint() - started) / 1e6;
     metrics.requests++;

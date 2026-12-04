@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>BAI TCG · Testnet Wallet Deploy</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101216;--panel:#191d23;--line:#303a46;--gold:#f5bd19;--text:#edf1f5;--muted:#a1adba;--green:#75dcaa;--red:#ff7390}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 55% -15%,#30303a 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{width:min(980px,calc(100% - 32px));margin:40px auto}.brand{font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:800}.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}h1{font-size:30px;margin:8px 0 6px}.subtitle{color:var(--muted);margin:0 0 22px}.panel{background:linear-gradient(145deg,#1b2028,#15181e);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}button,select{border:1px solid #495768;border-radius:10px;padding:12px 16px;background:#232b35;color:var(--text);font-weight:700;font-size:14px}button{cursor:pointer}button.primary{background:var(--gold);border-color:var(--gold);color:#151515}button:disabled{opacity:.45;cursor:not-allowed}.badge{padding:7px 10px;border:1px solid var(--line);border-radius:20px;color:var(--muted);font:12px ui-monospace,monospace}.status{font-family:ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere}.ok{color:var(--green)}.bad{color:var(--red)}.notice{border-left:3px solid var(--gold);padding:10px 14px;background:#202329;color:#c7d0d8}.steps{padding-left:22px}.steps li{padding:4px 0;color:var(--muted)}.steps li.done{color:var(--green)}.steps li.active{color:var(--gold)}pre{white-space:pre-wrap;word-break:break-all;background:#101318;border:1px solid #29313b;border-radius:10px;padding:14px;max-height:300px;overflow:auto;font-size:12px;color:#c6d3df}.small{font-size:12px;color:var(--muted)}.right{margin-left:auto}@media(max-width:600px){.wrap{margin:18px auto}h1{font-size:25px}.panel{padding:16px}}
+  </style>
+  <script src="/node_modules/ethers/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <div class="head"><div class="brand">BAI TCG · BSC TESTNET</div><span id="network" class="badge">Chain ID 97</span></div>
+    <h1>插件钱包部署</h1>
+    <p class="subtitle">只在 BSC 测试网运行。连接不签名；每笔部署和配置交易都会单独弹出钱包确认。</p>
+    <section class="panel">
+      <div class="row"><label for="wallets">钱包插件</label><select id="wallets"></select><button id="connect">连接钱包</button><button id="switch-network" disabled>切换到 BSC Testnet</button><span id="account" class="badge">未连接</span></div>
+      <p id="wallet-status" class="status">正在读取本地测试网配置…</p>
+    </section>
+    <section class="panel">
+      <div class="row"><strong>测试网准备</strong><span class="badge right">只使用测试资产</span></div>
+      <p class="small">支付币为本项目部署的 tUSDT 测试代币，不是官方 USDT；VRF 使用 Chainlink v2.5。</p>
+      <div class="row"><button id="test-token" disabled>部署 tUSDT 测试币</button><button id="faucet" disabled>领取 10,000 tUSDT</button></div>
+      <div class="row" style="margin-top:12px"><button id="create-subscription" disabled>创建 Chainlink VRF 订阅</button><label for="vrf-funding">充值测试 BNB</label><input id="vrf-funding" value="0.1" inputmode="decimal" style="width:120px;border:1px solid #495768;border-radius:10px;padding:12px;background:#171b21;color:var(--text)"><button id="fund-subscription" disabled>充值订阅</button></div>
+      <div class="row" id="vrf-recovery-row" style="margin-top:12px;display:none"><label for="vrf-tx-hash">已确认的订阅交易</label><input id="vrf-tx-hash" placeholder="0x…" style="flex:1;min-width:280px;border:1px solid #495768;border-radius:10px;padding:12px;background:#171b21;color:var(--text)"><button id="recover-vrf" disabled>恢复订阅编号</button></div>
+      <p id="setup-status" class="status">连接 BSC Testnet 钱包后，可在此准备测试资产和 VRF。</p>
+    </section>
+    <section class="panel">
+      <div class="row"><strong>部署计划</strong><span id="plan-state" class="badge right">准备中</span></div>
+      <ol id="steps" class="steps">
+        <li>部署 6 个合约</li><li>写入 75 张卡牌目录并封存目录</li><li>关联 NFT、市场、奖励金库与 VRF</li><li>保存测试网部署记录</li>
+      </ol>
+      <div class="notice">预计约 27 笔钱包交易；可从已完成进度续接。</div>
+      <div class="row" style="margin-top:16px"><button id="preflight">运行部署前检查</button><button id="deploy" class="primary" disabled>开始部署</button></div>
+      <div class="row" style="margin-top:12px"><span id="sale-status" class="status">连接部署钱包后可查看销售状态。</span><button id="sale-toggle" disabled>开放测试网销售</button></div>
+    </section>
+    <section class="panel"><strong>交易进度</strong><pre id="log">等待连接钱包。</pre></section>
+    <section class="panel"><strong>部署结果</strong><pre id="result">部署完成后显示合约地址。</pre></section>
+    <p class="small">页面只在本机 127.0.0.1 提供；不会读取、上传或保存私钥。钱包地址仅用于当前部署和本地部署记录。</p>
+  </main>
+  <script type="module">
+    const {BrowserProvider,Contract,ContractFactory,JsonRpcProvider,formatUnits,parseUnits,getAddress,Interface}=window.ethers;
+    const $=(id)=>document.getElementById(id);const logLines=[];let plan,provider,signer,account,record,artifacts={};
+    const output=(text,kind='')=>{logLines.push(text);$('log').textContent=logLines.join('\n');$('log').className=`status ${kind}`;$('log').scrollTop=$('log').scrollHeight;};
+    const status=(text,kind='')=>{ $('wallet-status').textContent=text;$('wallet-status').className=`status ${kind}`; };
+    const setupStatus=(text,kind='')=>{ $('setup-status').textContent=text;$('setup-status').className=`status ${kind}`; };
+    const setStep=(index,state)=>{const items=[...$('steps').children];if(items[index])items[index].className=state;};
+    const getInjected=()=>{
+      const all=[window.okxwallet,...(window.ethereum?.providers||[]),window.ethereum,window.BinanceChain].filter(Boolean);
+      const unique=[...new Set(all)];$('wallets').replaceChildren();
+      unique.forEach((p,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=p.isOKXWallet||p===window.okxwallet?'OKX Wallet':p.isBinanceWallet?'Binance Wallet':p.isMetaMask?'MetaMask':p.isCoinbaseWallet?'Coinbase Wallet':`EVM Wallet ${i+1}`;$('wallets').append(option);});
+      return unique;
+    };
+    const injected=getInjected();
+    let rpc;
+    async function fetchArtifact(name){if(!artifacts[name]){const response=await fetch(`/artifacts/tcg/${name}.json`);if(!response.ok)throw new Error(`合约文件读取失败：${name}`);artifacts[name]=await response.json();}return artifacts[name];}
+    function matchesExistingPlan(existing,next){
+      if(!existing)return false;
+      const left=structuredClone(existing),right=structuredClone(next);
+      if(record?.contracts?.token){
+        record.deploymentSnapshots ||= {};
+        record.deploymentSnapshots.tokenWalletRolesAtDeployment ||= left.wallets;
+        left.wallets=right.wallets;
+      }
+      return JSON.stringify(left)===JSON.stringify(right);
+    }
+    async function save(){const response=await fetch('/__save-deployment',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(record)});if(!response.ok)throw new Error(`本地部署记录保存失败：${await response.text()}`);}
+    async function assertWallet(){const accounts=await provider.send('eth_accounts',[]);const chainId=Number.parseInt(await provider.send('eth_chainId',[]),16);if(chainId!==97)throw new Error('钱包网络已改变；请切回 BSC Testnet 后重新连接。');if(!accounts.length||getAddress(accounts[0]).toLowerCase()!==account.toLowerCase())throw new Error('钱包账户已改变；请重新连接原部署账户。');}
+    async function legacyTxOverrides(request){const priority=BigInt(await rpc.send('eth_gasPrice',[]));const maxPriorityFeePerGas=priority>100_000_000n?priority:100_000_000n;const maxFeePerGas=maxPriorityFeePerGas*2n;const fees={type:2,maxPriorityFeePerGas,maxFeePerGas};const estimate=await rpc.estimateGas({...request,from:account,...fees});return{...fees,gasLimit:estimate*120n/100n+10_000n};}
+    function revertData(error){const seen=new Set(),visit=(value)=>{if(!value||typeof value!=='object'||seen.has(value))return'';seen.add(value);for(const key of ['data','result','return','error','info','cause']){const nested=value[key];if(typeof nested==='string'&&/^0x[0-9a-fA-F]{8,}$/.test(nested))return nested;if(nested&&typeof nested==='object'){const found=visit(nested);if(found)return found;}}return'';};return visit(error);}
+    function revertReason(error,abi){const data=revertData(error);if(data&&abi){try{const decoded=new Interface(abi).parseError(data);if(decoded)return `${decoded.name}${decoded.args?.length?`(${Array.from(decoded.args).join(', ')})`:''}`;}catch{}}return error?.shortMessage||error?.message||String(error);}
+    async function sendWalletTransaction(request,overrides){
+      const wallet=getInjected()[Number($('wallets').value)];if(!wallet?.request)throw new Error('当前钱包不支持交易请求。');
+      const quantity=(value)=>`0x${BigInt(value).toString(16)}`;
+      const tx={from:account,to:request.to,data:request.data||'0x',value:quantity(request.value??0),gas:quantity(overrides.gasLimit),type:'0x2',maxFeePerGas:quantity(overrides.maxFeePerGas),maxPriorityFeePerGas:quantity(overrides.maxPriorityFeePerGas)};
+      const hash=await wallet.request({method:'eth_sendTransaction',params:[tx]});
+      if(typeof hash!=='string'||!/^0x[0-9a-fA-F]{64}$/.test(hash))throw new Error(`钱包未返回交易哈希（${String(hash)}）；检查 OKX 是否仍有待确认交易。`);
+      return hash;
+    }
+    async function connect(){
+      const wallet=getInjected()[Number($('wallets').value)];if(!wallet)throw new Error('未检测到可用的 EVM 插件钱包。');
+      provider=new BrowserProvider(wallet,'any');const accounts=await provider.send('eth_requestAccounts',[]);if(!accounts?.length)throw new Error('钱包未返回账户。');
+      account=getAddress(accounts[0]);const network=await provider.getNetwork();
+      $('account').textContent=`${account.slice(0,6)}…${account.slice(-4)}`;
+      $('network').textContent=`Chain ID ${network.chainId}`;
+      signer=await provider.getSigner();
+      if(network.chainId!==97n){status(`当前钱包网络 Chain ID ${network.chainId}，请切换到 BSC Testnet（97）。`,'bad');$('deploy').disabled=true;$('switch-network').disabled=false;return;}
+      $('switch-network').disabled=true;status('钱包已连接 · BSC Testnet','ok');$('deploy').disabled=false;
+      $('test-token').disabled=Boolean(plan?.params.usdt);$('faucet').disabled=!plan?.params.usdt;
+      $('create-subscription').disabled=Boolean(plan?.params.vrfSubscriptionId);$('fund-subscription').disabled=!plan?.params.vrfSubscriptionId;
+      $('vrf-recovery-row').style.display=plan?.needsVrfSubscription?'flex':'none';$('recover-vrf').disabled=!plan?.needsVrfSubscription;
+      await loadRecord();
+    }
+    async function switchNetwork(){
+      const wallet=getInjected()[Number($('wallets').value)];if(!wallet)throw new Error('未检测到插件钱包。');
+      try{await wallet.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x61'}]});}
+      catch(error){
+        if(error.code!==4902)throw error;
+        await wallet.request({method:'wallet_addEthereumChain',params:[{chainId:'0x61',chainName:'BNB Smart Chain Testnet',nativeCurrency:{name:'tBNB',symbol:'tBNB',decimals:18},rpcUrls:['https://bsc-testnet-dataseed.bnbchain.org'],blockExplorerUrls:['https://testnet.bscscan.com']}]});
+        await wallet.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x61'}]});
+      }
+      await connect();
+    }
+    async function loadRecord(){
+      const response=await fetch('/deployments/bai-tcg-bsc-testnet-v2.json');
+      record=response.ok?await response.json():null;
+      if(record){if(record.params?.deployer?.toLowerCase()!==account.toLowerCase())throw new Error('已有部署记录使用了另一个部署钱包；为避免覆盖，停止连接。');$('plan-state').textContent='可续接';}
+      await refreshSaleControl();
+    }
+    async function refreshSaleControl(){
+      const button=$('sale-toggle'),label=$('sale-status');
+      button.disabled=true;
+      if(!signer||!record?.contracts?.packSale){label.textContent='连接部署钱包后可查看销售状态。';return;}
+      try{
+        const sale=new Contract(record.contracts.packSale,['function saleController() view returns(address)','function saleEnabled() view returns(bool)','function packRewardsFunded() view returns(bool)'],rpc);
+        const [controller,enabled,funded]=await Promise.all([sale.saleController(),sale.saleEnabled(),sale.packRewardsFunded()]);
+        const isController=controller.toLowerCase()===account.toLowerCase();
+        label.textContent=`测试网卡包销售：${enabled?'已开放':'已关闭'}；奖励储备：${funded?'已到账':'未到账'}${isController?'；当前钱包有控制权':'；当前钱包无控制权'}`;
+        button.textContent=enabled?'关闭测试网销售':'开放测试网销售';
+        button.dataset.next=String(!enabled);
+        button.disabled=!isController||(!enabled&&!funded);
+      }catch(error){label.textContent=`销售状态读取失败：${error.shortMessage||error.message}`;}
+    }
+    async function toggleSale(){
+      if(!provider||!signer||!record?.contracts?.packSale)throw new Error('先连接部署钱包并加载完整的测试网部署记录。');
+      await assertWallet();
+      const sale=new Contract(record.contracts.packSale,['function saleController() view returns(address)','function saleEnabled() view returns(bool)','function packRewardsFunded() view returns(bool)','function setSaleEnabled(bool enabled)'],signer);
+      const [controller,enabled,funded]=await Promise.all([sale.saleController(),sale.saleEnabled(),sale.packRewardsFunded()]);
+      if(controller.toLowerCase()!==account.toLowerCase())throw new Error('当前钱包不是卡包销售控制钱包。');
+      if(!enabled&&!funded)throw new Error('开包奖励储备未到账，不能开放销售。');
+      const next=!enabled;setupStatus(`请在 OKX 中确认${next?'开放':'关闭'}测试网卡包销售。`);
+      const tx=await sale.setSaleEnabled(next);record.transactions ||= {};record.transactions.saleEnabled=tx.hash;await save();
+      output(`销售开关交易已提交：${tx.hash}`,'ok');const receipt=await tx.wait(1);
+      if(!receipt||receipt.status!==1)throw new Error(`销售开关交易未成功确认：${tx.hash}`);
+      record.saleEnabled=await sale.saleEnabled();await save();setupStatus(`测试网卡包销售${record.saleEnabled?'已开放':'已关闭'}。`,'ok');output(`测试网卡包销售${record.saleEnabled?'已开放':'已关闭'} · ${tx.hash}`,'ok');await refreshSaleControl();
+    }
+    async function preflight(){
+      if(!plan)throw new Error('本地部署计划未读取成功。');if(!provider||!signer)throw new Error('先连接插件钱包。');
+      const network=await provider.getNetwork();if(network.chainId!==97n)throw new Error('钱包必须连接 BSC Testnet（Chain ID 97）。');
+      const chain=await rpc.getNetwork();if(chain.chainId!==97n)throw new Error('只读 RPC 返回的链 ID 不是 97。');
+      const balance=await rpc.getBalance(account);if(balance===0n)throw new Error('部署钱包没有测试网 BNB。');
+      const usdt=new Contract(plan.params.usdt,['function decimals() view returns(uint8)','function balanceOf(address) view returns(uint256)'],rpc);
+      const decimals=Number(await usdt.decimals());if(decimals!==plan.params.usdtDecimals)throw new Error('测试 USDT 小数位与部署计划不一致。');
+      const router=new Contract(plan.params.pancakeV2Router,['function factory() view returns(address)'],rpc);if((await router.factory()).toLowerCase()!==plan.params.pancakeV2Factory.toLowerCase())throw new Error('Pancake 工厂地址与部署计划不一致。');
+      const coordinator=new Contract(plan.params.vrfCoordinator,['function getSubscription(uint256) view returns(uint96 balance,uint96 nativeBalance,uint64 reqCount,address owner,address[] consumers)'],rpc);
+      const sub=await coordinator.getSubscription(plan.params.vrfSubscriptionId);if(sub.owner.toLowerCase()!==account.toLowerCase())throw new Error(`VRF 订阅所有者 ${sub.owner} 与当前钱包不一致。`);
+      if(plan.params.vrfNativePayment?sub.nativeBalance===0n:sub.balance===0n)throw new Error('VRF 订阅没有对应的充值余额。');
+      plan.params.deployer=account;
+      for(const key of Object.keys(plan.params.wallets)){plan.params.wallets[key]=plan.roleOverrides[key]?getAddress(plan.roleOverrides[key]):account;}
+      if(plan.params.wallets.ecosystemWallet.toLowerCase()!==account.toLowerCase())throw new Error('插件钱包部署要求 BAI_ECOSYSTEM_WALLET 留空或设为当前钱包，确保测试网奖励储备可以由你在插件钱包中完成。');
+      if(record&&!matchesExistingPlan(record.params,plan.params))throw new Error('本地已有部分部署配置与当前计划不同，拒绝覆盖。');
+      if(record?.contracts?.cards){
+        const catalog=new Contract(record.contracts.cards,['function rarityOfCode(uint8) view returns(uint8)','function editionCapOfCode(uint8) view returns(uint16)'],rpc);
+        const rarityTotals=[0,0,0,0,0],mismatches=[];
+        for(let start=1;start<=75;start+=10){
+          const end=Math.min(start+10,76);
+          const rows=await Promise.all(Array.from({length:end-start},async(_,offset)=>{const code=start+offset;const [rarity,cap]=await Promise.all([catalog.rarityOfCode(code),catalog.editionCapOfCode(code)]);return{code,rarity:Number(rarity),cap:Number(cap)};}));
+          for(const row of rows){const index=row.code-1;rarityTotals[row.rarity]+=row.cap;if(row.rarity!==plan.params.catalogRarities[index]||row.cap!==plan.params.editionCaps[index])mismatches.push(`GC-${String(row.code).padStart(3,'0')} 链上=${row.rarity}/${row.cap} 计划=${plan.params.catalogRarities[index]}/${plan.params.editionCaps[index]}`);}
+        }
+        const expected=[43525,4875,1275,288,37];
+        if(mismatches.length||rarityTotals.some((total,index)=>total!==expected[index]))throw new Error(`已部署的卡牌目录与卡包合约校验不匹配（普通/稀有/超稀有/史诗/传说总量：${rarityTotals.join('/')}；要求：${expected.join('/')}）。${mismatches.slice(0,8).join('；')}${mismatches.length>8?`；另有 ${mismatches.length-8} 张不匹配`:''}。卡牌目录已封存，不能原地修改。`);
+        output(`链上卡牌目录校验通过：75 款，稀有度总量 ${rarityTotals.join('/')}。`,'ok');
+      }
+      if(record?.contracts?.cards&&record?.contracts?.vault&&record?.contracts?.token&&record?.contracts?.market&&record?.contracts?.packNFT){
+        const artifact=await fetchArtifact('BAITCGPackSale');
+        const factory=new ContractFactory(artifact.abi,artifact.bytecode,signer);
+        const prices=plan.params.packPrices.map(price=>parseUnits(price,plan.params.usdtDecimals));
+        const args=[plan.params.vrfCoordinator,plan.params.vrfKeyHash,plan.params.vrfSubscriptionId,plan.params.vrfConfirmations,plan.params.vrfCallbackGas,plan.params.vrfNativePayment,plan.params.usdt,record.contracts.cards,record.contracts.packNFT,record.contracts.token,plan.params.wallets.liquidityWallet,plan.params.wallets.operationsWallet,prices];
+        const request=await factory.getDeployTransaction(...args);
+        try{const estimate=await legacyTxOverrides(request);output(`BAITCGPackSale 只读部署模拟通过：预计 Gas ${estimate.gasLimit.toString()}；尚未发送交易。`,'ok');}
+        catch(error){throw new Error(`BAITCGPackSale 只读部署模拟失败：${revertReason(error,artifact.abi)}。没有发送交易，也没有打开钱包。`);}
+      }
+      const tokenBalance=await usdt.balanceOf(account);
+      output(`部署钱包：${account}\nBAI 分配：流动性 ${plan.params.baiInitialAllocation.liquidity} · 私募与营销 ${plan.params.baiInitialAllocation.privateSaleAndMarketing} · NFT 持有人 ${plan.params.baiInitialAllocation.nftHolders}\n每张 NFT 可领取：${plan.params.baiInitialAllocation.cardClaimEach} BAI；开包奖励储备 ${plan.params.baiInitialAllocation.packRewards} BAI\n测试网 BNB：${formatUnits(balance,18)}\n测试 USDT：${formatUnits(tokenBalance,decimals)}\nVRF 订阅：${plan.params.vrfSubscriptionId}\nVRF 余额：${plan.params.vrfNativePayment?formatUnits(sub.nativeBalance,18)+' BNB':formatUnits(sub.balance,18)+' LINK'}\n检查通过；未发送交易。`,'ok');
+      $('plan-state').textContent='检查通过';
+    }
+    async function saveSetup(subscriptionId){
+      const response=await fetch('/__save-setup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({usdt:plan.params.usdt,subscriptionId})});
+      if(!response.ok)throw new Error(`保存测试网配置失败：${await response.text()}`);
+    }
+    async function deployTestQuote(){
+      if(!provider||!signer||!plan)throw new Error('先连接 BSC Testnet 钱包。');
+      await assertWallet();
+      const artifact=await fetchArtifact('BAITestQuoteToken');
+      const factory=new ContractFactory(artifact.abi,artifact.bytecode,signer);
+      const request=await factory.getDeployTransaction();const overrides=await legacyTxOverrides(request);
+      setupStatus('请在钱包中确认部署 BAI Test USD（tUSDT）测试代币。');
+      const token=await factory.deploy(overrides);const tx=token.deploymentTransaction();await tx.wait(1);
+      const tokenAddress=await token.getAddress();plan.params.usdt=tokenAddress;plan.params.usdtDecimals=6;plan.needsTestQuote=false;
+      await saveSetup();$('faucet').disabled=false;setupStatus(`测试代币已部署：${tokenAddress}`,'ok');output(`tUSDT 测试代币：${tokenAddress} · ${tx.hash}`,'ok');
+    }
+    async function claimTestQuote(){
+      if(!plan?.params.usdt)throw new Error('先部署测试代币。');await assertWallet();
+      const token=new Contract(plan.params.usdt,['function faucet(uint256 amount)','function balanceOf(address) view returns(uint256)'],signer);
+      setupStatus('请在钱包中确认领取 10,000 tUSDT。');const method=token.faucet;const args=[parseUnits('10000',6)];const overrides=await legacyTxOverrides(await method.populateTransaction(...args));const tx=await method(...args,overrides);await tx.wait(1);
+      setupStatus(`已领取 10,000 tUSDT；余额 ${formatUnits(await token.balanceOf(account),6)} tUSDT。`,'ok');
+    }
+    async function createVrfSubscription(){
+      if(!provider||!signer)throw new Error('先连接 BSC Testnet 钱包。');await assertWallet();
+      const coordinator=new Contract(plan.params.vrfCoordinator,['function createSubscription() returns(uint256)','event SubscriptionCreated(uint256 indexed subId,address owner)'],signer);
+      setupStatus('请在钱包中确认创建 Chainlink VRF v2.5 订阅。');const method=coordinator.createSubscription;const overrides=await legacyTxOverrides(await method.populateTransaction());const tx=await method(overrides);const receipt=await tx.wait(1);
+      const iface=new Interface(['event SubscriptionCreated(uint256 indexed subId,address owner)']);let subId='';
+      for(const log of receipt.logs){try{const parsed=iface.parseLog(log);if(parsed?.name==='SubscriptionCreated'&&parsed.args.owner.toLowerCase()===account.toLowerCase())subId=parsed.args.subId.toString();}catch{}}
+      if(!subId)throw new Error(`交易已确认但未找到订阅编号；交易 ${tx.hash}`);
+      plan.params.vrfSubscriptionId=subId;plan.needsVrfSubscription=false;await saveSetup(subId);$('fund-subscription').disabled=false;
+      setupStatus(`VRF 订阅已创建：${subId}。下一步充值测试 BNB。`,'ok');output(`Chainlink VRF subscription ${subId} · ${tx.hash}`,'ok');
+    }
+    async function recoverVrfSubscription(){
+      if(!provider||!plan?.needsVrfSubscription)throw new Error('当前没有待恢复的 VRF 订阅。');await assertWallet();
+      const hash=$('vrf-tx-hash').value.trim();if(!/^0x[0-9a-fA-F]{64}$/.test(hash))throw new Error('请输入有效的 32 字节交易哈希。');
+      setupStatus('正在读取已确认交易的回执…');const receipt=await provider.getTransactionReceipt(hash);if(!receipt||receipt.status!==1)throw new Error('没有找到成功的订阅创建回执。');
+      const iface=new Interface(['event SubscriptionCreated(uint256 indexed subId,address owner)']);let subId='';
+      for(const log of receipt.logs){if(log.address.toLowerCase()!==plan.params.vrfCoordinator.toLowerCase())continue;try{const parsed=iface.parseLog(log);if(parsed?.name==='SubscriptionCreated'&&parsed.args.owner.toLowerCase()===account.toLowerCase())subId=parsed.args.subId.toString();}catch{}}
+      if(!subId)throw new Error('回执中没有找到由当前钱包创建的 VRF v2.5 订阅。');
+      plan.params.vrfSubscriptionId=subId;plan.needsVrfSubscription=false;await saveSetup(subId);$('create-subscription').disabled=true;$('fund-subscription').disabled=false;$('vrf-recovery-row').style.display='none';
+      setupStatus(`VRF 订阅已恢复：${subId}。下一步充值测试 BNB。`,'ok');output(`已恢复 Chainlink VRF subscription ${subId} · ${hash}`,'ok');
+    }
+    async function fundVrfSubscription(){
+      if(!plan?.params.vrfSubscriptionId)throw new Error('先创建 VRF 订阅。');const amount=$('vrf-funding').value.trim();if(!/^\d+(\.\d+)?$/.test(amount)||Number(amount)<=0)throw new Error('充值金额必须是正数。');await assertWallet();
+      const coordinator=new Contract(plan.params.vrfCoordinator,['function fundSubscriptionWithNative(uint256 subId) payable'],signer);
+      setupStatus(`请在钱包中确认向 VRF 订阅充值 ${amount} 测试 BNB。`);const method=coordinator.fundSubscriptionWithNative;const args=[plan.params.vrfSubscriptionId];const value=parseUnits(amount,18);const overrides=await legacyTxOverrides({...await method.populateTransaction(...args),value});const tx=await method(...args,{...overrides,value});await tx.wait(1);
+      setupStatus(`VRF 订阅已充值 ${amount} 测试 BNB。`,'ok');output(`VRF subscription funded ${amount} BNB · ${tx.hash}`,'ok');
+    }
+    async function deployContract(name,key,args){
+      const artifact=await fetchArtifact(name);
+      if(record.contracts[key]){const code=await rpc.getCode(record.contracts[key]);if(code!=='0x'){if(!record.deploymentBlocks[key]&&record.transactions[`${key}Deployment`]){const r=await rpc.getTransactionReceipt(record.transactions[`${key}Deployment`]);if(r?.status===1){record.deploymentBlocks[key]=Number(r.blockNumber);await save();}}return new Contract(record.contracts[key],artifact.abi,signer);}const hash=record.transactions[`${key}Deployment`];if(!hash)throw new Error(`${name} 有地址记录但链上没有代码且没有交易哈希。`);const receipt=await rpc.waitForTransaction(hash,1);if(!receipt||receipt.status!==1||!receipt.contractAddress){delete record.contracts[key];delete record.transactions[`${key}Deployment`];await save();throw new Error(`${name} 部署交易失败：${hash}。失败记录已清除，可以检查 Gas 后重试。`);}record.contracts[key]=receipt.contractAddress;record.deploymentBlocks[key]=Number(receipt.blockNumber);await save();return new Contract(receipt.contractAddress,artifact.abi,signer);}
+      const factory=new ContractFactory(artifact.abi,artifact.bytecode,signer);const request=await factory.getDeployTransaction(...args);const bytes=(request.data.length-2)/2;if(bytes>49152)throw new Error(`${name} 初始化字节码超过 EIP-3860 限额。`);
+      await assertWallet();output(`正在预估 ${name} 部署交易；此时尚未调用钱包。`);let overrides;
+      try{overrides=await legacyTxOverrides(request);}catch(error){
+        const message=`${name} 部署预估失败，钱包没有收到交易请求：${revertReason(error,artifact.abi)}`;output(message,'bad');throw new Error(message);
+      }
+      output(`等待钱包确认部署 ${name}…`);const contract=await factory.deploy(...args,overrides);const tx=contract.deploymentTransaction();const address=await contract.getAddress();record.contracts[key]=address;record.transactions[`${key}Deployment`]=tx.hash;await save();output(`${name} 已提交：${address} · ${tx.hash}`);const receipt=await tx.wait(1);if(!receipt||receipt.status!==1){delete record.contracts[key];delete record.transactions[`${key}Deployment`];await save();throw new Error(`${name} 部署失败：${tx.hash}。失败记录已清除，可以检查 Gas 后重试。`);}record.deploymentBlocks[key]=Number(receipt.blockNumber);await save();return contract;
+    }
+    async function transact(key,contract,method,args,check){
+      if(record.wiring[key])return;if(await check()){record.wiring[key]=true;await save();return;}
+      let hash=record.transactions[key];if(!hash){await assertWallet();output(`等待钱包确认 ${key}…`);const fn=contract[method];const request=await fn.populateTransaction(...args);const overrides=await legacyTxOverrides(request);hash=await sendWalletTransaction(request,overrides);record.transactions[key]=hash;await save();output(`${key} 已提交：${hash}`);}
+      const receipt=await rpc.waitForTransaction(hash,1);if(!receipt||receipt.status!==1){delete record.transactions[key];await save();throw new Error(`${key} 交易失败：${hash}。失败记录已清除，可以检查 Gas 后重试。`);}
+      let applied=false;for(let attempt=0;attempt<12;attempt++){if(await check()){applied=true;break;}if(attempt<11)await new Promise(resolve=>setTimeout(resolve,1500));}
+      if(!applied)throw new Error(`${key} 交易已成功确认，但 RPC 在重试读取后仍未返回预期状态。交易哈希已保留，不会重复提交：${hash}`);record.wiring[key]=true;await save();
+    }
+    async function runDeploy(){
+      $('deploy').disabled=true;$('preflight').disabled=true;try{
+        await preflight();const p=plan.params;
+        record ||= {status:'DEPLOYING',startedAt:new Date().toISOString(),params:p,contracts:{},transactions:{},deploymentBlocks:{},wiring:{}};record.deploymentBlocks ||= {};record.contracts ||= {};record.transactions ||= {};record.wiring ||= {};
+        if(!matchesExistingPlan(record.params,p))throw new Error('已有部署记录与当前配置不一致，已停止。');record.saleWallets={...p.wallets};await save();
+        setStep(0,'active');const cards=await deployContract('BAITCGCards','cards',[account,p.imageBaseURI]);setStep(0,'done');
+        setStep(1,'active');for(let start=Number(await cards.catalogCursor());start<75;){const end=Math.min(start+5,75);const rows=Array.from({length:end-start},(_,offset)=>{const i=start+offset;return[p.cardNamesZh[i],p.cardNamesEn[i],p.cardFactions[i],p.cardSkills[i],p.cardElements[i],p.catalogRarities[i],p.cardAttack[i],p.cardDefense[i],p.editionCaps[i]];});await transact(`catalogBatch${String(start).padStart(2,'0')}`,cards,'setCardCatalogBatch',[start,rows],async()=>Number(await cards.catalogCursor())>=end);start=Number(await cards.catalogCursor());}await transact('catalogFinalize',cards,'finalizeCatalog',[],async()=>await cards.catalogFinalized());setStep(1,'done');
+        setStep(2,'active');const vault=await deployContract('BAITCGRewardsVault','vault',[account,record.contracts.cards,p.usdt]);
+        const token=await deployContract('BAITCGToken','token',[parseUnits(p.baiTotalSupply,18),p.baiBuyTaxBps,p.baiSellTaxBps,p.baiBuyDividendTaxBps,p.baiSellDividendTaxBps,p.wallets.privateSaleWallet,p.wallets.ecosystemWallet,p.wallets.liquidityWallet,p.wallets.operationsWallet,p.pancakeV2Factory,p.usdt,record.contracts.vault]);
+        const market=await deployContract('BAITCGMarketplace','market',[record.contracts.cards,p.usdt,record.contracts.vault,p.marketplaceFeeBps]);
+        const packNFT=await deployContract('BAITCGPackNFT','packNFT',[account,p.imageBaseURI]);
+        const prices=p.packPrices.map(price=>parseUnits(price,p.usdtDecimals));
+        const packSale=await deployContract('BAITCGPackSale','packSale',[p.vrfCoordinator,p.vrfKeyHash,p.vrfSubscriptionId,p.vrfConfirmations,p.vrfCallbackGas,p.vrfNativePayment,p.usdt,record.contracts.cards,record.contracts.packNFT,record.contracts.token,p.wallets.liquidityWallet,p.wallets.operationsWallet,prices]);setStep(2,'done');
+        setStep(3,'active');await transact('vaultSources',vault,'setSources',[record.contracts.token,record.contracts.market],async()=>(await vault.baiToken()).toLowerCase()===record.contracts.token.toLowerCase()&&(await vault.marketplace()).toLowerCase()===record.contracts.market.toLowerCase());
+        await transact('packMinter',packNFT,'setMinter',[record.contracts.packSale],async()=>(await packNFT.minter()).toLowerCase()===record.contracts.packSale.toLowerCase());
+        await transact('cardMinter',cards,'setMinter',[record.contracts.packSale],async()=>(await cards.minter()).toLowerCase()===record.contracts.packSale.toLowerCase());
+        if(account.toLowerCase()===p.wallets.ecosystemWallet.toLowerCase())await transact('packRewardsFunded',token,'fundPackRewards',[record.contracts.packSale],async()=>await token.packRewardsFunded(record.contracts.packSale));else record.wiring.packRewardsFunded=await token.packRewardsFunded(record.contracts.packSale);
+        const vrf=new Contract(p.vrfCoordinator,['function getSubscription(uint256) view returns(uint96 balance,uint96 nativeBalance,uint64 reqCount,address owner,address[] consumers)','function addConsumer(uint256,address)'],signer);
+        await transact('vrfConsumer',vrf,'addConsumer',[p.vrfSubscriptionId,record.contracts.packSale],async()=>{const state=await vrf.getSubscription(p.vrfSubscriptionId);return state.consumers.some((consumer)=>consumer.toLowerCase()===record.contracts.packSale.toLowerCase());});setStep(3,'done');
+        const funded=await token.packRewardsFunded(record.contracts.packSale);record.wiring.packRewardsFunded=funded;record.wiring.saleControlAvailable=!(await packSale.saleEnabled());if(!record.wiring.saleControlAvailable)throw new Error('新卡包合约未处于默认关闭状态。');record.status=funded?'DEPLOYED_TESTNET_READY':'DEPLOYED_TESTNET_PENDING_REWARDS';record.completedAt=new Date().toISOString();record.frontendConfigGenerated=false;await save();$('plan-state').textContent=record.status;
+        $('result').textContent=JSON.stringify({network:'BSC Testnet',chainId:97,deployer:account,contracts:record.contracts,deploymentBlocks:record.deploymentBlocks,transactions:record.transactions,status:record.status,explorer:'https://testnet.bscscan.com'},null,2);output(`部署完成：${record.status}`,'ok');
+      }catch(error){output(`停止：${error?.shortMessage||error?.message||String(error)}`,'bad');$('plan-state').textContent='已暂停，可续接';if(record)try{await save();}catch(saveError){output(`本地进度保存失败：${saveError.message}`,'bad');}}
+      finally{$('deploy').disabled=false;$('preflight').disabled=false;}
+    }
+    $('connect').addEventListener('click',()=>connect().catch((error)=>status(error.message,'bad')));
+    $('switch-network').addEventListener('click',()=>switchNetwork().catch((error)=>status(error.shortMessage||error.message,'bad')));
+    $('test-token').addEventListener('click',()=>deployTestQuote().catch(error=>setupStatus(error.shortMessage||error.message,'bad')));
+    $('faucet').addEventListener('click',()=>claimTestQuote().catch(error=>setupStatus(error.shortMessage||error.message,'bad')));
+    $('create-subscription').addEventListener('click',()=>createVrfSubscription().catch(error=>setupStatus(error.shortMessage||error.message,'bad')));
+    $('recover-vrf').addEventListener('click',()=>recoverVrfSubscription().catch(error=>setupStatus(error.shortMessage||error.message,'bad')));
+    $('fund-subscription').addEventListener('click',()=>fundVrfSubscription().catch(error=>setupStatus(error.shortMessage||error.message,'bad')));
+    $('preflight').addEventListener('click',()=>preflight().catch((error)=>output(`检查失败：${error.message}`,'bad')));
+    $('deploy').addEventListener('click',runDeploy);
+    $('sale-toggle').addEventListener('click',()=>toggleSale().catch(error=>setupStatus(error.shortMessage||error.message,'bad')));
+    fetch('/deployments/tcg-wallet-plan.json').then(r=>{if(!r.ok)throw new Error('没有生成部署计划。请先运行 npm run deploy:testnet:wallet。');return r.json();}).then((loaded)=>{plan=loaded;rpc=new JsonRpcProvider(plan.rpcUrl,97);status('测试网参数已加载。先连接钱包，再运行部署前检查。','ok');$('plan-state').textContent='待连接';}).catch((error)=>status(error.message,'bad'));
+    if(!injected.length){$('wallet-status').textContent='未检测到插件钱包。请用已安装钱包扩展的 Chrome 打开此本机页面。';$('wallet-status').className='status bad';}
+  </script>
+</body>
+</html>

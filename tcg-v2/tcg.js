@@ -274,6 +274,7 @@
     'ORIGINAL TCG CARD SET':'原创 TCG 卡牌','Explore packs':'浏览卡包','View the archive':'查看图鉴','Cards':'卡牌','Rarity tiers':'稀有度','Pack tiers':'卡包档位','THE FIRST SIGNAL':'初始信号','CRYPTO ROOTS':'加密起源','Crypto Genesis motifs: Bitcoin, Ethereum and BNB Chain':'加密元素：比特币、以太币与 BNB Chain','Crypto':'加密','Genesis':'创世纪','GENESIS':'创世','S01 · GENESIS':'第 01 赛季 · 创世',
     'Choose a pack tier':'选择卡包档位','All':'全部','Collected':'已收集','Search name, ID or element':'搜索名称、编号或属性','3 × same card':'3 张相同卡牌','1 × next tier':'1 张高一级卡牌','Select cards':'选择卡牌','Select 3 cards':'选择 3 张卡牌','Sell':'出售','Market':'交易市场','Token Swap':'代币交易','SWAP TOKENS':'代币兑换','You pay':'支付','You receive (estimated)':'预计收到','Minimum received':'最低到账','BAI transfer tax':'BAI 转账税','Route':'交易路由','Slippage':'滑点','Checking pool…':'正在检查流动性池…','Pool not found':'尚未创建流动性池','Quote unavailable':'当前无法报价','Connect wallet':'连接钱包','Switch network':'切换测试网','Enter amount':'输入金额','Approve token':'授权代币','Confirm swap':'确认兑换','Transaction pending':'交易处理中','Swap complete':'兑换完成','No balance':'余额不足','BSC TESTNET':'BSC 测试网','Swap BAI and test USDT through PancakeSwap. Your wallet signs every transaction.':'通过 PancakeSwap 兑换 BAI 与测试 USDT。每笔交易都由你的钱包签名。','Testnet tokens have no real-world value. Confirm token, amount, and minimum received in your wallet.':'测试网代币没有现实价值。请在钱包确认代币、数量和最低到账量。','Trades execute on BNB Smart Chain. The website provides quotes; it never holds your assets or wallet keys.':'交易在 BNB 智能链执行。网站只提供报价，不保管资产或钱包私钥。','VOLUME':'成交额','All tiers':'全部等级','Sort by price':'按价格排序','Featured':'推荐','Price: low to high':'价格从低到高','Price: high to low':'价格从高到低','My Collection':'我的卡册','My cards':'我的卡牌','Card archive':'卡牌图鉴','Team':'团队','Copy invite':'复制邀请链接','Pending openings':'待开包','Opening history':'开包记录','Activity':'动态','Reset local demo':'重置本地演示','Close':'关闭','Sell a card':'出售卡牌','Card':'卡牌','Price':'价格','List':'挂单','Whitepaper':'白皮书','Load demo':'载入演示数据',
     'DEMO BALANCE':'演示余额','QUANTITY':'数量','Get pack':'开包','Sold out':'已售罄','Insufficient balance':'余额不足','BATCH':'批次','LEFT':'剩余','Common':'普通','Rare':'稀有','Super Rare':'超稀有','Epic':'史诗','Legendary':'传说','No cards match this search.':'没有符合条件的卡牌。','No cards':'暂无卡牌','No listings':'暂无挂单','No packs':'暂无卡包','No openings':'暂无开包记录','No activity':'暂无动态','SQUAD POWER':'队伍战力','Whitepaper':'白皮书','Opening history':'开包记录','CURRENT BATCH':'当前批次','75 card designs':'75 款卡牌','10,000 packs':'10,000 个卡包','50,000 cards':'50,000 张卡牌','Limited editions':'限量发行','Rarity tiers':'稀有等级','MAX ':'限量 ',
+    'Claim physical card':'领取实体卡','Physical card claim':'实体卡牌申领','Choose an on-chain card you currently own and submit delivery details. Your signature verifies ownership only; it does not send a blockchain transaction.':'选择你当前持有的链上卡牌并提交收件信息。签名仅用于验证归属，不会发送链上交易。','Recipient name':'收件人','Phone':'联系电话','Country or region':'国家 / 地区','State or province':'省 / 州','City':'城市','Postal code':'邮政编码','Street address':'详细地址','Address line 2 (optional)':'地址补充（选填）','Delivery note (optional)':'配送备注（选填）','I agree to use my delivery details for this card claim and shipment. The address is encrypted in the project database and is never written to the blockchain.':'我同意将收件信息用于实体卡申领和配送。地址会在项目数据库中加密保存，不会写入区块链。','This registers a claim request. Inventory, delivery regions, fees, and shipping dates will be confirmed after review.':'本表单仅登记申领申请。实体卡库存、配送范围、费用及发货时间将在审核后确认。','Sign and submit request':'签名并提交申请','Signing request…':'等待钱包签名…','Submitting claim…':'正在提交申请…','Physical card claim received':'实体卡申领已登记','Claim reference':'申请编号','Request received. Keep this reference for follow-up.':'申请已收到，请保存编号以便后续查询。','Connect your wallet before requesting a physical card.':'请先连接钱包再申请实体卡。','Only cards minted on the configured chain can be claimed.':'仅支持申领当前链上铸造的卡牌。','No on-chain cards are available to claim.':'当前没有可申领的链上卡牌。','Shipping service is not configured yet. Please try again later.':'实体卡申领服务尚未配置，请稍后再试。','This card has already been claimed.':'这张卡牌已提交过申领。','The connected wallet does not own this card.':'当前钱包不持有这张卡牌。','Invalid shipping details. Check all required fields.':'收件信息不完整，请检查必填项目。','Could not verify wallet ownership. Try again later.':'无法验证钱包归属，请稍后重试。','Could not submit the request. Try again later.':'提交失败，请稍后重试。','Training simulation only · no on-chain rewards':'仅为训练模拟 · 不发放链上奖励','Preview forge':'预览锻造','Forge simulation only · no NFTs are burned or minted':'锻造模拟 · 不会销毁或铸造 NFT','Training simulation':'训练模拟',
     'Selected':'已选择','Cards':'张卡牌','Demo balance':'演示余额','Unique':'不同卡牌','card':'张卡','cards':'张卡','Open':'开启','Remove':'移除','Add to squad':'编入队伍','Select card':'选择卡牌','Squad':'队伍','Enemy':'敌方','Void Echo':'虚空回响','SQUAD POWER':'队伍战力','Battle':'开始战斗','CLEARED':'胜利','DEFEATED':'失败','Elements':'属性','Faction':'阵营','CURRENT BATCH':'当前批次','BATCH':'批次','LEFT':'剩余',
     'GENESIS':'创世','GENESIS VAULT':'创世宝库','FIRST SPARK':'初火','FRONTIER KIT':'前线补给','STAR FORGE':'星铸','SEASON 01':'第 01 赛季','ORIGINAL CARD SET':'原创卡牌','CRYPTO GENESIS':'加密创世纪','BAI · GENESIS':'BAI · 创世','BAI TCG · CRYPTO GENESIS':'BAI TCG · 加密创世纪','BITCOIN':'比特币','BITCOIN · FIRE ELEMENT':'比特币 · 火属性','NOVA FORGE':'新星铸造','ETHER':'以太币','ETHEREUM':'以太坊','BNB CHAIN':'BNB Chain','FIRE ELEMENT':'火属性','GENESIS SSS':'创世 SSS','THE FIRST SIGNAL':'初始信号','Rarity':'稀有度','Legendary':'传说','JUST NOW':'刚刚','Just now':'刚刚','Buy':'购买','Sell':'出售','＋ Sell':'＋ 出售','Remove ×':'移出队伍 ×','Opening…':'开包中…','Pack opened':'卡包已开启','GENESIS PACK':'创世卡包','SEALED · SEASON 01':'已封装 · 第 01 赛季','Battle':'开始战斗','Open':'开启','Select card':'选择卡牌','Select 3 cards.':'请选择 3 张卡牌。','LOCAL DEMO':'本地演示','BNB CHAIN · CRYPTO GENESIS':'BNB 链 · 加密创世纪',
     'Reset demo?':'确定重置本地演示吗？','Demo loaded.':'演示数据已载入。','Reset.':'已重置。','Purchased.':'购买成功。','Listed.':'已挂单。','Sold':'已出售','No cards to sell.':'暂无可出售的卡牌。','Check card and price.':'请检查卡牌和价格。','Select 3 identical cards.':'请选择 3 张相同卡牌。','SSS is the top tier.':'SSS 已是最高等级。','Choose up to three forge materials.':'最多选择 3 张锻造材料。','Batch sold out.':'本批次已售罄。','Pack opened':'已开包','Card forge':'卡牌锻造','PVE simulation':'PVE 模拟','Demo market':'演示交易市场','Demo listing':'演示挂单','Sealed pack':'未开启卡包','Demo collection':'演示卡册'
@@ -1323,9 +1324,9 @@
     selectedFusion = new Set(selectedValid.map(card => card.id));
     el('fusion-selected-count').textContent = `Selected ${selectedValid.length} / 3`;
     const compatible = selectedValid.length === 3 && selectedValid.every(item => item.code === selectedValid[0].code);
-    el('fuse-button').disabled = onchainEnabled() || !compatible;
-    el('fuse-button').textContent = compatible ? 'Forge' : 'Forge';
-    el('fusion-inventory').innerHTML = onchainEnabled()?`<div class="empty-state">${language==='zh'?'暂不可用':'Unavailable'}</div>`:selectable.length ? selectable.map(item => `<button class="select-card ${selectedFusion.has(item.id)?'selected':''}" data-fusion-card="${item.id}">${cardMarkup(item)}</button>`).join('') : '<div class="empty-state">No cards</div>';
+    el('fuse-button').disabled = !compatible;
+    el('fuse-button').textContent = onchainEnabled()?(language==='zh'?'预览锻造':'Preview forge'):'Forge';
+    el('fusion-inventory').innerHTML = selectable.length ? selectable.map(item => `<button class="select-card ${selectedFusion.has(item.id)?'selected':''}" data-fusion-card="${item.id}">${cardMarkup(item)}</button>`).join('') : `<div class="empty-state">${language==='zh'?'暂无可锻造卡牌':'No forge materials yet'}</div>`;
   }
   function marketRarityOf(item) { return cardByCode.get(item.code)?.rarity || 'R'; }
   function renderMarket() {
@@ -1467,8 +1468,6 @@
   function scheduleSwapQuote() { clearTimeout(swapQuoteTimer); swapQuoteTimer=setTimeout(()=>requestSwapQuote(),350); }
   function toggleSwapDirection() { swapDirection=swapDirection==='buy'?'sell':'buy'; swapQuoteRaw=null; renderSwap(); scheduleSwapQuote(); }
   function renderArena() {
-    el('battle-button').disabled=onchainEnabled();
-    if(onchainEnabled()) el('battle-result').textContent=language==='zh'?'暂不可用':'Unavailable';
     state.deck = state.deck.filter(id => state.inventory.some(item => item.id === id)).slice(0,3);
     const power = deckPower();
     el('deck-power').textContent = String(power).padStart(3,'0');
@@ -1480,6 +1479,7 @@
     const used = new Set(state.deck);
     const selectable = state.inventory.slice(-60).reverse();
     el('deck-picker').innerHTML = selectable.length ? selectable.map(item => `<button class="deck-pick ${used.has(item.id)||state.deck.length>=3?'disabled':''}" data-deck-card="${item.id}" title="Add to squad">${cardMarkup(item)}<span>${escapeHtml(cardTitle(cardByCode.get(item.code)))}</span></button>`).join('') : '<div class="empty-state">No cards</div>';
+    el('battle-button').disabled=state.deck.length<3;
   }
   function renderProfile() {
     const counts = inventoryCounts();
@@ -1504,6 +1504,13 @@
     const visibleCards=ownedCards.filter(({card})=>profileRarity==='all'||cardByCode.get(card.code)?.rarity===profileRarity);
     const noCardText=onchainCardsLoading?(language==='zh'?'正在从链上读取卡牌…':'Reading cards from chain…'):onchainCardsError?(language==='zh'?'卡面读取失败，请稍后刷新':'Could not load cards. Refresh and try again.'):(language==='zh'?'还没有卡牌':'No cards yet');
     el('profile-card-grid').innerHTML=visibleCards.length?visibleCards.map(({card,count})=>`<div class="profile-owned-item">${cardPreviewButtonMarkup(card,{count})}</div>`).join(''):`<div class="empty-state">${ownedCards.length?(language==='zh'?'这个等级还没有卡牌':'No cards in this tier'):noCardText}</div>`;
+    const physicalSelect=el('physical-card-select');
+    if(physicalSelect) {
+      const oldValue=physicalSelect.value;
+      const physicalCards=state.inventory.filter(card=>card.assetId&&/^\d+$/.test(String(card.assetId)));
+      physicalSelect.innerHTML=physicalCards.length?physicalCards.map(card=>`<option value="${escapeHtml(card.assetId)}">${escapeHtml(cardTitle(cardByCode.get(card.code)))} · ${escapeHtml(card.code)} · #${escapeHtml(card.assetId)}</option>`).join(''):`<option value="">${language==='zh'?'没有可申领的链上卡牌':'No eligible on-chain cards'}</option>`;
+      if(physicalCards.some(card=>String(card.assetId)===oldValue)) physicalSelect.value=oldValue;
+    }
     el('opened-pack-count').textContent = String(state.packHistory.length);
     el('sealed-pack-count').textContent = String(state.sealedPacks.length);
     el('sealed-pack-list').innerHTML = state.sealedPacks.length ? state.sealedPacks.slice().reverse().map(box => { const pack=PACKS.find(item=>item.id===box.packId); if(!pack)return ''; return `<article class="sealed-pack-row" style="--pack-accent:${escapeHtml(pack.color)}"><div class="sealed-pack-art" aria-label="${escapeHtml(packName(pack))}"><div class="sealed-pack-crimp"></div><div class="sealed-pack-seal"><small>BAI TCG · SEASON 01</small><b>${escapeHtml(pack.en)}</b><span>5 NFT CARDS</span></div><div class="sealed-pack-crimp sealed-pack-crimp-bottom"></div><i>✧</i></div><div class="sealed-pack-details"><small>${language==='zh'?'待开启卡包':'SEALED PACK NFT'}</small><b>${escapeHtml(packName(pack))}</b><span>#${escapeHtml(box.id.slice(-6))} <i>·</i> ${pack.count} ${language==='zh'?'张卡':'CARDS'}</span></div><div class="sealed-pack-actions"><button class="button button-gold" data-open-sealed-pack="${escapeHtml(box.id)}" ${activePack?.id===box.id?'disabled':''}>${language==='zh'?'开启卡包':'Open pack'} <span>↗</span></button>${box.onchain?`<button class="button button-quiet" data-refund-sealed-pack="${escapeHtml(box.id)}">${language==='zh'?'检查退款':'Check refund'}</button>`:''}</div></article>`; }).join('') : `<div class="empty-state">${language==='zh'?'暂无卡包':'No packs'}</div>`;
@@ -1514,6 +1521,56 @@
   function render() {
     el('top-card-count').textContent = onchainEnabled()&&walletAddress&&onchainOwnedCount!==null?onchainOwnedCount:state.inventory.length;
     renderOpeningBroadcast(); renderShop(); renderCollection(); renderFusion(); renderMarket(); renderSwap(); renderArena(); renderProfile();
+  }
+  async function openPhysicalClaim() {
+    if(!walletAddress||!walletSigner) { toast(language==='zh'?'请先连接钱包再申请实体卡。':'Connect your wallet before requesting a physical card.'); return; }
+    if(!onchainEnabled()) { toast(language==='zh'?'仅支持申领当前链上铸造的卡牌。':'Only cards minted on the configured chain can be claimed.'); return; }
+    const eligible=state.inventory.filter(card=>card.assetId&&/^\d+$/.test(String(card.assetId)));
+    if(!eligible.length) { toast(language==='zh'?'当前没有可申领的链上卡牌。':'No on-chain cards are available to claim.'); return; }
+    const dialog=el('physical-claim-dialog'), form=el('physical-claim-form'), status=el('physical-claim-status');
+    el('physical-claim-error').hidden=true; el('physical-claim-success').hidden=true;
+    form.hidden=true; status.hidden=false; status.textContent=language==='zh'?'正在检查实体卡申领服务…':'Checking shipping service…';
+    dialog.showModal();
+    const base=String(chainConfig.apiUrl||'').replace(/\/$/,'');
+    if(!base) { status.textContent=language==='zh'?'实体卡申领服务尚未配置；收件信息未提交。':'Shipping service is not configured; no delivery details were submitted.'; return; }
+    try {
+      const response=await fetch(`${base}/v1/tcg/physical-claims/status`,{cache:'no-store'});
+      const result=await response.json();
+      if(!response.ok||result.available!==true) throw new Error('unavailable');
+      status.hidden=true; form.hidden=false;
+    } catch {
+      status.textContent=language==='zh'?'实体卡申领服务当前未就绪；收件信息未提交，请稍后再试。':'Shipping service is not ready; no delivery details were submitted. Please try again later.';
+    }
+  }
+  async function submitPhysicalClaim(event) {
+    event.preventDefault();
+    const form=el('physical-claim-form'), submit=el('physical-claim-submit'), errorNode=el('physical-claim-error'), success=el('physical-claim-success');
+    if(!walletAddress||!walletSigner) { errorNode.textContent=language==='zh'?'请先连接钱包再申请实体卡。':'Connect your wallet before requesting a physical card.'; errorNode.hidden=false; return; }
+    const base=String(chainConfig.apiUrl||'').replace(/\/$/,'');
+    if(!base) { errorNode.textContent=language==='zh'?'实体卡申领服务尚未配置，请稍后再试。':'Shipping service is not configured yet. Please try again later.'; errorNode.hidden=false; return; }
+    const formData=new FormData(form), tokenId=String(formData.get('tokenId')||'');
+    const body=Object.fromEntries(['recipient','phone','country','region','city','postalCode','addressLine1','addressLine2','deliveryNote'].map(key=>[key,String(formData.get(key)||'').trim()]));
+    body.privacyConsent=formData.get('privacyConsent')==='on';
+    submit.disabled=true; submit.textContent=language==='zh'?'正在提交申请…':'Submitting claim…'; errorNode.hidden=true;
+    try {
+      const challengeResponse=await fetch(`${base}/v1/tcg/physical-claims/challenge`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({address:walletAddress,tokenId})});
+      const challenge=await challengeResponse.json();
+      if(!challengeResponse.ok) throw new Error(challenge.error||'request_failed');
+      submit.textContent=language==='zh'?'等待钱包签名…':'Signing request…';
+      const signature=await walletSigner.signMessage(challenge.message);
+      const response=await fetch(`${base}/v1/tcg/physical-claims`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({address:walletAddress,tokenId,signature,...body})});
+      const result=await response.json();
+      if(!response.ok) throw new Error(result.error||'request_failed');
+      form.hidden=true; success.hidden=false;
+      success.replaceChildren();
+      const heading=document.createElement('h2'); heading.textContent=language==='zh'?'实体卡申领已登记':'Physical card claim received';
+      const note=document.createElement('p'); note.textContent=language==='zh'?'申请已收到，请保存编号以便后续查询。':'Request received. Keep this reference for follow-up.';
+      const ref=document.createElement('code'); ref.textContent=`${language==='zh'?'申请编号':'Claim reference'} · ${result.claimId}`;
+      success.append(heading,note,ref);
+    } catch(error) {
+      const messages={physical_claims_not_configured:language==='zh'?'实体卡申领服务尚未配置，请稍后再试。':'Shipping service is not configured yet. Please try again later.',card_already_claimed:language==='zh'?'这张卡牌已提交过申领。':'This card has already been claimed.',wallet_does_not_own_card:language==='zh'?'当前钱包不持有这张卡牌。':'The connected wallet does not own this card.',invalid_shipping_fields:language==='zh'?'收件信息不完整，请检查必填项目。':'Invalid shipping details. Check all required fields.',card_not_found:language==='zh'?'找不到这张链上卡牌。':'This on-chain card was not found.',owner_verification_unavailable:language==='zh'?'链上暂时无法验证卡牌归属，请稍后重试。':'Could not verify card ownership right now. Try again later.'};
+      errorNode.textContent=messages[error.message]||(error.code===4001?(language==='zh'?'你取消了钱包签名。':'You cancelled the wallet signature.'):language==='zh'?'提交失败，请稍后重试。':'Could not submit the request. Try again later.'); errorNode.hidden=false;
+    } finally { submit.disabled=false; submit.textContent=language==='zh'?'签名并提交申请':'Sign and submit request'; }
   }
   function addDemoResources() {
     if(onchainEnabled()) { toast(language==='zh'?'链上模式不支持演示资产':'Demo assets are disabled in on-chain mode'); return; }
@@ -1586,6 +1643,12 @@
     if (chosen.length !== 3 || chosen.some(item => item.code !== chosen[0].code)) { toast('Select 3 identical cards.'); return; }
     const source = cardByCode.get(chosen[0].code), targetRarity = NEXT_RARITY[source.rarity];
     if (!targetRarity) { toast('SSS is the top tier.'); return; }
+    if(onchainEnabled()) {
+      const candidates=CARDS.filter(card=>card.rarity===targetRarity), target=candidates[randomInt(candidates.length)];
+      selectedFusion.clear(); renderFusion();
+      el('fusion-stage').innerHTML=`<div class="forge-rune">✧</div><p class="eyebrow">${language==='zh'?'锻造模拟':'FORGE SIMULATION'}</p><h2>${language==='zh'?'预览结果':'Preview result'}</h2>${cardMarkup(target)}<p class="game-mode-note">${language==='zh'?'仅为外观预览；链上卡牌未被销毁，且未铸造新 NFT。':'Visual preview only. Your NFTs were not burned and no new NFT was minted.'}</p>`;
+      return;
+    }
     chosen.forEach(item => state.inventory.splice(state.inventory.findIndex(card => card.id === item.id),1));
     const candidates = CARDS.filter(card => card.rarity === targetRarity);
     const target = candidates[randomInt(candidates.length)];
@@ -1681,7 +1744,6 @@
     save(); render(); marketScanStatus='idle'; await refreshOnchainState(); await syncOnchainMarketFromChain(true); toast(language==='zh'?'挂单已撤销':'Listing cancelled');
   }
   function battle() {
-    if(onchainEnabled()) { toast(language==='zh'?'暂不可用':'Unavailable'); return; }
     if (state.deck.length < 3) { toast('Select 3 cards.'); return; }
     const cards = state.deck.map(id => cardByCode.get(state.inventory.find(item=>item.id===id).code));
     const power = deckPower();
@@ -1691,8 +1753,8 @@
     const victory = score >= 245;
     const result = el('battle-result');
     result.className = `battle-result ${victory?'success':'fail'}`;
-    result.textContent = `${victory?'CLEARED':'DEFEATED'} · Power ${score} · Elements ${elements}/3${factionBonus?' · Faction +8':''}`;
-    addActivity(`${victory?'Cleared':'Completed'} Void Echo · ${score} power`, 'PVE simulation'); save(); renderProfile();
+    result.textContent = `${language==='zh'?'训练模拟 · ': 'TRAINING · '}${victory?(language==='zh'?'胜利':'CLEARED'):(language==='zh'?'未通过':'DEFEATED')} · Power ${score} · Elements ${elements}/3${factionBonus?' · Faction +8':''}`;
+    addActivity(`${victory?'Cleared':'Completed'} Void Echo · ${score} power`, 'Training simulation'); save(); renderProfile();
   }
   function resetDemo() {
     if (!window.confirm('Reset demo?')) return;
@@ -1705,6 +1767,7 @@
     if (event.target.closest('#swap-direction')) { toggleSwapDirection(); return; }
     if (event.target.closest('#swap-retry')) { loadSwapPool(); return; }
     if (event.target.closest('#swap-submit')) { submitSwap().catch(error=>{toast(error?.shortMessage||error?.message||'Swap failed');renderSwap();}); return; }
+    if (event.target.closest('#physical-claim-open')) { openPhysicalClaim(); return; }
     const previewCard=event.target.closest('[data-preview-card]');
     if(previewCard) { showCardPreview(previewCard.dataset.previewCard); return; }
     if (event.target.closest('[data-refresh-sale-state]')) { if(walletAddress) refreshOnchainState().catch(error=>{saleStateStatus='error';renderShop();toast(error?.shortMessage||error?.message||'Unable to read sale state')}); else loadPublicSaleState(); return; }
@@ -1764,6 +1827,7 @@
     if (event.target.closest('#battle-button')) battle();
     if (event.target.closest('#reset-demo')) resetDemo();
   });
+  el('physical-claim-form').addEventListener('submit',event=>submitPhysicalClaim(event));
   el('pack-dialog').addEventListener('close', () => {
     if (packRevealTimer) { clearTimeout(packRevealTimer); packRevealTimer = null; }
     activePack = null;
