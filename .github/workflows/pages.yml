@@ -39,6 +39,32 @@ jobs:
         if: github.ref_name == 'feature/bai-tcg-v2'
         working-directory: preview-source
         run: npm install --prefix ../wallet-runtime --no-save --ignore-scripts --package-lock=false ethers@6.17.0
+      - name: Assemble TCG at the site root
+        if: github.ref_name == 'feature/bai-tcg-v2'
+        run: |
+          cp site/index.html site/legacy-blindbox.html
+          mkdir -p site/tcg-v2 site/assets/tcg site/tcg-v2/vendor
+          rsync -a preview-source/tcg-v2/ site/tcg-v2/
+          rsync -a preview-source/assets/tcg/ site/assets/tcg/
+          cp preview-source/tcg-v2.html site/index.html
+          cp preview-source/tcg-v2.html site/tcg-v2.html
+          cp preview-source/whitepaper.html site/whitepaper.html
+          cp wallet-runtime/node_modules/ethers/dist/ethers.umd.min.js site/tcg-v2/vendor/
+          cp wallet-runtime/node_modules/ethers/LICENSE.md site/tcg-v2/vendor/ETHERS-LICENSE.md
+          sed -i 's|href="./tcg-v2.html"|href="./"|; s/20261130-pending-open-animation/20261204-root/; s/20261201-mobile-readable/20261204-root/; s/20261201-card-marquee-v3/20261204-root/; s/20261201-release-check-v1/20261204-root/; s/20261201-config-single-source-v1/20261204-root/' site/index.html
+          touch site/.nojekyll
+      - name: Verify TCG root assets
+        if: github.ref_name == 'feature/bai-tcg-v2'
+        run: |
+          test -f site/index.html
+          test -f site/tcg-v2/config.js
+          test -f site/tcg-v2/tcg.js
+          test -f site/tcg-v2/tcg.css
+          test -f site/tcg-v2/card-frame.css
+          test -f site/tcg-v2/vendor/ethers.umd.min.js
+          test -f site/assets/tcg/GC-001-anime-v2.jpg
+          grep -q 'BAI TCG · Crypto Genesis' site/index.html
+          ! grep -q 'href="./tcg-v2.html"' site/index.html
       - name: Assemble isolated TCG preview
         if: github.ref_name == 'feature/bai-tcg-v2'
         run: |
