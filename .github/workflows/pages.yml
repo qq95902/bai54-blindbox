@@ -54,6 +54,7 @@ jobs:
           <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"><title>BAI TCG</title><script>location.replace("../");</script></head><body><a href="../">Open BAI TCG</a></body></html>
           EOF
           cp preview-source/whitepaper.html site/whitepaper.html
+          cp preview-source/mobile-preview.html site/mobile-preview.html
           cp wallet-runtime/node_modules/ethers/dist/ethers.umd.min.js site/tcg-v2/vendor/
           cp wallet-runtime/node_modules/ethers/LICENSE.md site/tcg-v2/vendor/ETHERS-LICENSE.md
           sed -i 's|href="./tcg-v2.html"|href="./"|; s/20261130-pending-open-animation/20261204-root/; s/20261201-mobile-readable/20261204-root/; s/20261201-card-marquee-v3/20261204-root/; s/20261201-release-check-v1/20261204-root/; s/20261201-config-single-source-v1/20261204-root/' site/index.html
@@ -68,6 +69,7 @@ jobs:
           test -f site/tcg-v2/card-frame.css
           test -f site/tcg-v2/vendor/ethers.umd.min.js
           test -f site/assets/tcg/GC-001-anime-v2.jpg
+          test -f site/mobile-preview.html
           grep -q 'BAI TCG · Crypto Genesis' site/index.html
           ! grep -q 'href="./tcg-v2.html"' site/index.html
           grep -q 'location.replace("./")' site/tcg-v2.html
