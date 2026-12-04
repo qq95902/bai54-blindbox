@@ -1,8 +1,8 @@
-name: Deploy static site to GitHub Pages
+name: Retired legacy Pages deploy
 
+# The BAI TCG site is published by the feature/bai-tcg-v2 workflow.
+# Keep this manual-only so a main-branch push cannot replace the TCG root with the legacy site.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -10,25 +10,10 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    if: github.ref_name == 'feature/bai-tcg-v2'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Upload site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - name: Deploy to Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Explain deployment source
+        run: echo "Run the TCG Pages workflow from feature/bai-tcg-v2."
