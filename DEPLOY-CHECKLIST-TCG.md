@@ -8,7 +8,7 @@ Checked: 2026-12-04. The contracts are recorded as deployed on BNB Smart Chain T
 - `npm run sandbox:tcg` passed 85 checks for supply allocation, card claims, packs, VRF flows, transfers, marketplace fees, rewards, and refunds.
 - JavaScript syntax checks and `git diff --check` passed.
 - `NODE_EXTRA_CA_CERTS=/etc/ssl/cert.pem npm run deploy:testnet:check` passed against the existing chain-97 deployment. It checked deployed bytecode, token balances, router/factory, and contract wiring without sending a transaction.
-- GitHub Pages run #170 for commit `f4fddce` succeeded. `https://qq95902.github.io/bai54-blindbox/` and `/mobile-preview.html` returned HTTP 200; the Pages workflow publishes the current TCG at its root and copies the mobile preview.
+- GitHub Pages run #171 for commit `a25693d` succeeded. `https://qq95902.github.io/bai54-blindbox/` and `/mobile-preview.html` returned HTTP 200; the Pages workflow publishes the current TCG at its root and copies the mobile preview.
 - `https://baitcg.shop/` returned HTTP 200, and `https://api.baitcg.shop/readyz` returned `{"status":"ready","chainId":97,"blockNumber":146457469}` during this check.
 - Read-only PancakeSwap factory query returned no BAI/test-USDT pair (`0x0000000000000000000000000000000000000000`). Swap quotes and transactions must stay disabled until the pair is created and funded.
 
