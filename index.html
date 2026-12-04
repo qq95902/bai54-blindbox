@@ -24,7 +24,7 @@
       <button class="nav-item" data-view="swap">Token Swap</button>
       <button class="nav-item" data-view="arena">Arena</button>
     </nav>
-    <div class="top-actions"><div class="language-switch" role="group" aria-label="Language"><button id="lang-zh" type="button">中文</button><button id="lang-en" type="button">EN</button></div><span class="demo-pill" id="network-pill"><i></i> BSC TESTNET</span><button class="button button-quiet wallet-connect" id="wallet-connect" type="button">Connect Wallet</button><button class="profile-button" data-view="profile"><span class="avatar">01</span><span>Collection</span><b id="top-card-count">0</b></button><button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button></div>
+    <div class="top-actions"><div class="language-switch" role="group" aria-label="Language"><button id="lang-zh" type="button">中文</button><button id="lang-en" type="button">EN</button></div><button class="button button-quiet wallet-connect" id="wallet-connect" type="button">Connect Wallet</button><button class="profile-button" data-view="profile"><span class="avatar">01</span><span>Collection</span><b id="top-card-count">0</b></button><button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button></div>
   </header>
 
   <main id="app-main">
@@ -83,19 +83,16 @@
     </section>
 
     <section class="view" id="view-swap" data-view-panel="swap">
-      <div class="page-heading swap-heading"><div><p class="eyebrow">BNB SMART CHAIN · TESTNET</p><h1>Token Swap</h1><p>Swap BAI and test USDT through PancakeSwap. Your wallet signs every transaction.</p></div><span class="swap-network-badge"><i></i> BSC TESTNET</span></div>
+      <div class="page-heading swap-heading"><div><h1>Token Swap</h1></div></div>
       <section class="swap-panel" aria-labelledby="swap-title">
-        <div class="swap-panel-heading"><div><small id="swap-title">SWAP TOKENS</small><span id="swap-pool-status" class="swap-pool-status">Checking pool…</span><button id="swap-retry" class="swap-retry" type="button" hidden>Retry</button></div><label>Slippage <select id="swap-slippage" aria-label="Slippage tolerance"><option value="50">0.5%</option><option value="100" selected>1.0%</option><option value="200">2.0%</option></select></label></div>
+        <div class="swap-panel-heading"><div><small id="swap-title">SWAP TOKENS</small></div><label>Slippage <select id="swap-slippage" aria-label="Slippage tolerance"><option value="50">0.5%</option><option value="100" selected>1.0%</option><option value="200">2.0%</option></select></label></div>
         <div class="swap-token-box"><div class="swap-token-line"><label for="swap-amount">You pay</label><span id="swap-input-balance">Balance —</span></div><div class="swap-input-line"><input id="swap-amount" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00" autocomplete="off"><span class="swap-token-symbol" id="swap-input-symbol">USDT</span></div></div>
         <button class="swap-direction" id="swap-direction" type="button" aria-label="Switch buy and sell">↕</button>
         <div class="swap-token-box swap-output-box"><div class="swap-token-line"><label>You receive (estimated)</label><span id="swap-output-balance">Balance —</span></div><div class="swap-input-line"><output id="swap-output">—</output><span class="swap-token-symbol" id="swap-output-symbol">BAI</span></div></div>
         <div class="swap-details" id="swap-details"><div><span>Minimum received</span><b id="swap-minimum">—</b></div><div><span>BAI transfer tax</span><b id="swap-tax">—</b></div><div><span>Route</span><b>PancakeSwap V2</b></div></div>
-        <p class="swap-warning" id="swap-warning">Testnet tokens have no real-world value. Confirm token, amount, and minimum received in your wallet.</p>
-        <p class="swap-error" id="swap-error" hidden></p>
         <button class="button button-gold swap-submit" id="swap-submit" type="button">Connect wallet</button>
         <div class="swap-transaction" id="swap-transaction" hidden></div>
       </section>
-      <p class="swap-footnote">Trades execute on BNB Smart Chain. The website provides quotes; it never holds your assets or wallet keys.</p>
     </section>
 
     <section class="view" id="view-arena" data-view-panel="arena">
