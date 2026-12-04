@@ -47,7 +47,12 @@ jobs:
           rsync -a preview-source/tcg-v2/ site/tcg-v2/
           rsync -a preview-source/assets/tcg/ site/assets/tcg/
           cp preview-source/tcg-v2.html site/index.html
-          cp preview-source/tcg-v2.html site/tcg-v2.html
+          cat > site/tcg-v2.html <<'EOF'
+          <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./"><link rel="canonical" href="./"><title>BAI TCG</title><script>location.replace("./");</script></head><body><a href="./">Open BAI TCG</a></body></html>
+          EOF
+          cat > site/tcg-v2/index.html <<'EOF'
+          <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"><title>BAI TCG</title><script>location.replace("../");</script></head><body><a href="../">Open BAI TCG</a></body></html>
+          EOF
           cp preview-source/whitepaper.html site/whitepaper.html
           cp wallet-runtime/node_modules/ethers/dist/ethers.umd.min.js site/tcg-v2/vendor/
           cp wallet-runtime/node_modules/ethers/LICENSE.md site/tcg-v2/vendor/ETHERS-LICENSE.md
@@ -65,6 +70,8 @@ jobs:
           test -f site/assets/tcg/GC-001-anime-v2.jpg
           grep -q 'BAI TCG · Crypto Genesis' site/index.html
           ! grep -q 'href="./tcg-v2.html"' site/index.html
+          grep -q 'location.replace("./")' site/tcg-v2.html
+          grep -q 'location.replace("../")' site/tcg-v2/index.html
       - name: Assemble isolated TCG preview
         if: github.ref_name == 'feature/bai-tcg-v2'
         run: |
