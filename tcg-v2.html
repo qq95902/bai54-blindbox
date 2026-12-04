@@ -14,7 +14,7 @@
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
   <header class="topbar">
-    <a class="brand" href="./"><span class="brand-mark">B</span><span><b>BAI TCG</b><small>BNB CHAIN · CRYPTO GENESIS</small></span></a>
+    <a class="brand" href="./tcg-v2.html"><span class="brand-mark">B</span><span><b>BAI TCG</b><small>BNB CHAIN · CRYPTO GENESIS</small></span></a>
     <nav class="main-nav" aria-label="Main navigation">
       <button class="nav-item active" data-view="home">Discover</button>
       <button class="nav-item" data-view="shop">Card Packs</button>
@@ -24,7 +24,7 @@
       <button class="nav-item" data-view="swap">Token Swap</button>
       <button class="nav-item" data-view="arena">Arena</button>
     </nav>
-    <div class="top-actions"><div class="language-switch" role="group" aria-label="Language"><button id="lang-zh" type="button">中文</button><button id="lang-en" type="button">EN</button></div><span class="demo-pill" id="network-pill"><i></i> BSC TESTNET</span><button class="button button-quiet wallet-connect" id="wallet-connect" type="button">Connect Wallet</button><button class="profile-button" data-view="profile"><span class="avatar">01</span><span>Collection</span><b id="top-card-count">0</b></button><button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button></div>
+    <div class="top-actions"><div class="language-switch" role="group" aria-label="Language"><button id="lang-zh" type="button">中文</button><button id="lang-en" type="button">EN</button></div><span class="demo-pill" id="network-pill"><i></i> LOCAL DEMO</span><button class="button button-quiet wallet-connect" id="wallet-connect" type="button">Connect Wallet</button><button class="profile-button" data-view="profile"><span class="avatar">01</span><span>Collection</span><b id="top-card-count">0</b></button><button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button></div>
   </header>
 
   <main id="app-main">
@@ -72,7 +72,7 @@
     </section>
 
     <section class="view" id="view-fusion" data-view-panel="fusion">
-      <div class="page-heading"><div><h1>Forge</h1><p class="game-mode-note">Forge simulation only · no NFTs are burned or minted</p></div><div class="fusion-rule"><span>3 × same card</span><b>→</b><span>1 × next tier</span></div></div>
+      <div class="page-heading"><div><h1>Forge</h1></div><div class="fusion-rule"><span>3 × same card</span><b>→</b><span>1 × next tier</span></div></div>
       <div class="fusion-layout"><div class="fusion-selection"><div class="panel-heading"><h2>Select cards</h2><span id="fusion-selected-count">0 / 3</span></div><div class="fusion-inventory" id="fusion-inventory"></div><button class="button button-gold full-button" id="fuse-button" disabled>Forge</button></div><div class="fusion-stage" id="fusion-stage"><div class="forge-rune">✧</div><h2>Select 3 cards</h2></div></div>
     </section>
 
@@ -83,31 +83,28 @@
     </section>
 
     <section class="view" id="view-swap" data-view-panel="swap">
-      <div class="page-heading swap-heading"><div><p class="eyebrow">BNB SMART CHAIN · TESTNET</p><h1>Token Swap</h1><p>Swap BAI and test USDT through PancakeSwap. Your wallet signs every transaction.</p></div><span class="swap-network-badge"><i></i> BSC TESTNET</span></div>
+      <div class="page-heading swap-heading"><div><h1>Token Swap</h1></div></div>
       <section class="swap-panel" aria-labelledby="swap-title">
         <div class="swap-panel-heading"><div><small id="swap-title">SWAP TOKENS</small><span id="swap-pool-status" class="swap-pool-status">Checking pool…</span><button id="swap-retry" class="swap-retry" type="button" hidden>Retry</button></div><label>Slippage <select id="swap-slippage" aria-label="Slippage tolerance"><option value="50">0.5%</option><option value="100" selected>1.0%</option><option value="200">2.0%</option></select></label></div>
         <div class="swap-token-box"><div class="swap-token-line"><label for="swap-amount">You pay</label><span id="swap-input-balance">Balance —</span></div><div class="swap-input-line"><input id="swap-amount" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00" autocomplete="off"><span class="swap-token-symbol" id="swap-input-symbol">USDT</span></div></div>
         <button class="swap-direction" id="swap-direction" type="button" aria-label="Switch buy and sell">↕</button>
         <div class="swap-token-box swap-output-box"><div class="swap-token-line"><label>You receive (estimated)</label><span id="swap-output-balance">Balance —</span></div><div class="swap-input-line"><output id="swap-output">—</output><span class="swap-token-symbol" id="swap-output-symbol">BAI</span></div></div>
         <div class="swap-details" id="swap-details"><div><span>Minimum received</span><b id="swap-minimum">—</b></div><div><span>BAI transfer tax</span><b id="swap-tax">—</b></div><div><span>Route</span><b>PancakeSwap V2</b></div></div>
-        <p class="swap-warning" id="swap-warning">Testnet tokens have no real-world value. Confirm token, amount, and minimum received in your wallet.</p>
         <p class="swap-error" id="swap-error" hidden></p>
         <button class="button button-gold swap-submit" id="swap-submit" type="button">Connect wallet</button>
         <div class="swap-transaction" id="swap-transaction" hidden></div>
       </section>
-      <p class="swap-footnote">Trades execute on BNB Smart Chain. The website provides quotes; it never holds your assets or wallet keys.</p>
     </section>
 
     <section class="view" id="view-arena" data-view-panel="arena">
       <div class="arena-hero"><div><h1>Arena</h1><button class="button button-gold" id="battle-button">Battle <span>↗</span></button></div><div class="arena-score"><small>SQUAD POWER</small><b id="deck-power">000</b><div class="power-bars"><i></i><i></i><i></i><i></i><i></i></div></div></div>
-      <p class="game-mode-note">Training simulation only · no on-chain rewards</p>
       <div class="arena-columns"><div class="arena-panel"><div class="panel-heading"><h2>Squad</h2><span id="deck-count">0 / 3</span></div><div class="deck-slots" id="deck-slots"></div><h3>Cards</h3><div class="deck-picker" id="deck-picker"></div></div><div class="arena-panel encounter-panel"><div class="encounter-orb">◉</div><p class="eyebrow">PVE</p><h2>Void Echo</h2><div class="encounter-stats"><span>Enemy <b>180</b></span><span>Squad <b>3</b></span></div><div id="battle-result" class="battle-result">Select 3 cards.</div></div></div>
     </section>
 
     <section class="view" id="view-profile" data-view-panel="profile">
       <div class="page-heading profile-heading"><div><h1>My Collection</h1><p id="profile-wallet-address" class="profile-wallet-address"></p></div><div class="profile-avatar">01</div></div>
       <div class="profile-metrics" id="profile-metrics"></div>
-      <section class="profile-panel profile-cards-panel"><div class="panel-heading"><h2>My cards <b id="owned-card-total">0</b></h2><div class="profile-card-actions"><button class="button button-quiet" data-view="catalog">Card archive</button><button class="button button-gold" id="physical-claim-open" type="button">Claim physical card</button></div></div><div id="profile-rarity-filters" class="profile-rarity-filters" role="group" aria-label="Filter cards by rarity"></div><div id="profile-card-grid" class="profile-owned-grid"></div></section>
+      <section class="profile-panel profile-cards-panel"><div class="panel-heading"><h2>My cards <b id="owned-card-total">0</b></h2><button class="button button-quiet" data-view="catalog">Card archive</button></div><div id="profile-rarity-filters" class="profile-rarity-filters" role="group" aria-label="Filter cards by rarity"></div><div id="profile-card-grid" class="profile-owned-grid"></div></section>
       <div class="profile-columns"><div class="profile-panel"><div class="panel-heading"><h2>Pending openings <b id="sealed-pack-count">0</b></h2></div><div id="sealed-pack-list" class="sealed-pack-list"></div><div class="panel-heading history-heading"><h2>Opening history</h2><span id="opened-pack-count">0</span></div><div id="pack-history" class="history-list"></div></div><div class="profile-panel"><div class="panel-heading"><h2>Team</h2><button class="button button-quiet" id="copy-invite">Copy invite</button></div><div id="invite-link" class="history-row"></div><div id="invite-stats" class="team-summary-grid"></div><div class="panel-heading history-heading"><h2>Rewards</h2><button class="button button-quiet" id="refresh-rewards">Refresh</button></div><div id="reward-summary" class="history-list"></div><div id="reward-claims" class="history-list"></div><div class="panel-heading history-heading"><h2>Activity</h2></div><div id="activity-history" class="history-list"></div></div></div>
       <div class="profile-actions"><button class="button button-quiet" id="reset-demo">Reset local demo</button></div>
     </section>
@@ -116,7 +113,6 @@
   <dialog id="card-preview-dialog" class="card-preview-dialog" aria-label="Card preview"><button class="dialog-close" data-close-dialog aria-label="Close">×</button><div id="card-preview-content"></div></dialog>
   <dialog id="pack-dialog" class="pack-dialog"><button class="dialog-close" data-close-dialog aria-label="Close">×</button><div id="pack-animation" class="pack-animation" aria-live="polite"><div class="pack-opening-light" aria-hidden="true"></div><div class="pack-visual"><i></i><b>BAI</b><span id="pack-animation-tier">GENESIS PACK</span><small>SEALED · SEASON 01</small></div><div class="pack-opening-shards" aria-hidden="true"><i>✦</i><i>✧</i><i>◇</i><i>✧</i></div><p id="pack-animation-label">Opening…</p></div><div id="pack-results" class="pack-results" hidden><h2 id="result-title">Pack opened</h2><div id="result-cards" class="result-card-grid"></div><div class="result-actions"><button class="button button-quiet" data-close-dialog>Close</button><button class="button button-gold" data-view="profile">Collection</button></div></div></dialog>
   <dialog id="sell-dialog" class="sell-dialog"><button class="dialog-close" data-close-dialog aria-label="Close">×</button><h2>Sell a card</h2><label>Card<select id="sell-card-select"></select></label><label>Price<input id="sell-price" type="number" min="0.1" step="0.1" value="3.5"></label><button class="button button-gold full-button" id="confirm-listing">List</button></dialog>
-  <dialog id="physical-claim-dialog" class="physical-claim-dialog"><button class="dialog-close" data-close-dialog aria-label="Close">×</button><p id="physical-claim-status" class="physical-claim-status" role="status" aria-live="polite" hidden></p><form id="physical-claim-form"><p class="eyebrow">BAI TCG · COLLECTOR SERVICE</p><h2>Physical card claim</h2><p class="physical-claim-intro">Choose an on-chain card you currently own and submit delivery details. Your signature verifies ownership only; it does not send a blockchain transaction.</p><label>Card<select id="physical-card-select" name="tokenId" required></select></label><div class="physical-form-grid"><label>Recipient name<input name="recipient" autocomplete="name" maxlength="100" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label><label>Country or region<input name="country" autocomplete="country-name" maxlength="80" required></label><label>State or province<input name="region" autocomplete="address-level1" maxlength="100" required></label><label>City<input name="city" autocomplete="address-level2" maxlength="100" required></label><label>Postal code<input name="postalCode" autocomplete="postal-code" maxlength="24" required></label></div><label>Street address<input name="addressLine1" autocomplete="address-line1" maxlength="240" required></label><label>Address line 2 (optional)<input name="addressLine2" autocomplete="address-line2" maxlength="240"></label><label>Delivery note (optional)<textarea name="deliveryNote" maxlength="240" rows="2"></textarea></label><label class="physical-privacy"><input type="checkbox" name="privacyConsent" required><span>I agree to use my delivery details for this card claim and shipment. The address is encrypted in the project database and is never written to the blockchain.</span></label><p class="physical-claim-notice">This registers a claim request. Inventory, delivery regions, fees, and shipping dates will be confirmed after review.</p><p id="physical-claim-error" class="physical-claim-error" role="alert" hidden></p><button class="button button-gold full-button" id="physical-claim-submit" type="submit">Sign and submit request</button></form><div id="physical-claim-success" class="physical-claim-success" hidden></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer class="site-footer"><a href="./whitepaper.html">Whitepaper</a><span>BAI TCG · CRYPTO GENESIS</span><button id="footer-grant">Load demo</button></footer>
   <script src="./tcg-v2/vendor/ethers.umd.min.js" defer></script>
