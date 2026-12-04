@@ -427,7 +427,7 @@
       || null;
   }
   let quoteDecimals = 18, onchainRemaining = null, onchainRarityRemaining = null, onchainOdds = null, onchainPrices = null;
-  let swapDirection='buy', swapPoolState='loading', swapPoolAddress='', swapError='', swapQuoteRaw=null, swapQuoteInput='', swapQuoteSeq=0, swapQuoteTimer=null, swapBalances={bai:null,quote:null}, swapBuyTaxBps=Number(chainConfig.buyTaxBps??300), swapSellTaxBps=Number(chainConfig.sellTaxBps??500), swapLastTx='', swapPending=false;
+  let swapDirection='buy', swapPoolState='loading', swapPoolAddress='', swapQuoteRaw=null, swapQuoteInput='', swapQuoteSeq=0, swapQuoteTimer=null, swapBalances={bai:null,quote:null}, swapBuyTaxBps=Number(chainConfig.buyTaxBps??300), swapSellTaxBps=Number(chainConfig.sellTaxBps??500), swapLastTx='', swapPending=false;
   let saleStateStatus = 'loading', saleStateError = '', onchainSaleEnabled = false, saleControllerAddress = '';
   function bindReadProvider(provider,index=readRpcProviders.indexOf(provider)) {
     if(!provider) return;
@@ -684,7 +684,7 @@
       loadOpeningBroadcast();
       loadSwapPool();
       await syncOnchainMarketFromChain();
-    } catch(error) { saleStateStatus='error'; saleStateError=error?.message||String(error); console.warn('Read-only BSC state unavailable',error); renderShop(); swapPoolState='error'; swapError=saleStateError; renderSwap(); }
+    } catch(error) { saleStateStatus='error'; saleStateError=error?.message||String(error); console.warn('Read-only BSC state unavailable',error); renderShop(); swapPoolState='error'; renderSwap(); }
   }
   let marketSyncPromise = null;
   async function syncOnchainMarketFromChain(force=false) {
@@ -1364,8 +1364,8 @@
     };
   }
   async function loadSwapPool() {
-    if(!onchainEnabled()||!publicProvider) { swapPoolState='unavailable'; swapError=language==='zh'?'链上配置不可用':'On-chain configuration unavailable'; renderSwap(); return; }
-    swapPoolState='loading'; swapError=''; renderSwap();
+    if(!onchainEnabled()||!publicProvider) { swapPoolState='unavailable'; renderSwap(); return; }
+    swapPoolState='loading'; renderSwap();
     try {
       const {router,factory,bai}=swapContracts();
       const [routerFactory,tokenFactory,tokenQuote,buyTax,sellTax]=await Promise.all([
@@ -1374,9 +1374,9 @@
       if(routerFactory.toLowerCase()!==chainConfig.swapFactory.toLowerCase()||tokenFactory.toLowerCase()!==chainConfig.swapFactory.toLowerCase()||tokenQuote.toLowerCase()!==chainConfig.quoteToken.toLowerCase()) throw new Error(language==='zh'?'Router、Factory 与 BAI 代币配置不匹配':'Router, factory, and BAI token configuration mismatch');
       swapBuyTaxBps=Number(buyTax); swapSellTaxBps=Number(sellTax);
       swapPoolAddress=await factory.getPair(chainConfig.token,chainConfig.quoteToken);
-      if(swapPoolAddress===zeroAddress||await publicProvider.getCode(swapPoolAddress)==='0x') { swapPoolState='missing'; swapError=language==='zh'?'尚未创建 BAI/测试 USDT 交易池':'BAI/test USDT pool has not been created'; }
-      else { swapPoolState='ready'; swapError=''; }
-    } catch(error) { swapPoolState='error'; swapPoolAddress=''; swapError=error?.shortMessage||error?.message||String(error); }
+      if(swapPoolAddress===zeroAddress||await publicProvider.getCode(swapPoolAddress)==='0x') swapPoolState='missing';
+      else swapPoolState='ready';
+    } catch(error) { swapPoolState='error'; swapPoolAddress=''; console.warn('Swap pool lookup failed',error); }
     renderSwap();
     await refreshSwapBalances();
     requestSwapQuote();
@@ -1391,16 +1391,13 @@
     renderSwap();
   }
   function renderSwap() {
-    const status=el('swap-pool-status'),inputSymbol=el('swap-input-symbol'),outputSymbol=el('swap-output-symbol'),inputBalance=el('swap-input-balance'),outputBalance=el('swap-output-balance'),output=el('swap-output'),minimum=el('swap-minimum'),tax=el('swap-tax'),button=el('swap-submit');
-    if(!status||!button) return;
+    const inputSymbol=el('swap-input-symbol'),outputSymbol=el('swap-output-symbol'),inputBalance=el('swap-input-balance'),outputBalance=el('swap-output-balance'),output=el('swap-output'),minimum=el('swap-minimum'),tax=el('swap-tax'),button=el('swap-submit');
+    if(!button) return;
     const buying=swapDirection==='buy',inputToken=buying?'quote':'bai',outputToken=buying?'bai':'quote';
     if(inputSymbol) inputSymbol.textContent=buying?'tUSDT':'BAI';
     if(outputSymbol) outputSymbol.textContent=buying?'BAI':'tUSDT';
     if(inputBalance) inputBalance.textContent=`${language==='zh'?'余额':'Balance'} ${formatSwapAmount(swapBalances[inputToken],buying?quoteDecimals:18)}`;
     if(outputBalance) outputBalance.textContent=`${language==='zh'?'余额':'Balance'} ${formatSwapAmount(swapBalances[outputToken],buying?18:quoteDecimals)}`;
-    status.textContent=swapPoolState==='loading'?(language==='zh'?'检查中…':'Checking…'):swapPoolState==='ready'?(language==='zh'?'已就绪':'Ready'):swapPoolState==='missing'?(language==='zh'?'未就绪':'Unavailable'):swapPoolState==='error'?(language==='zh'?'读取失败':'Read failed'):(language==='zh'?'连接中':'Connecting');
-    status.className=`swap-pool-status ${swapPoolState}`;
-    const errorNote=el('swap-error'); if(errorNote) { errorNote.hidden=!['error','unavailable'].includes(swapPoolState); errorNote.textContent=errorNote.hidden?'':(swapError|| (language==='zh'?'请检查网络与合约配置':'Check network and contract configuration')); }
     const quoteReady=Boolean(swapQuoteRaw&&swapQuoteInput===el('swap-amount')?.value);
     if(output) output.textContent=quoteReady?formatSwapAmount(swapQuoteRaw.amountOut,buying?18:quoteDecimals):'—';
     if(minimum) minimum.textContent=quoteReady?`${formatSwapAmount(swapQuoteRaw.minOut,buying?18:quoteDecimals)} ${buying?'BAI':'tUSDT'}`:'—';
@@ -1413,7 +1410,6 @@
       if(swapPoolState!=='ready'||!quoteReady) button.disabled=true;
       else if(swapBalances[inputToken]!==null&&swapQuoteRaw.amountIn>swapBalances[inputToken]) { button.disabled=true; button.textContent=language==='zh'?'余额不足':'Insufficient balance'; }
     }
-    const retry=el('swap-retry'); if(retry) retry.hidden=swapPoolState==='ready'||swapPoolState==='loading';
   }
   async function requestSwapQuote() {
     const sequence=++swapQuoteSeq,amountField=el('swap-amount'),amount=amountField?.value?.trim()||'';
@@ -1429,10 +1425,10 @@
       if(sequence!==swapQuoteSeq) return;
       const grossOut=amounts[amounts.length-1],netOut=buying?grossOut*BigInt(10_000-swapBuyTaxBps)/10_000n:grossOut;
       const slippage=BigInt(el('swap-slippage')?.value||100),minOut=netOut*(10_000n-slippage)/10_000n;
-      swapQuoteRaw={amountIn,amountOut:netOut,minOut}; swapQuoteInput=amount; swapError='';
+      swapQuoteRaw={amountIn,amountOut:netOut,minOut}; swapQuoteInput=amount;
     } catch(error) {
       if(sequence!==swapQuoteSeq) return;
-      swapQuoteRaw=null; swapError=error?.shortMessage||error?.message||String(error);
+      swapQuoteRaw=null; console.warn('Swap quote unavailable',error);
     }
     renderSwap();
   }
@@ -1702,7 +1698,6 @@
     if (event.target.closest('#lang-zh')) { setLanguage('zh'); return; }
     if (event.target.closest('#lang-en')) { setLanguage('en'); return; }
     if (event.target.closest('#swap-direction')) { toggleSwapDirection(); return; }
-    if (event.target.closest('#swap-retry')) { loadSwapPool(); return; }
     if (event.target.closest('#swap-submit')) { submitSwap().catch(error=>{toast(error?.shortMessage||error?.message||'Swap failed');renderSwap();}); return; }
     const previewCard=event.target.closest('[data-preview-card]');
     if(previewCard) { showCardPreview(previewCard.dataset.previewCard); return; }
