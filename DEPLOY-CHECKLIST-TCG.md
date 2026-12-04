@@ -16,8 +16,8 @@ The TCG model allocates 500,000,000 BAI (50%) to 50,000 card NFTs at 10,000 BAI 
 
 - An earlier review recorded the public site and API returning HTTP 200 and the API, PostgreSQL, Caddy, and indexer containers healthy. This is historical evidence only; it has not been reproduced in this pass.
 - The earlier review recorded Chain ID 97 and six indexer cursors 22 blocks behind. Current chain height, cursors, heartbeats, and container state remain unconfirmed.
-- At the start of this review, the latest GitHub Pages source lacked the token-swap tab and physical-card claim entry. This source update adds both and is intended to publish at the site root. Confirm the new Pages workflow run succeeds before calling the frontend release complete.
-- The swap UI correctly reports that no BAI/test-USDT pool exists on testnet. Buy/sell transaction flow therefore cannot be accepted end to end until the pool has liquidity; the quote-token approval and swap transactions have not been tested with a wallet.
+- GitHub Pages workflow run #167 for commit `055e817` completed successfully. The published branch source contains the token-swap tab and physical-card claim entry. The custom domain and API could not be fetched from this environment, so their live responses remain unverified.
+- The swap page checks the configured router/factory and disables quoting and swaps when no usable pair or liquidity exists. No pair address is in the deployment record. Testnet RPC lookup and wallet-signed swap acceptance were unavailable during this pass.
 - The indexer had initially failed because ethers v6 exposes a log's position as `index`, while the service read `logIndex`. The VPS indexer source was patched to accept either field, rebuilt, and restarted. The historical backlog cleared, and cursors advanced to the safe head.
 - The updated API status handler is deployed on the VPS. It reports per-contract cursors, the safe head, indexer heartbeat, maximum lag, and the allowed lag threshold. The frontend configuration endpoint checks indexer readiness before enabling indexed data.
 - `NODE_EXTRA_CA_CERTS=/etc/ssl/cert.pem npm run deploy:testnet:check` passed against the existing BSC Testnet deployment record and on-chain contracts. It sent no transaction and did not require a local private key.
@@ -26,11 +26,11 @@ An HTTP 200 from `/readyz` confirms API/database/chain availability; it does not
 
 ## Remaining testnet gates
 
-- The existing deployment's read-only preflight passes without a private-key file. Any new deployment or contract transaction still requires the user's connected wallet to approve each transaction.
+- The read-only deployment preflight could not complete during this pass because the configured BSC Testnet RPC hostname did not resolve in this environment; no transaction was sent. A prior preflight was recorded as passing, but that result was not reproduced.
 - Local frontend configuration and the deployment record point to BSC Testnet and `https://api.baitcg.shop`.
 - Run wallet acceptance: connect/switch network, quote-token approval, pack purchase, sealed-pack transfer, VRF fulfillment, opening, five card NFTs, NFT transfer, marketplace list/buy/cancel, claim, refund timeout, token swap when a pool exists, and phone-wallet browser checks.
 - The local `backend/.env` does not contain `PHYSICAL_CLAIMS_ENCRYPTION_KEY` or `PHYSICAL_CLAIMS_ADMIN_TOKEN`; the local physical-card claim API therefore returns `physical_claims_not_configured`. VPS values were not verified. Do not collect shipping addresses until the live API is configured and checked.
-- No BAI/test-USDT pair appears in the deployment record or swap deployment notes. The swap UI must remain unavailable until a pair is created and funded on testnet.
+- No BAI/test-USDT pair appears in the deployment record or swap deployment notes. Live chain state could not be queried, so create/fund the testnet pair and verify it before enabling swaps.
 - Pack sales remain closed by default; do not open them until the end-to-end acceptance above passes.
 
 ## Mainnet blockers
