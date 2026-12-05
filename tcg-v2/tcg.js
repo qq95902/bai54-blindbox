@@ -272,6 +272,7 @@
   const ZH_TEXT = new Map(Object.entries({
     'Main navigation':'主导航','BNB CHAIN · CRYPTO GENESIS':'BNB 链 · 加密创世纪','Language':'语言','Discover':'发现','Card Packs':'卡包','Card Archive':'卡牌图鉴','Forge':'锻造','Trading Market':'交易市场','Arena':'竞技场','LOCAL DEMO':'本地演示','Collection':'卡册','Open menu':'打开菜单',
     'ORIGINAL TCG CARD SET':'原创 TCG 卡牌','Explore packs':'浏览卡包','View the archive':'查看图鉴','Cards':'卡牌','Rarity tiers':'稀有度','Pack tiers':'卡包档位','THE FIRST SIGNAL':'初始信号','CRYPTO ROOTS':'加密起源','Crypto Genesis motifs: Bitcoin, Ethereum and BNB Chain':'加密元素：比特币、以太币与 BNB Chain','Crypto':'加密','Genesis':'创世纪','GENESIS':'创世','S01 · GENESIS':'第 01 赛季 · 创世',
+    'Explore all 75 cards, their elements and editions.':'浏览全部 75 张卡牌、元素与发行信息。','cards collected':'张卡牌已收集','COLLECTOR ARCHIVE · SEASON 01':'收藏图鉴 · 第 01 赛季','Genesis Legendary Collection':'创世传奇典藏','Six original SSS cards from the first BAI TCG collection.':'BAI TCG 首季创世卡牌中的六张 SSS 典藏。','Filter by rarity':'按稀有度筛选','Card layout':'卡牌布局','Coin':'币种','Element':'属性','Series':'系列','Ownership':'持有状态','Sort':'排序','All coins':'全部币种','All elements':'全部属性','All series':'全部系列','All cards':'全部卡牌','Owned':'已拥有','Not owned':'未拥有','Card number':'卡牌编号','ATK: high to low':'ATK 从高到低','DEF: high to low':'DEF 从高到低','Edition: low to high':'发行量从少到多','Grid view':'网格视图','List view':'列表视图','All':'全部','Search name, ID or element':'搜索名称、编号或属性',
     'Choose a pack tier':'选择卡包档位','All':'全部','Collected':'已收集','Search name, ID or element':'搜索名称、编号或属性','3 × same card':'3 张相同卡牌','1 × next tier':'1 张高一级卡牌','Select cards':'选择卡牌','Select 3 cards':'选择 3 张卡牌','Sell':'出售','Market':'交易市场','Token Swap':'代币交易','SWAP TOKENS':'代币兑换','You pay':'支付','You receive (estimated)':'预计收到','Minimum received':'最低到账','BAI transfer tax':'BAI 转账税','Route':'交易路由','Slippage':'滑点','Quote unavailable':'当前无法报价','Connect wallet':'连接钱包','Switch network':'切换网络','Enter amount':'输入金额','Approve token':'授权代币','Confirm swap':'确认兑换','Transaction pending':'交易处理中','Swap complete':'兑换完成','No balance':'余额不足','VOLUME':'成交额','All tiers':'全部等级','Sort by price':'按价格排序','Featured':'推荐','Price: low to high':'价格从低到高','Price: high to low':'价格从高到低','My Collection':'我的卡册','My cards':'我的卡牌','Card archive':'卡牌图鉴','Team':'团队','Copy invite':'复制邀请链接','Pending openings':'待开包','Opening history':'开包记录','Activity':'动态','Reset local demo':'重置本地演示','Close':'关闭','Sell a card':'出售卡牌','Card':'卡牌','Price':'价格','List':'挂单','Whitepaper':'白皮书','Load demo':'载入演示数据',
     'DEMO BALANCE':'演示余额','QUANTITY':'数量','Get pack':'开包','Sold out':'已售罄','Insufficient balance':'余额不足','BATCH':'批次','LEFT':'剩余','Common':'普通','Rare':'稀有','Super Rare':'超稀有','Epic':'史诗','Legendary':'传说','No cards match this search.':'没有符合条件的卡牌。','No cards':'暂无卡牌','No listings':'暂无挂单','No packs':'暂无卡包','No openings':'暂无开包记录','No activity':'暂无动态','SQUAD POWER':'队伍战力','Whitepaper':'白皮书','Opening history':'开包记录','CURRENT BATCH':'当前批次','75 card designs':'75 款卡牌','10,000 packs':'10,000 个卡包','50,000 cards':'50,000 张卡牌','Limited editions':'限量发行','Rarity tiers':'稀有等级','MAX ':'限量 ',
     'Claim physical card':'领取实体卡','Physical card claim':'实体卡牌申领','Choose an on-chain card you currently own and submit delivery details. Your signature verifies ownership only; it does not send a blockchain transaction.':'选择你当前持有的链上卡牌并提交收件信息。签名仅用于验证归属，不会发送链上交易。','Recipient name':'收件人','Phone':'联系电话','Country or region':'国家 / 地区','State or province':'省 / 州','City':'城市','Postal code':'邮政编码','Street address':'详细地址','Address line 2 (optional)':'地址补充（选填）','Delivery note (optional)':'配送备注（选填）','I agree to use my delivery details for this card claim and shipment. The address is encrypted in the project database and is never written to the blockchain.':'我同意将收件信息用于实体卡申领和配送。地址会在项目数据库中加密保存，不会写入区块链。','This registers a claim request. Inventory, delivery regions, fees, and shipping dates will be confirmed after review.':'本表单仅登记申领申请。实体卡库存、配送范围、费用及发货时间将在审核后确认。','Sign and submit request':'签名并提交申请','Signing request…':'等待钱包签名…','Submitting claim…':'正在提交申请…','Physical card claim received':'实体卡申领已登记','Claim reference':'申请编号','Request received. Keep this reference for follow-up.':'申请已收到，请保存编号以便后续查询。','Connect your wallet before requesting a physical card.':'请先连接钱包再申请实体卡。','Only cards minted on the configured chain can be claimed.':'仅支持申领当前链上铸造的卡牌。','No on-chain cards are available to claim.':'当前没有可申领的链上卡牌。','Shipping service is not configured yet. Please try again later.':'实体卡申领服务尚未配置，请稍后再试。','This card has already been claimed.':'这张卡牌已提交过申领。','The connected wallet does not own this card.':'当前钱包不持有这张卡牌。','Invalid shipping details. Check all required fields.':'收件信息不完整，请检查必填项目。','Could not verify wallet ownership. Try again later.':'无法验证钱包归属，请稍后重试。','Could not submit the request. Try again later.':'提交失败，请稍后重试。','Training simulation only · no on-chain rewards':'仅为训练模拟 · 不发放链上奖励','Preview forge':'预览锻造','Forge simulation only · no NFTs are burned or minted':'锻造模拟 · 不会销毁或铸造 NFT','Training simulation':'训练模拟',
@@ -279,6 +280,10 @@
     'GENESIS':'创世','GENESIS VAULT':'创世宝库','FIRST SPARK':'初火','FRONTIER KIT':'前线补给','STAR FORGE':'星铸','SEASON 01':'第 01 赛季','ORIGINAL CARD SET':'原创卡牌','CRYPTO GENESIS':'加密创世纪','BAI · GENESIS':'BAI · 创世','BAI TCG · CRYPTO GENESIS':'BAI TCG · 加密创世纪','BITCOIN':'比特币','BITCOIN · FIRE ELEMENT':'比特币 · 火属性','NOVA FORGE':'新星铸造','ETHER':'以太币','ETHEREUM':'以太坊','BNB CHAIN':'BNB Chain','FIRE ELEMENT':'火属性','GENESIS SSS':'创世 SSS','THE FIRST SIGNAL':'初始信号','Rarity':'稀有度','Legendary':'传说','JUST NOW':'刚刚','Just now':'刚刚','Buy':'购买','Sell':'出售','＋ Sell':'＋ 出售','Remove ×':'移出队伍 ×','Opening…':'开包中…','Pack opened':'卡包已开启','GENESIS PACK':'创世卡包','SEALED · SEASON 01':'已封装 · 第 01 赛季','Battle':'开始战斗','Open':'开启','Select card':'选择卡牌','Select 3 cards.':'请选择 3 张卡牌。','LOCAL DEMO':'本地演示','BNB CHAIN · CRYPTO GENESIS':'BNB 链 · 加密创世纪',
     'Reset demo?':'确定重置本地演示吗？','Demo loaded.':'演示数据已载入。','Reset.':'已重置。','Purchased.':'购买成功。','Listed.':'已挂单。','Sold':'已出售','No cards to sell.':'暂无可出售的卡牌。','Check card and price.':'请检查卡牌和价格。','Select 3 identical cards.':'请选择 3 张相同卡牌。','SSS is the top tier.':'SSS 已是最高等级。','Choose up to three forge materials.':'最多选择 3 张锻造材料。','Batch sold out.':'本批次已售罄。','Pack opened':'已开包','Card forge':'卡牌锻造','PVE simulation':'PVE 模拟','Demo market':'演示交易市场','Demo listing':'演示挂单','Sealed pack':'未开启卡包','Demo collection':'演示卡册'
   }));
+  for (const [en, zh] of Object.entries({
+    "COLLECTOR'S SELECTION":"收藏精选", "Genesis cards":"创世卡牌", "Featured pieces from the current card archive.":"从当前卡牌图鉴中精选。", "View all cards":"查看全部卡牌",
+    'Card detail':'卡牌详情','Full screen':'全屏查看','Series':'系列','Edition limit':'发行限量','NFT ownership':'NFT 持有状态','Owned on-chain':'链上持有','Not held on-chain':'未持有链上 NFT'
+  })) ZH_TEXT.set(en, zh);
   for (const card of CARDS) {
     const motif=CRYPTO_MOTIFS.find(item=>item.ticker===CARD_CRYPTO_MOTIF[card.code]);
     if (motif) {
@@ -542,10 +547,16 @@
     if(!entries) {
       track.classList.add('is-empty');
       const message=openingBroadcastStatus==='loading'?(language==='zh'?'正在同步链上开包…':'Syncing on-chain openings…'):openingBroadcastStatus==='error'?(language==='zh'?'链上播报暂不可用':'On-chain feed unavailable'):(language==='zh'?'等待链上开包记录':'Waiting for on-chain openings');
-      track.innerHTML=`<div class="opening-broadcast-empty">${escapeHtml(message)}</div>`;
+      track.innerHTML='';
+      root.classList.add('is-compact-empty');
+      const status=root.querySelector('.opening-broadcast-label small');
+      if(status) status.textContent=message;
       root.hidden=false;
       return;
     }
+    root.classList.remove('is-compact-empty');
+    const status=root.querySelector('.opening-broadcast-label small');
+    if(status) status.textContent='LIVE ON-CHAIN PULLS';
     track.classList.remove('is-empty');
     const copies=Math.max(1,Math.ceil((window.innerWidth+228)/(cards.length*246)));
     const sequence=entries.repeat(copies);
@@ -1053,6 +1064,13 @@
   let marketRarity = 'all';
   let catalogQuery = '';
   let marketSort = 'featured';
+  let catalogCoin = 'all';
+  let catalogElement = 'all';
+  let catalogSeries = 'all';
+  let catalogOwnership = 'all';
+  let catalogSort = 'number';
+  let catalogLayout = 'grid';
+  let catalogFilterOptionsReady = false;
 
   function freshState() {
     return { cardSetVersion:CARD_SET_VERSION, usdt:120, inventory:[], sealedPacks:[], openedPackRequests:[], hiddenInventoryTokenIds:[], inactiveMarketTokenIds:[], packHistory:[], activity:[], market:MARKET_SEED.map(item => ({...item})), deck:[], marketVolume:1284.5, marketplaceFeePool:0, batchPools:createBatchPools() };
@@ -1189,7 +1207,63 @@
   function rarityClass(rarity) { return `r-${rarity}`; }
   function rarityGrade(rarity) { return rarityById.get(rarity)?.grade || rarity; }
   function escapeHtml(input) { return String(input).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
-  function cardMarkup(card, options = {}) {
+  const CARD_ART_POSITION = Object.freeze({
+    'GC-018':'50% 34%','GC-030':'50% 30%','GC-031':'50% 31%','GC-032':'50% 33%',
+    'GC-074':'50% 29%','GC-075':'50% 32%'
+  });
+  const cardArtReview = new URLSearchParams(window.location.search).get('artReview');
+  if (cardArtReview === 'v5') document.body.classList.add('art-review-preview');
+  const V6_CARD_ART_PREVIEW = Object.freeze({
+    'GC-041':'GC-041-v6.jpg','GC-044':'GC-044-v6.jpg','GC-047':'GC-047-v6.jpg',
+    'GC-053':'GC-053-v6.jpg','GC-057':'GC-057-v6.jpg','GC-058':'GC-058-v6.jpg',
+    'GC-059':'GC-059-v6.jpg','GC-064':'GC-064-v6.jpg','GC-066':'GC-066-v6.jpg',
+    'GC-068':'GC-068-v6.jpg','GC-070':'GC-070-v6.jpg','GC-071':'GC-071-v6.jpg'
+  });
+  const ELEMENT_ICON_PATHS = Object.freeze({
+    '火':'<path d="M12 2c1.2 3.5 5.4 5.6 5.4 10.2A5.4 5.4 0 1 1 6.6 12C6.6 8.6 9 5.7 12 2Z"/><path d="M12 11c1.2 1.4 2.1 2.5 2.1 4a2.1 2.1 0 1 1-4.2 0c0-1.6.9-2.8 2.1-4Z"/>',
+    '水':'<path d="M12 2.5S5.5 9.2 5.5 14a6.5 6.5 0 0 0 13 0c0-4.8-6.5-11.5-6.5-11.5Z"/><path d="M9 15.2a3.2 3.2 0 0 0 3.2 3.2"/>',
+    '土':'<path d="m12 2.8 8 4.5v8.1l-8 4.6-8-4.6V7.3l8-4.5Z"/><path d="m4.3 7.5 7.7 4.4 7.7-4.4M12 12v8"/>',
+    '风':'<path d="M3 8h11.5a2.3 2.3 0 1 0-2.2-2.9M2 12h16a2.5 2.5 0 1 1-2.4 3.2M4 16h7.5"/>',
+    '光':'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6m11 11 1.6 1.6M2 12h2.2m15.6 0H22M4.9 19.1l1.6-1.6m11-11 1.6-1.6"/>',
+    '暗':'<path d="M19.5 15.2A8.4 8.4 0 0 1 8.8 4.5 8.5 8.5 0 1 0 19.5 15.2Z"/><path d="m15.5 4 .5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5.5-1.5Z"/>',
+    '冰':'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M5 10l.2-3.6L8.4 5M16 19l3.2-1.4L19 14M5 14l.2 3.6L8.4 19M16 5l3.2 1.4L19 10"/>',
+    '木':'<path d="M12 21v-9M12 12C6 12 4 8 4 4c4 0 8 2 8 8ZM12 15c0-5 3-8 8-8 0 5-2 9-8 9"/>'
+  });
+  function ElementIcon(element, className = '') {
+    const glyph = ELEMENT_ICON_PATHS[element] || '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>';
+    return `<svg class="element-icon ${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${escapeHtml(elementTitle(element))}"><title>${escapeHtml(elementTitle(element))}</title>${glyph}</svg>`;
+  }
+  function EditionBadge(card) {
+    const supply = EDITION_SUPPLY_BY_CODE[card.code] || '—';
+    const text = card.assetId && card.editionNumber
+      ? `ED. ${String(card.editionNumber).padStart(3,'0')} / ${String(card.editionSupply || supply).padStart(3,'0')}`
+      : card.id ? (language === 'zh' ? '演示卡' : 'DEMO') : `${language === 'zh' ? '限量' : 'MAX'} ${supply}`;
+    return `<span class="edition-badge" title="${escapeHtml(language === 'zh' ? `发行限量 ${supply}` : `Edition limit ${supply}`)}">${escapeHtml(text)}</span>`;
+  }
+  function RarityEffect(rarity) {
+    return `<span class="rarity-effect rarity-effect-${escapeHtml(rarity)}" aria-hidden="true"></span>`;
+  }
+  function CardStats(card, variant = 'card') {
+    if (variant === 'detail') {
+      const rows = [
+        { key:'atk', label:language === 'zh' ? '攻击力' : 'Attack', value:card.atk, icon:'<path d="m14.5 4.5 5 5-9.8 9.8-5-5 9.8-9.8Z"/><path d="m12.5 6.5 5 5M4 20l3.2-.7L4.7 16 4 20Z"/>' },
+        { key:'def', label:language === 'zh' ? '防御力' : 'Defense', value:card.def, icon:'<path d="M12 2.8 19 5v6c0 4.4-2.7 7.6-7 10.2C7.7 18.6 5 15.4 5 11V5l7-2.2Z"/><path d="m9 12 2 2 4-4"/>' },
+        { key:'edition', label:language === 'zh' ? '发行限量' : 'Edition limit', value:EDITION_SUPPLY_BY_CODE[card.code] || '—', icon:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>' }
+      ];
+      return `<div class="card-detail-stats">${rows.map(row => `<div class="card-detail-stat card-detail-stat-${row.key}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${row.icon}</svg><strong>${escapeHtml(row.value)}</strong><span>${escapeHtml(row.label)}</span></div>`).join('')}</div>`;
+    }
+    const atkIcon = '<path d="m14.5 4.5 5 5-9.8 9.8-5-5 9.8-9.8Z"/><path d="m12.5 6.5 5 5M4 20l3.2-.7L4.7 16 4 20Z"/>';
+    const defIcon = '<path d="M12 2.8 19 5v6c0 4.4-2.7 7.6-7 10.2C7.7 18.6 5 15.4 5 11V5l7-2.2Z"/><path d="m9 12 2 2 4-4"/>';
+    return `<div class="tcg-card-stats"><span class="tcg-stat atk-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${atkIcon}</svg><small>ATK</small><b>${escapeHtml(card.atk)}</b></span><span class="tcg-stat def-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${defIcon}</svg><small>DEF</small><b>${escapeHtml(card.def)}</b></span></div>`;
+  }
+  function CardSkill(card) {
+    const [name, description] = skillCopy(card);
+    return `<section class="card-skill card-skill-${escapeHtml(card.element)}" aria-label="${language === 'zh' ? '卡牌技能' : 'Card skill'}"><div class="card-skill-icon">${ElementIcon(card.element)}</div><div class="card-skill-copy"><span class="card-skill-kicker">${language === 'zh' ? '专属技能' : 'SIGNATURE SKILL'}</span><h3>${escapeHtml(name)}</h3><p>${escapeHtml(description)}</p></div></section>`;
+  }
+  function CardFrame(card, body, displayName) {
+    return `<div class="tcg-card ${rarityClass(card.rarity)} card-renderer" role="group" aria-label="${escapeHtml(displayName)} · ${escapeHtml(card.code)}" data-card-code="${escapeHtml(card.code)}" title="${escapeHtml(displayName)} · ${escapeHtml(rarityName(rarityById.get(card.rarity)) || card.rarity)} · ${escapeHtml(elementTitle(card.element))}">${RarityEffect(card.rarity)}${body}</div>`;
+  }
+  function CardRenderer(card, options = {}) {
     const ownedCount = options.count ?? null;
     const base = cardByCode.get(card.code) || card;
     if (!base) return '';
@@ -1197,27 +1271,79 @@
     const crypto = CRYPTO_MOTIFS.find(item => item.ticker === CARD_CRYPTO_MOTIF[base.code]);
     const [skillName, skillDescription] = skillCopy(base);
     const displayName = cardTitle(base);
-    return `<article class="tcg-card ${rarityClass(base.rarity)}" title="${escapeHtml(displayName)} · ${escapeHtml(rarityName(rarity) || base.rarity)} · ${escapeHtml(elementTitle(base.element))}">
-      <div class="tcg-card-inner"><div class="tcg-card-head"><b>${escapeHtml(displayName)}</b><span class="rarity-badge">${escapeHtml(rarityGrade(base.rarity))} <i>·</i> ${escapeHtml(rarityName(rarity) || base.rarity)}</span></div>
-      <div class="tcg-card-meta"><span>${escapeHtml(elementTitle(base.element))} <i>·</i> ${escapeHtml(factionTitle(base.faction))}</span><span>${escapeHtml(base.code)}</span></div>
-      <div class="tcg-card-art ${base.sheet !== undefined || base.art?'has-illustration':''}">${base.sheet !== undefined?`<span class="tcg-card-sprite ${base.sheetSet==='classic'?'classic-sheet ':''}sheet-${String(base.sheet).padStart(2,'0')} ${base.sprite >= 2 ? 'sprite-row-bottom' : 'sprite-row-top'}" role="img" aria-label="${escapeHtml(displayName)} collectible art" style="--sprite-x:${(base.sprite%2)*100}%"></span>`:base.art?`<img class="tcg-card-image" src="${escapeHtml(base.art)}" alt="${escapeHtml(displayName)} collectible art" loading="lazy" decoding="async">`:`<span class="character-icon">${base.glyph}</span>`}<span class="crypto-crest" style="--crypto-color:${crypto?.color || '#f0b90b'}" title="${escapeHtml([crypto?.name, crypto?.ticker, crypto?.network].filter(Boolean).join(' · ') || 'Crypto')}" aria-label="${escapeHtml(crypto?.name || 'Crypto')} motif"><b>${escapeHtml(crypto?.mark || '◇')}</b><small>${escapeHtml(crypto?.ticker || 'CRYPTO')}</small></span><span class="element-glyph">${escapeHtml(elementTitle(base.element))}</span><span class="nft-edition">${card.assetId && card.editionNumber ? `ED. ${String(card.editionNumber).padStart(3,'0')} / ${String(card.editionSupply || EDITION_SUPPLY_BY_CODE[base.code]).padStart(3,'0')}` : card.id ? (language==='zh'?'演示卡':'DEMO') : `${language==='zh'?'限量':'MAX'} ${EDITION_SUPPLY_BY_CODE[base.code] || '—'}`}</span></div>
-      <div class="tcg-card-skill"><span>${escapeHtml(skillName)}</span><p>${escapeHtml(skillDescription)}</p></div>
-      <div class="tcg-card-stats"><span>ATK <b>${base.atk}</b></span><span>DEF <b>${base.def}</b></span></div></div>
-      ${ownedCount ? `<span class="owned-count">×${ownedCount}</span>` : ''}<span class="sr-only">${escapeHtml(rarityGrade(base.rarity))} · ${escapeHtml(rarityName(rarity) || base.rarity)} · ${escapeHtml(skillName)}: ${escapeHtml(skillDescription)}</span></article>`;
+    const artRevision = ['GC-031','GC-032'].includes(base.code) ? '?v=genesis-art-v4' : '?v=card-art-v7';
+    const art = cardArtReview === 'v6' && V6_CARD_ART_PREVIEW[base.code]
+      ? `./assets/tcg/rework-preview/v6/${encodeURIComponent(V6_CARD_ART_PREVIEW[base.code])}`
+      : cardArtReview === 'v5' && ['GC-031','GC-032'].includes(base.code)
+      ? `./assets/tcg/rework-preview/${encodeURIComponent(base.code)}-v5.jpg`
+      : `./assets/tcg/nft-ready/${encodeURIComponent(base.code)}.jpg${artRevision}`;
+    const inner = `<header class="tcg-card-head"><span class="rarity-badge">${escapeHtml(rarityGrade(base.rarity))}${base.rarity==='SSS'?'<i class="genesis-seal" aria-label="Genesis">✦</i>':''}</span><span class="tcg-card-number">${escapeHtml(base.code)}</span></header>
+      <div class="tcg-card-art"><img class="tcg-artwork" src="${art}" alt="${escapeHtml(displayName)}" loading="lazy" decoding="async" style="--art-position:${CARD_ART_POSITION[base.code] || '50% 35%'}"><div class="tcg-art-labels"><span class="tcg-card-element">${ElementIcon(base.element)}<span>${escapeHtml(elementTitle(base.element))}</span></span>${EditionBadge(card)}</div></div>
+      <div class="tcg-card-info"><div class="tcg-card-series"><span>${escapeHtml(crypto?.ticker || factionTitle(base.faction))}</span><i>·</i><span>${escapeHtml(factionTitle(base.faction))}</span></div><h3 class="tcg-card-name">${escapeHtml(cardNickname(base))}</h3>${CardStats(base)}</div>
+      ${ownedCount ? `<span class="owned-count">×${escapeHtml(ownedCount)}</span>` : ''}<span class="sr-only">${escapeHtml(rarityGrade(base.rarity))} · ${escapeHtml(base.code)} · ${escapeHtml(factionTitle(base.faction))} · ${escapeHtml(skillName)}: ${escapeHtml(skillDescription)}</span>`;
+    return CardFrame(base, inner, displayName);
+  }
+  function CardDetail(card, owned, ownedAssets) {
+    const rarity = rarityById.get(card.rarity);
+    const crypto = CRYPTO_MOTIFS.find(item => item.ticker === CARD_CRYPTO_MOTIF[card.code]);
+    const onchainAssets = ownedAssets.filter(item => item.assetState === 'On-chain NFT');
+    const ids = ownedAssets.length ? ownedAssets.map(item => `<span class="card-preview-token" ${item.assetState === 'On-chain NFT' ? `data-card-allocation-token="${escapeHtml(item.assetId)}"` : ''}>${item.assetState === 'On-chain NFT' ? '#' : (language === 'zh' ? '演示编号 ' : 'Demo #')}${escapeHtml(item.assetId)} ${item.editionNumber ? `<small>ED. ${String(item.editionNumber).padStart(3,'0')} / ${String(item.editionSupply || EDITION_SUPPLY_BY_CODE[card.code] || 0).padStart(3,'0')}</small>` : ''}${item.assetState === 'On-chain NFT' ? `<button class="card-allocation-claim" data-claim-card-allocation="${escapeHtml(item.assetId)}" type="button">${language === 'zh' ? '检查领取状态' : 'Check claim'}</button>` : ''}</span>`).join('') : (language === 'zh' ? '未持有链上 NFT' : 'No on-chain NFT owned');
+    return `<div class="card-detail-view"><div class="card-detail-topbar"><span>${language === 'zh' ? '卡牌详情' : 'Card detail'}</span><button class="card-detail-fullscreen" type="button" aria-pressed="false">${language === 'zh' ? '全屏查看' : 'Full screen'}</button></div><div class="card-preview-layout"><div class="card-detail-artwork">${CardRenderer(owned || card, {count:inventoryCounts().get(card.code)})}</div><section class="card-preview-details"><p class="card-detail-series">${escapeHtml(crypto?.ticker || factionTitle(card.faction))} · ${escapeHtml(factionTitle(card.faction))}</p><h2>${escapeHtml(cardTitle(card))}</h2><p class="card-detail-code">${escapeHtml(card.code)}</p>${CardStats(card, 'detail')}${CardSkill(card)}<dl class="card-detail-facts"><div><dt>${language === 'zh' ? '系列' : 'Series'}</dt><dd>${escapeHtml(factionTitle(card.faction))}</dd></div><div><dt>${language === 'zh' ? '稀有度' : 'Rarity'}</dt><dd>${escapeHtml(rarityGrade(card.rarity))} · ${escapeHtml(rarityName(rarity) || card.rarity)}</dd></div><div><dt>${language === 'zh' ? '元素属性' : 'Element'}</dt><dd class="card-detail-element">${ElementIcon(card.element)}<span>${escapeHtml(elementTitle(card.element))}</span></dd></div><div><dt>${language === 'zh' ? 'NFT 持有状态' : 'NFT ownership'}</dt><dd>${onchainAssets.length ? (language === 'zh' ? '链上持有' : 'Owned on-chain') : (language === 'zh' ? '未持有链上 NFT' : 'Not held on-chain')}</dd></div><div><dt>${language === 'zh' ? 'NFT Token ID · 版次' : 'NFT Token ID · Edition'}</dt><dd class="card-preview-token-list">${ids}</dd></div></dl></section></div></div>`;
+  }
+  function cardMarkup(card, options = {}) { return CardRenderer(card, options); }
+  function cardNickname(card) {
+    const copy = CARD_COPY[card?.code];
+    return language === 'zh' ? (copy?.[0] || card?.name || card?.code || '') : (copy?.[1] || card?.en || card?.code || '');
   }
   function cardPreviewButtonMarkup(card, options = {}) {
     const title=cardTitle(cardByCode.get(card.code) || card);
     return `<button type="button" class="catalog-preview-button" data-preview-card="${escapeHtml(card.code)}" aria-label="${escapeHtml(language==='zh'?`放大查看${title}详情`:`Preview ${title}`)}">${cardMarkup(card,options)}</button>`;
   }
+  const cardMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('pointermove', event => {
+    if (cardMotionQuery.matches) return;
+    const card = event.target.closest?.('.tcg-card.card-renderer');
+    if (!card) return;
+    const touchDetail=event.pointerType==='touch'&&card.closest('.card-detail-view');
+    if(event.pointerType!=='mouse'&&!touchDetail) return;
+    const rect = card.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+    card.style.setProperty('--tilt-x', `${((.5 - y) * (touchDetail?4:10)).toFixed(2)}deg`);
+    card.style.setProperty('--tilt-y', `${((x - .5) * (touchDetail?5:14)).toFixed(2)}deg`);
+    card.style.setProperty('--pointer-x', `${(x * 100).toFixed(1)}%`);
+    card.style.setProperty('--pointer-y', `${(y * 100).toFixed(1)}%`);
+    card.classList.add('is-tilting');
+  });
+  document.addEventListener('pointerout', event => {
+    const card = event.target.closest?.('.tcg-card.card-renderer');
+    if (!card || card.contains(event.relatedTarget)) return;
+    card.classList.remove('is-tilting');
+    card.style.removeProperty('--tilt-x');
+    card.style.removeProperty('--tilt-y');
+    card.style.removeProperty('--pointer-x');
+    card.style.removeProperty('--pointer-y');
+  });
+  document.addEventListener('pointerup', event => {
+    if(event.pointerType!=='touch') return;
+    const card=event.target.closest?.('.card-detail-view .tcg-card.card-renderer');
+    if(!card) return;
+    card.classList.remove('is-tilting');
+    ['--tilt-x','--tilt-y','--pointer-x','--pointer-y'].forEach(property=>card.style.removeProperty(property));
+  });
   function showCardPreview(code) {
     const card=cardByCode.get(code);
     if(!card) return;
     const ownedAssets=state.inventory.filter(item=>item.code===code&&item.assetId).sort((a,b)=>/^\d+$/.test(a.assetId)&&/^\d+$/.test(b.assetId)?(BigInt(a.assetId)<BigInt(b.assetId)?-1:1):String(a.assetId).localeCompare(String(b.assetId)));
     const owned=ownedAssets[0];
-    const rarity=rarityById.get(card.rarity);
-    const ids=ownedAssets.length?ownedAssets.map(item=>`<span class="card-preview-token" ${item.assetState==='On-chain NFT'?`data-card-allocation-token="${escapeHtml(item.assetId)}"`:''}>${item.assetState==='On-chain NFT'?'#':(language==='zh'?'演示编号 ':'Demo #')}${escapeHtml(item.assetId)} ${item.editionNumber?`<small>ED. ${String(item.editionNumber).padStart(3,'0')} / ${String(item.editionSupply || EDITION_SUPPLY_BY_CODE[code] || 0).padStart(3,'0')}</small>`:''}${item.assetState==='On-chain NFT'?`<button class="card-allocation-claim" data-claim-card-allocation="${escapeHtml(item.assetId)}" type="button">${language==='zh'?'检查领取状态':'Check claim'}</button>`:''}</span>`).join(''):(language==='zh'?'未持有链上 NFT':'No on-chain NFT owned');
-    el('card-preview-content').innerHTML=`<div class="card-preview-layout">${cardMarkup(owned || card,{count:inventoryCounts().get(code)})}<section class="card-preview-details"><h2>${escapeHtml(cardTitle(card))}</h2><dl><div><dt>${language==='zh'?'卡牌款式编号':'Design ID'}</dt><dd>${escapeHtml(card.code)}</dd></div><div><dt>${language==='zh'?'NFT Token ID · 该款版次':'NFT Token ID · Edition'}</dt><dd class="card-preview-token-list">${ids}</dd></div><div><dt>${language==='zh'?'稀有度':'Rarity'}</dt><dd>${escapeHtml(rarityGrade(card.rarity))} · ${escapeHtml(rarityName(rarity) || card.rarity)}</dd></div><div><dt>${language==='zh'?'属性':'Element'}</dt><dd>${escapeHtml(elementTitle(card.element))}</dd></div><div><dt>ATK / DEF</dt><dd>${card.atk} / ${card.def}</dd></div></dl></section></div>`;
-    el('card-preview-dialog').showModal();
+    el('card-preview-content').innerHTML = CardDetail(card, owned, ownedAssets);
+    const dialog=el('card-preview-dialog');
+    dialog.classList.remove('is-fullscreen');
+    dialog.showModal();
+    dialog.querySelector('.card-detail-fullscreen')?.addEventListener('click', event=>{
+      const active=dialog.classList.toggle('is-fullscreen');
+      event.currentTarget.setAttribute('aria-pressed',String(active));
+    });
     refreshCardAllocationButtons();
   }
   async function refreshCardAllocationButtons() {
@@ -1304,11 +1430,42 @@
     el('completion-count').textContent = `${ownedCodes.length} / ${total}`;
     el('completion-percent').textContent = `${pct}%`;
     el('completion-ring').style.setProperty('--progress', `${pct}%`);
+    populateCatalogFilterOptions();
     let cards = CARDS.filter(card => catalogRarity === 'all' || card.rarity === catalogRarity);
+    if (catalogCoin !== 'all') cards = cards.filter(card => CARD_CRYPTO_MOTIF[card.code] === catalogCoin);
+    if (catalogElement !== 'all') cards = cards.filter(card => card.element === catalogElement);
+    if (catalogSeries !== 'all') cards = cards.filter(card => card.faction === catalogSeries);
+    if (catalogOwnership === 'owned') cards = cards.filter(card => (counts.get(card.code) || 0) > 0);
+    if (catalogOwnership === 'unowned') cards = cards.filter(card => !(counts.get(card.code) || 0));
     if (catalogQuery) cards = cards.filter(card => `${card.name} ${card.en} ${card.code} ${elementTitle(card.element)} ${factionTitle(card.faction)} ${cardTitle(card)} ${(CARD_COPY[card.code] || []).join(' ')} ${CARD_CRYPTO_MOTIF[card.code] || ''}`.toLowerCase().includes(catalogQuery.toLowerCase()));
-    el('catalog-grid').innerHTML = cards.length ? cards.map(card => cardPreviewButtonMarkup(card,{count:counts.get(card.code)})).join('') : '<div class="empty-state">No cards match this search.</div>';
-    const featured = ['GC-074','GC-075','GC-071','GC-072','GC-068','GC-065'].map(code => cardByCode.get(code));
-    el('featured-cards').innerHTML = featured.map(card => cardMarkup(card,{count:counts.get(card.code)})).join('');
+    const rarityOrder = {SSS:0,SS:1,S:2,SR:3,R:4};
+    cards.sort((a,b)=>{
+      if(catalogSort==='rarity') return rarityOrder[a.rarity]-rarityOrder[b.rarity] || a.code.localeCompare(b.code);
+      if(catalogSort==='atk') return b.atk-a.atk || a.code.localeCompare(b.code);
+      if(catalogSort==='def') return b.def-a.def || a.code.localeCompare(b.code);
+      if(catalogSort==='edition') return (EDITION_SUPPLY_BY_CODE[a.code]||0)-(EDITION_SUPPLY_BY_CODE[b.code]||0) || a.code.localeCompare(b.code);
+      return a.code.localeCompare(b.code);
+    });
+    const grid = el('catalog-grid');
+    grid.classList.toggle('is-list-view',catalogLayout==='list');
+    document.querySelectorAll('[data-catalog-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.catalogView===catalogLayout)));
+    document.querySelectorAll('#catalog-filters [data-rarity]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.rarity===catalogRarity)));
+    const active = [catalogRarity!=='all'?catalogRarity:null,catalogCoin!=='all'?catalogCoin:null,catalogElement!=='all'?elementTitle(catalogElement):null,catalogSeries!=='all'?factionTitle(catalogSeries):null,catalogOwnership!=='all'?(catalogOwnership==='owned'?(language==='zh'?'已拥有':'Owned'):(language==='zh'?'未拥有':'Not owned')):null,catalogQuery||null].filter(Boolean);
+    el('catalog-active-filters').textContent = `${cards.length} ${language==='zh'?'张卡牌':'cards'}${active.length?` · ${language==='zh'?'筛选':'Filtered'}: ${active.join(' · ')}`:''}`;
+    grid.innerHTML = cards.length ? cards.map(card => cardPreviewButtonMarkup(card,{count:counts.get(card.code)})).join('') : `<div class="empty-state">${language==='zh'?'没有符合条件的卡牌':'No cards match these filters.'}</div>`;
+    const featured = ['GC-018','GC-030','GC-031','GC-032','GC-074','GC-075'].map(code => cardByCode.get(code)).filter(Boolean);
+    el('featured-cards').innerHTML = featured.map(card => cardPreviewButtonMarkup(card,{count:counts.get(card.code)})).join('');
+  }
+  function populateCatalogFilterOptions() {
+    if(catalogFilterOptionsReady) return;
+    const setOptions=(id,values,label)=>{const select=el(id); select.innerHTML=`<option value="all">${label}</option>`+values.map(value=>`<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join('');};
+    const tickers=[...new Set(CARDS.map(card=>CARD_CRYPTO_MOTIF[card.code]).filter(Boolean))].sort();
+    const elements=[...new Set(CARDS.map(card=>card.element))].sort((a,b)=>a.localeCompare(b));
+    const series=[...new Set(CARDS.map(card=>card.faction))].sort((a,b)=>a.localeCompare(b));
+    setOptions('catalog-coin',tickers,language==='zh'?'全部币种':'All coins');
+    setOptions('catalog-element',elements,language==='zh'?'全部属性':'All elements');
+    setOptions('catalog-series',series,language==='zh'?'全部系列':'All series');
+    catalogFilterOptionsReady=true;
   }
   function renderShop() {
     const selected = PACKS.find(pack => pack.id === selectedPackId) || PACKS[0];
@@ -1810,6 +1967,8 @@
     if (deckRemove) { state.deck = state.deck.filter(id => id !== deckRemove.dataset.removeDeck); save(); renderArena(); }
     const filter = event.target.closest('#catalog-filters [data-rarity]');
     if (filter) { catalogRarity=filter.dataset.rarity; document.querySelectorAll('#catalog-filters button').forEach(button=>button.classList.toggle('selected',button===filter)); renderCollection(); }
+    const layoutButton = event.target.closest('[data-catalog-view]');
+    if (layoutButton) { catalogLayout=layoutButton.dataset.catalogView==='list'?'list':'grid'; renderCollection(); }
     const mfilter = event.target.closest('#market-rarity [data-rarity]');
     if (mfilter) { marketRarity=mfilter.dataset.rarity; document.querySelectorAll('#market-rarity button').forEach(button=>button.classList.toggle('selected',button===mfilter)); renderMarket(); }
     const profileFilter = event.target.closest('#profile-rarity-filters [data-profile-rarity]');
@@ -1828,6 +1987,9 @@
     renderProfile();
   });
   el('catalog-search').addEventListener('input', event => { catalogQuery=event.target.value.trim(); renderCollection(); });
+  for(const [id,key] of [['catalog-coin','catalogCoin'],['catalog-element','catalogElement'],['catalog-series','catalogSeries'],['catalog-owned','catalogOwnership'],['catalog-sort','catalogSort']]) {
+    el(id).addEventListener('change',event=>{ if(key==='catalogCoin') catalogCoin=event.target.value; else if(key==='catalogElement') catalogElement=event.target.value; else if(key==='catalogSeries') catalogSeries=event.target.value; else if(key==='catalogOwnership') catalogOwnership=event.target.value; else catalogSort=event.target.value; renderCollection(); });
+  }
   el('swap-amount').addEventListener('input',scheduleSwapQuote);
   el('swap-slippage').addEventListener('change',scheduleSwapQuote);
   el('market-sort').addEventListener('change', event => { marketSort=event.target.value; renderMarket(); });
@@ -1880,5 +2042,5 @@
     if(record.type==='characterData') localizeNode(record.target);
     record.addedNodes?.forEach(node=>{ if(node.nodeType===Node.TEXT_NODE) localizeNode(node); else if(node.nodeType===Node.ELEMENT_NODE) localizeTree(node); });
   }));
-  languageObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+  languageObserver.observe(document.documentElement,{subtree:true,childList:true,characterData:true});
 })();

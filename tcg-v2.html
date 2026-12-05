@@ -9,7 +9,9 @@
   <link rel="stylesheet" href="./tcg-v2/tcg.css">
   <link rel="stylesheet" href="./tcg-v2/pack-shop.css?v=20261203-mobile-iphone">
   <link rel="stylesheet" href="./tcg-v2/card-frame.css?v=20261127-3d">
-  <link rel="stylesheet" href="./tcg-v2/cyberpunk.css?v=20261203-mobile-type-v7">
+  <link rel="stylesheet" href="./tcg-v2/cyberpunk.css?v=20261205-art-review-v5-static-topbar">
+  <link rel="stylesheet" href="./tcg-v2/card-renderer.css?v=20261205-art-review-v5-v8">
+  <link rel="stylesheet" href="./tcg-v2/v8-polish.css?v=20261205-v8">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -53,7 +55,13 @@
         <div class="crypto-asset crypto-eth"><svg class="crypto-coin-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 5.1 12.1 12 16l6.9-3.9L12 1.5Z" fill="currentColor"/><path d="m5.1 13.5 6.9 9 6.9-9L12 17.4l-6.9-3.9Z" fill="currentColor" opacity=".62"/></svg><span><b>ETHER</b><small>ETH</small></span></div>
         <div class="crypto-asset crypto-bnb"><svg class="crypto-coin-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.5 3.4 3.4L12 8.3 8.6 4.9 12 1.5Zm7.6 7.6L23 12l-3.4 3.4L16.2 12l3.4-2.9ZM12 15.7l3.4 3.4-3.4 3.4-3.4-3.4 3.4-3.4ZM4.4 9.1 7.8 12l-3.4 3.4L1 12l3.4-2.9ZM12 9.3l2.7 2.7-2.7 2.7L9.3 12 12 9.3Z" fill="currentColor"/></svg><span><b>BNB CHAIN</b><small>BNB</small></span></div>
       </div>
-      <div class="card-strip" id="featured-cards"></div>
+      <section class="legendary-section" aria-labelledby="legendary-title">
+        <div class="legendary-heading">
+          <div><span class="eyebrow">GENESIS · SEASON 01</span><h2 id="legendary-title">Genesis Legendary Collection</h2><p>Six original SSS cards from the first BAI TCG collection.</p></div>
+          <button class="button button-quiet" data-view="catalog">View all cards <span>↗</span></button>
+        </div>
+        <div class="card-strip" id="featured-cards" aria-label="Genesis Legendary Collection"></div>
+      </section>
 
     </section>
 
@@ -66,8 +74,19 @@
     </section>
 
     <section class="view" id="view-catalog" data-view-panel="catalog">
-      <div class="page-heading catalog-heading"><div><h1>Card Archive</h1></div><div class="completion-card"><div class="completion-ring" id="completion-ring"><b id="completion-percent">0%</b></div><span>Collected <b id="completion-count">0 / 75</b></span></div></div>
-      <div class="filter-bar"><div class="filter-tabs" id="catalog-filters"><button class="selected" data-rarity="all">All</button><button data-rarity="R">R</button><button data-rarity="SR">SR</button><button data-rarity="S">S</button><button data-rarity="SS">SS</button><button data-rarity="SSS">SSS</button></div><label class="search-box"><span>⌕</span><input id="catalog-search" placeholder="Search name, ID or element"></label></div>
+      <div class="page-heading catalog-heading"><div><span class="eyebrow">COLLECTOR ARCHIVE · SEASON 01</span><h1>Card Archive</h1><p class="catalog-intro">Explore all 75 cards, their elements and editions.</p></div><div class="completion-card"><div class="completion-ring" id="completion-ring"><b id="completion-percent">0%</b></div><span><b id="completion-count">0 / 75</b><small> cards collected</small></span></div></div>
+      <div class="catalog-tools">
+        <div class="catalog-filter-row"><div class="filter-tabs" id="catalog-filters" role="group" aria-label="Filter by rarity"><button class="selected" data-rarity="all" aria-pressed="true">All</button><button data-rarity="R" aria-pressed="false">R</button><button data-rarity="SR" aria-pressed="false">SR</button><button data-rarity="S" aria-pressed="false">S</button><button data-rarity="SS" aria-pressed="false">SS</button><button data-rarity="SSS" aria-pressed="false">SSS</button></div><label class="search-box"><span>⌕</span><input id="catalog-search" placeholder="Search name, ID or element" autocomplete="off"></label></div>
+        <div class="catalog-filter-row catalog-filter-row-secondary">
+          <label class="catalog-select-label"><span>Coin</span><select id="catalog-coin"><option value="all">All coins</option></select></label>
+          <label class="catalog-select-label"><span>Element</span><select id="catalog-element"><option value="all">All elements</option></select></label>
+          <label class="catalog-select-label"><span>Series</span><select id="catalog-series"><option value="all">All series</option></select></label>
+          <label class="catalog-select-label"><span>Ownership</span><select id="catalog-owned"><option value="all">All cards</option><option value="owned">Owned</option><option value="unowned">Not owned</option></select></label>
+          <label class="catalog-select-label"><span>Sort</span><select id="catalog-sort"><option value="number">Card number</option><option value="rarity">Rarity</option><option value="atk">ATK: high to low</option><option value="def">DEF: high to low</option><option value="edition">Edition: low to high</option></select></label>
+          <div class="catalog-view-toggle" role="group" aria-label="Card layout"><button type="button" data-catalog-view="grid" aria-pressed="true" aria-label="Grid view">▦</button><button type="button" data-catalog-view="list" aria-pressed="false" aria-label="List view">☷</button></div>
+        </div>
+        <div class="catalog-active-filters" id="catalog-active-filters" aria-live="polite"></div>
+      </div>
       <div class="catalog-grid" id="catalog-grid"></div>
     </section>
 
@@ -85,8 +104,8 @@
     <section class="view" id="view-swap" data-view-panel="swap">
       <div class="page-heading swap-heading"><div><h1>Token Swap</h1></div></div>
       <section class="swap-panel" aria-labelledby="swap-title">
-        <div class="swap-panel-heading"><div><small id="swap-title">SWAP TOKENS</small></div><label>Slippage <select id="swap-slippage" aria-label="Slippage tolerance"><option value="50">0.5%</option><option value="100" selected>1.0%</option><option value="200">2.0%</option></select></label></div>
-        <div class="swap-token-box"><div class="swap-token-line"><label for="swap-amount">You pay</label><span id="swap-input-balance">Balance —</span></div><div class="swap-input-line"><input id="swap-amount" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00" autocomplete="off"><span class="swap-token-symbol" id="swap-input-symbol">USDT</span></div></div>
+        <div class="swap-panel-heading"><div><small id="swap-title">SWAP TOKENS · BSC TESTNET</small><span class="swap-network-note">Testnet tUSDT only · not redeemable for USDT</span></div><label>Slippage <select id="swap-slippage" aria-label="Slippage tolerance"><option value="50">0.5%</option><option value="100" selected>1.0%</option><option value="200">2.0%</option></select></label></div>
+        <div class="swap-token-box"><div class="swap-token-line"><label for="swap-amount">You pay</label><span id="swap-input-balance">Balance —</span></div><div class="swap-input-line"><input id="swap-amount" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00" autocomplete="off"><span class="swap-token-symbol" id="swap-input-symbol">tUSDT</span></div></div>
         <button class="swap-direction" id="swap-direction" type="button" aria-label="Switch buy and sell">↕</button>
         <div class="swap-token-box swap-output-box"><div class="swap-token-line"><label>You receive (estimated)</label><span id="swap-output-balance">Balance —</span></div><div class="swap-input-line"><output id="swap-output">—</output><span class="swap-token-symbol" id="swap-output-symbol">BAI</span></div></div>
         <div class="swap-details" id="swap-details"><div><span>Minimum received</span><b id="swap-minimum">—</b></div><div><span>BAI transfer tax</span><b id="swap-tax">—</b></div><div><span>Route</span><b>PancakeSwap V2</b></div></div>
@@ -118,6 +137,6 @@
   <footer class="site-footer"><a href="./whitepaper.html">Whitepaper</a><span>BAI TCG · CRYPTO GENESIS</span><button id="footer-grant">Load demo</button></footer>
   <script src="./tcg-v2/vendor/ethers.umd.min.js" defer></script>
   <script src="./tcg-v2/config.js?v=20261203-swap-v2" defer></script>
-  <script src="./tcg-v2/tcg.js?v=20261203-swap-v2" defer></script>
+  <script src="./tcg-v2/tcg.js?v=20261205-v8-final" defer></script>
 </body>
 </html>

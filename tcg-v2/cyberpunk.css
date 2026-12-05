@@ -516,6 +516,7 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }
+body.art-review-preview .topbar { position: static; top: auto; }
 @media (max-width:360px) {
   .catalog-grid,
   .profile-owned-grid { grid-template-columns:minmax(0,1fr); }
@@ -700,4 +701,38 @@ main { max-width: 1510px; padding-inline: clamp(20px,4.2vw,66px); }
   .swap-token-box { padding:13px; }
   .swap-input-line input,.swap-input-line output { font-size:26px; }
   .swap-token-line,.swap-details>div,.swap-pool-status { font-size:13px; }
+}
+
+/* Mobile reading scale: keep functional labels legible without enlarging card artwork text. */
+@media (max-width: 790px) {
+  body { font-size:16px; }
+  .brand b { font-size:14px; }
+  .brand small { font-size:9px; }
+  .nav-item { font-size:12px; padding:9px 10px; }
+  .eyebrow { font-size:11px; }
+  .hero-lead { font-size:14px; line-height:1.55; }
+  .hero-actions .button { min-height:44px; font-size:13px; }
+  .hero-stats b { font-size:13px; }
+  .crypto-constellation-title { font-size:10px; }
+  .crypto-asset b, .crypto-asset small { font-size:10px; }
+  .opening-broadcast-label>b { font-size:12px; }
+  .opening-broadcast-label>small { font-size:9px; }
+  .opening-broadcast-empty { font-size:13px; }
+  .section-head h2 { font-size:20px; }
+  .feature-tile p, .page-heading p { font-size:14px; }
+  .arena-hero p:not(.eyebrow) { font-size:12px; }
+  .market-fee-note { font-size:12px; white-space:normal; }
+}
+
+@media (max-width: 460px) {
+  .nav-item { padding-inline:5px; }
+  .hero-copy .eyebrow, .page-heading .eyebrow, .arena-hero .eyebrow, .swap-heading .eyebrow { font-size:11px; }
+  .tcg-card-head>b { font-size:10px; }
+  .tcg-card-meta { font-size:10px; }
+  .rarity-badge { font-size:10px; }
+  .market-item-info button { font-size:11px; }
+}
+
+@media (max-width: 370px) {
+  .nav-item { padding-inline:4px; }
 }
