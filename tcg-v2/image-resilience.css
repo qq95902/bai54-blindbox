@@ -1,0 +1,25 @@
+.tcg-card.card-renderer .tcg-image-retry {
+  display: block;
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 14%;
+  max-width: 92%;
+  transform: translateX(-50%);
+  border: 1px solid #d8ad2c;
+  border-radius: 999px;
+  padding: 7px 11px;
+  background: #111923eF;
+  color: #f3cf54;
+  font: 600 11px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.tcg-card.card-renderer .tcg-image-retry[hidden] { display: none; }
+.tcg-card.card-renderer .tcg-card-art.image-load-failed .tcg-image-retry { display: block; }
+.tcg-card.card-renderer .tcg-card-art.image-load-failed::before {
+  z-index: 3;
+  background: #101820e8;
+  content: "";
+}
+.tcg-card.card-renderer .tcg-card-art.image-load-failed .tcg-art-labels { opacity: .45; }
+.special-card-entry-art img { width: 100%; height: 100%; object-fit: cover; }

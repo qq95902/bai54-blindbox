@@ -6,11 +6,15 @@
   <meta name="theme-color" content="#080b10">
   <meta name="description" content="BAI TCG: Crypto Genesis — 75 original cards, four pack tiers, card collecting, forging, trading, and arena play.">
   <title>BAI TCG · Crypto Genesis</title>
-  <link rel="stylesheet" href="./tcg-v2/tcg.css">
-  <link rel="stylesheet" href="./tcg-v2/pack-shop.css?v=20261203-mobile-iphone">
-  <link rel="stylesheet" href="./tcg-v2/card-frame.css?v=20261127-3d">
-  <link rel="stylesheet" href="./tcg-v2/cyberpunk.css?v=20261205-art-review-v5-static-topbar">
-  <link rel="stylesheet" href="./tcg-v2/card-renderer.css?v=20261205-art-review-v5">
+  <link rel="stylesheet" href="./tcg-v2/tcg.css?v=20261208-final-2">
+  <link rel="stylesheet" href="./tcg-v2/pack-shop.css?v=20261208-final-2">
+  <link rel="stylesheet" href="./tcg-v2/card-frame.css?v=20261208-final-2">
+  <link rel="stylesheet" href="./tcg-v2/cyberpunk.css?v=20261208-final-2">
+  <link rel="stylesheet" href="./tcg-v2/card-renderer.css?v=20261208-final-2">
+  <link rel="stylesheet" href="./tcg-v2/v8-polish.css?v=20261208-final-2">
+  <link rel="stylesheet" href="./tcg-v2/v11-pc.css?v=20261208-final-2">
+  <link rel="stylesheet" href="./tcg-v2/v12-final.css?v=20261208-final-2">
+  <link rel="stylesheet" href="./tcg-v2/image-resilience.css?v=20261208-final-2">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -24,8 +28,9 @@
       <button class="nav-item" data-view="market">Trading Market</button>
       <button class="nav-item" data-view="swap">Token Swap</button>
       <button class="nav-item" data-view="arena">Arena</button>
+      <a class="nav-item nav-link" href="./whitepaper.html" data-i18n>Whitepaper</a>
     </nav>
-    <div class="top-actions"><div class="language-switch" role="group" aria-label="Language"><button id="lang-zh" type="button">中文</button><button id="lang-en" type="button">EN</button></div><button class="button button-quiet wallet-connect" id="wallet-connect" type="button">Connect Wallet</button><button class="profile-button" data-view="profile"><span class="avatar">01</span><span>Collection</span><b id="top-card-count">0</b></button><button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button></div>
+    <div class="top-actions"><div class="language-switch" role="group" aria-label="Language"><button id="lang-zh" type="button">中文</button><button id="lang-en" type="button">EN</button></div><button class="button button-quiet wallet-connect" id="wallet-connect" type="button">Connect Wallet</button><button class="profile-button" data-view="profile"><span class="avatar">01</span><span data-i18n>Personal Center</span><b id="top-card-count">0</b></button><button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button></div>
   </header>
 
   <main id="app-main">
@@ -35,7 +40,8 @@
           <div class="eyebrow"><span>SEASON 01</span><i></i><span>ORIGINAL TCG CARD SET</span></div>
           <h1>Crypto<br><em>Genesis</em></h1>
           <div class="hero-actions"><button class="button button-gold" data-view="shop">Explore packs <span>↗</span></button><button class="button button-quiet" data-view="catalog">View the archive</button></div>
-          <div class="hero-stats"><div><b>75 card designs</b></div><div><b>10,000 packs</b></div><div><b>50,000 cards</b></div></div>
+          <div class="hero-stats"><div><b>75 battle-card designs</b></div><div><b>10,000 packs</b></div><div><b>50,000 battle-card NFTs</b></div></div>
+          <p class="hero-special-note" data-i18n>One separate fusion-only rights card, minted only when a fusion succeeds.</p>
         </div>
         <div class="hero-art" aria-label="Crypto Genesis collectible card showcase">
           <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div><div class="hero-light"></div>
@@ -54,8 +60,17 @@
         <div class="crypto-asset crypto-eth"><svg class="crypto-coin-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 5.1 12.1 12 16l6.9-3.9L12 1.5Z" fill="currentColor"/><path d="m5.1 13.5 6.9 9 6.9-9L12 17.4l-6.9-3.9Z" fill="currentColor" opacity=".62"/></svg><span><b>ETHER</b><small>ETH</small></span></div>
         <div class="crypto-asset crypto-bnb"><svg class="crypto-coin-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.5 3.4 3.4L12 8.3 8.6 4.9 12 1.5Zm7.6 7.6L23 12l-3.4 3.4L16.2 12l3.4-2.9ZM12 15.7l3.4 3.4-3.4 3.4-3.4-3.4 3.4-3.4ZM4.4 9.1 7.8 12l-3.4 3.4L1 12l3.4-2.9ZM12 9.3l2.7 2.7-2.7 2.7L9.3 12 12 9.3Z" fill="currentColor"/></svg><span><b>BNB CHAIN</b><small>BNB</small></span></div>
       </div>
-      <div class="section-head featured-head"><div><p class="eyebrow" data-i18n>COLLECTOR'S SELECTION</p><h2 data-i18n>Genesis cards</h2><p class="section-note" data-i18n>Featured pieces from the current card archive.</p></div><button class="text-button" data-view="catalog" type="button"><span data-i18n>View all cards</span><span aria-hidden="true"> ↗</span></button></div>
-      <div class="card-strip" id="featured-cards" aria-label="Featured cards"></div>
+      <section class="legendary-section" aria-labelledby="legendary-title">
+        <div class="legendary-heading">
+          <div><span class="eyebrow">GENESIS · SEASON 01</span><h2 id="legendary-title">Genesis Legendary Collection</h2><p>Six SSS battle cards from the first BAI TCG collection.</p></div>
+          <button class="button button-quiet" data-view="catalog">View all cards <span>↗</span></button>
+        </div>
+        <div class="card-strip" id="featured-cards" aria-label="Genesis Legendary Collection"></div>
+      </section>
+      <section class="special-card-entry" aria-labelledby="special-card-entry-title">
+        <div class="special-card-entry-copy"><span class="eyebrow" data-i18n>SPECIAL FUSION RELIC</span><h2 id="special-card-entry-title" data-i18n>Mystery Dividend Relic</h2><p data-i18n>Any 3 battle cards can attempt fusion; higher rarity improves the chance.</p><p class="special-card-entry-rule" data-i18n>Daily Beijing-time snapshot · shares its dedicated pool from actual BAI trading-tax dividends.</p><button class="button button-quiet" type="button" data-preview-card="DIVIDEND-001" data-i18n>View rights card</button></div>
+        <button class="special-card-entry-art catalog-preview-button" type="button" data-preview-card="DIVIDEND-001" aria-label="View Mystery Dividend Relic"><img src="./assets/tcg/responsive/DIVIDEND-001-480.jpg?v=20261208-final-2" srcset="./assets/tcg/responsive/DIVIDEND-001-240.jpg?v=20261208-final-2" sizes="(max-width: 767px) 46vw, 240px" alt="Mystery Dividend Relic" loading="lazy" decoding="async"><span data-i18n>FUSION ONLY</span></button>
+      </section>
 
     </section>
 
@@ -68,18 +83,31 @@
     </section>
 
     <section class="view" id="view-catalog" data-view-panel="catalog">
-      <div class="page-heading catalog-heading"><div><h1>Card Archive</h1></div><div class="completion-card"><div class="completion-ring" id="completion-ring"><b id="completion-percent">0%</b></div><span>Collected <b id="completion-count">0 / 75</b></span></div></div>
-      <div class="filter-bar"><div class="filter-tabs" id="catalog-filters"><button class="selected" data-rarity="all">All</button><button data-rarity="R">R</button><button data-rarity="SR">SR</button><button data-rarity="S">S</button><button data-rarity="SS">SS</button><button data-rarity="SSS">SSS</button></div><label class="search-box"><span>⌕</span><input id="catalog-search" placeholder="Search name, ID or element"></label></div>
+      <div class="page-heading catalog-heading"><div><span class="eyebrow">COLLECTOR ARCHIVE · SEASON 01</span><h1>Card Archive</h1><p class="catalog-intro">75 battle-card designs + 1 separate rights card (76 total).</p></div><div class="completion-card"><div class="completion-ring" id="completion-ring"><b id="completion-percent">0%</b></div><span><b id="completion-count">0 / 76</b><small> cards collected</small></span></div></div>
+      <div class="catalog-tools">
+        <div class="catalog-filter-row"><div class="filter-tabs" id="catalog-filters" role="group" aria-label="Filter by rarity"><button class="selected" data-rarity="all" aria-pressed="true">All</button><button data-rarity="R" aria-pressed="false">R</button><button data-rarity="SR" aria-pressed="false">SR</button><button data-rarity="S" aria-pressed="false">S</button><button data-rarity="SS" aria-pressed="false">SS</button><button data-rarity="SSS" aria-pressed="false">SSS</button></div><label class="search-box"><span>⌕</span><input id="catalog-search" placeholder="Search name, ID or element" autocomplete="off"></label></div>
+        <div class="catalog-filter-row catalog-filter-row-secondary">
+          <label class="catalog-select-label"><span>Coin</span><select id="catalog-coin"><option value="all">All coins</option></select></label>
+          <label class="catalog-select-label"><span>Element</span><select id="catalog-element"><option value="all">All elements</option></select></label>
+          <label class="catalog-select-label"><span>Series</span><select id="catalog-series"><option value="all">All series</option></select></label>
+          <label class="catalog-select-label"><span>Ownership</span><select id="catalog-owned"><option value="all">All cards</option><option value="owned">Owned</option><option value="unowned">Not owned</option></select></label>
+          <label class="catalog-select-label"><span>Sort</span><select id="catalog-sort"><option value="number">Card number</option><option value="rarity">Rarity</option><option value="atk">ATK: high to low</option><option value="def">DEF: high to low</option><option value="edition">Edition: low to high</option></select></label>
+          <div class="catalog-view-toggle" role="group" aria-label="Card layout"><button type="button" data-catalog-view="grid" aria-pressed="true" aria-label="Grid view">▦</button><button type="button" data-catalog-view="list" aria-pressed="false" aria-label="List view">☷</button></div>
+          <div class="catalog-density-toggle" role="group" aria-label="Card size"><span>Size</span><button type="button" data-card-density="compact" aria-pressed="false">Compact</button><button type="button" data-card-density="standard" aria-pressed="true">Standard</button><button type="button" data-card-density="hd" aria-pressed="false">HD</button></div>
+        </div>
+        <div class="catalog-active-filters" id="catalog-active-filters" aria-live="polite"></div>
+      </div>
       <div class="catalog-grid" id="catalog-grid"></div>
     </section>
 
     <section class="view" id="view-fusion" data-view-panel="fusion">
-      <div class="page-heading"><div><h1>Forge</h1><p class="game-mode-note">Forge simulation only · no NFTs are burned or minted</p></div><div class="fusion-rule"><span>3 × same card</span><b>→</b><span>1 × next tier</span></div></div>
-      <div class="fusion-layout"><div class="fusion-selection"><div class="panel-heading"><h2>Select cards</h2><span id="fusion-selected-count">0 / 3</span></div><div class="fusion-inventory" id="fusion-inventory"></div><button class="button button-gold full-button" id="fuse-button" disabled>Forge</button></div><div class="fusion-stage" id="fusion-stage"><div class="forge-rune">✧</div><h2>Select 3 cards</h2></div></div>
+      <div class="page-heading"><h1>Forge</h1></div>
+      <div class="fusion-admin-price" id="fusion-admin-price" hidden><label data-i18n>BAI price (USD)<input id="fusion-bai-price" type="number" min="0.00000001" step="any" inputmode="decimal"></label><button class="button button-quiet" id="fusion-price-update" type="button" data-i18n>Update price</button><small id="fusion-price-status"></small></div>
+      <div class="fusion-layout"><div class="fusion-selection"><div class="panel-heading"><h2 data-i18n>Select any 3 cards</h2><span id="fusion-selected-count">0 / 3</span></div><div class="fusion-inventory" id="fusion-inventory"></div><button class="button button-gold full-button" id="fuse-button" disabled data-i18n>Attempt fusion · $10 in BAI</button></div><div class="fusion-stage" id="fusion-stage"><div class="forge-rune">✧</div><h2 data-i18n>Select 3 cards</h2></div></div>
     </section>
 
     <section class="view" id="view-market" data-view-panel="market">
-      <div class="page-heading market-heading"><div><h1>Market</h1></div><div class="market-volume"><small>VOLUME</small><b id="market-volume">1,284.50 <i>USDT</i></b></div></div>
+      <div class="page-heading market-heading"><div><h1>Market</h1></div><div class="market-volume"><small>VOLUME</small><b id="market-volume">—</b></div></div>
       <div class="market-toolbar"><div class="filter-tabs" id="market-rarity"><button class="selected" data-rarity="all">All tiers</button><button data-rarity="R">R</button><button data-rarity="SR">SR</button><button data-rarity="S">S</button><button data-rarity="SS">SS</button><button data-rarity="SSS">SSS</button></div><select id="market-sort" aria-label="Sort by price"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><button class="button button-quiet" id="sell-card-button">＋ Sell</button></div>
       <div class="market-grid" id="market-grid"></div>
     </section>
@@ -99,27 +127,28 @@
 
     <section class="view" id="view-arena" data-view-panel="arena">
       <div class="arena-hero"><div><h1>Arena</h1><button class="button button-gold" id="battle-button">Battle <span>↗</span></button></div><div class="arena-score"><small>SQUAD POWER</small><b id="deck-power">000</b><div class="power-bars"><i></i><i></i><i></i><i></i><i></i></div></div></div>
-      <p class="game-mode-note">Training simulation only · no on-chain rewards</p>
       <div class="arena-columns"><div class="arena-panel"><div class="panel-heading"><h2>Squad</h2><span id="deck-count">0 / 3</span></div><div class="deck-slots" id="deck-slots"></div><h3>Cards</h3><div class="deck-picker" id="deck-picker"></div></div><div class="arena-panel encounter-panel"><div class="encounter-orb">◉</div><p class="eyebrow">PVE</p><h2>Void Echo</h2><div class="encounter-stats"><span>Enemy <b>180</b></span><span>Squad <b>3</b></span></div><div id="battle-result" class="battle-result">Select 3 cards.</div></div></div>
     </section>
 
     <section class="view" id="view-profile" data-view-panel="profile">
-      <div class="page-heading profile-heading"><div><h1>My Collection</h1><p id="profile-wallet-address" class="profile-wallet-address"></p></div><div class="profile-avatar">01</div></div>
+      <div class="page-heading profile-heading"><div><h1>Personal Center</h1><p id="profile-wallet-address" class="profile-wallet-address"></p></div><div class="profile-avatar">01</div></div>
       <div class="profile-metrics" id="profile-metrics"></div>
       <section class="profile-panel profile-cards-panel"><div class="panel-heading"><h2>My cards <b id="owned-card-total">0</b></h2><div class="profile-card-actions"><button class="button button-quiet" data-view="catalog">Card archive</button><button class="button button-gold" id="physical-claim-open" type="button">Claim physical card</button></div></div><div id="profile-rarity-filters" class="profile-rarity-filters" role="group" aria-label="Filter cards by rarity"></div><div id="profile-card-grid" class="profile-owned-grid"></div></section>
       <div class="profile-columns"><div class="profile-panel"><div class="panel-heading"><h2>Pending openings <b id="sealed-pack-count">0</b></h2></div><div id="sealed-pack-list" class="sealed-pack-list"></div><div class="panel-heading history-heading"><h2>Opening history</h2><span id="opened-pack-count">0</span></div><div id="pack-history" class="history-list"></div></div><div class="profile-panel"><div class="panel-heading"><h2>Team</h2><button class="button button-quiet" id="copy-invite">Copy invite</button></div><div id="invite-link" class="history-row"></div><div id="invite-stats" class="team-summary-grid"></div><div class="panel-heading history-heading"><h2>Rewards</h2><button class="button button-quiet" id="refresh-rewards">Refresh</button></div><div id="reward-summary" class="history-list"></div><div id="reward-claims" class="history-list"></div><div class="panel-heading history-heading"><h2>Activity</h2></div><div id="activity-history" class="history-list"></div></div></div>
-      <div class="profile-actions"><button class="button button-quiet" id="reset-demo">Reset local demo</button></div>
+
     </section>
   </main>
 
   <dialog id="card-preview-dialog" class="card-preview-dialog" aria-label="Card preview"><button class="dialog-close" data-close-dialog aria-label="Close">×</button><div id="card-preview-content"></div></dialog>
   <dialog id="pack-dialog" class="pack-dialog"><button class="dialog-close" data-close-dialog aria-label="Close">×</button><div id="pack-animation" class="pack-animation" aria-live="polite"><div class="pack-opening-light" aria-hidden="true"></div><div class="pack-visual"><i></i><b>BAI</b><span id="pack-animation-tier">GENESIS PACK</span><small>SEALED · SEASON 01</small></div><div class="pack-opening-shards" aria-hidden="true"><i>✦</i><i>✧</i><i>◇</i><i>✧</i></div><p id="pack-animation-label">Opening…</p></div><div id="pack-results" class="pack-results" hidden><h2 id="result-title">Pack opened</h2><div id="result-cards" class="result-card-grid"></div><div class="result-actions"><button class="button button-quiet" data-close-dialog>Close</button><button class="button button-gold" data-view="profile">Collection</button></div></div></dialog>
   <dialog id="sell-dialog" class="sell-dialog"><button class="dialog-close" data-close-dialog aria-label="Close">×</button><h2>Sell a card</h2><label>Card<select id="sell-card-select"></select></label><label>Price<input id="sell-price" type="number" min="0.1" step="0.1" value="3.5"></label><button class="button button-gold full-button" id="confirm-listing">List</button></dialog>
+  <dialog id="bai-shortfall-dialog" class="sell-dialog bai-shortfall-dialog" aria-labelledby="bai-shortfall-title"><button class="dialog-close" data-close-dialog aria-label="Close">×</button><p class="eyebrow" data-i18n>FORGE</p><h2 id="bai-shortfall-title" data-i18n>Not enough BAI</h2><p><span data-i18n>The current fusion fee is</span> <b id="fusion-required-bai">—</b> BAI. <span data-i18n>Your balance is</span> <b id="fusion-current-bai">—</b> BAI.</p><p data-i18n>Buy BAI to continue the fusion.</p><div class="result-actions"><button class="button button-quiet" data-close-dialog data-i18n>Cancel</button><button class="button button-gold" id="buy-bai-from-fusion" data-i18n>Buy BAI</button></div></dialog>
   <dialog id="physical-claim-dialog" class="physical-claim-dialog"><button class="dialog-close" data-close-dialog aria-label="Close">×</button><p id="physical-claim-status" class="physical-claim-status" role="status" aria-live="polite" hidden></p><form id="physical-claim-form"><p class="eyebrow">BAI TCG · COLLECTOR SERVICE</p><h2>Physical card claim</h2><p class="physical-claim-intro">Choose an on-chain card you currently own and submit delivery details. Your signature verifies ownership only; it does not send a blockchain transaction.</p><label>Card<select id="physical-card-select" name="tokenId" required></select></label><div class="physical-form-grid"><label>Recipient name<input name="recipient" autocomplete="name" maxlength="100" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label><label>Country or region<input name="country" autocomplete="country-name" maxlength="80" required></label><label>State or province<input name="region" autocomplete="address-level1" maxlength="100" required></label><label>City<input name="city" autocomplete="address-level2" maxlength="100" required></label><label>Postal code<input name="postalCode" autocomplete="postal-code" maxlength="24" required></label></div><label>Street address<input name="addressLine1" autocomplete="address-line1" maxlength="240" required></label><label>Address line 2 (optional)<input name="addressLine2" autocomplete="address-line2" maxlength="240"></label><label>Delivery note (optional)<textarea name="deliveryNote" maxlength="240" rows="2"></textarea></label><label class="physical-privacy"><input type="checkbox" name="privacyConsent" required><span>I agree to use my delivery details for this card claim and shipment. The address is encrypted in the project database and is never written to the blockchain.</span></label><p class="physical-claim-notice">This registers a claim request. Inventory, delivery regions, fees, and shipping dates will be confirmed after review.</p><p id="physical-claim-error" class="physical-claim-error" role="alert" hidden></p><button class="button button-gold full-button" id="physical-claim-submit" type="submit">Sign and submit request</button></form><div id="physical-claim-success" class="physical-claim-success" hidden></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <footer class="site-footer"><a href="./whitepaper.html">Whitepaper</a><span>BAI TCG · CRYPTO GENESIS</span><button id="footer-grant">Load demo</button></footer>
+  <footer class="site-footer"><span>BAI TCG · CRYPTO GENESIS</span></footer>
   <script src="./tcg-v2/vendor/ethers.umd.min.js" defer></script>
-  <script src="./tcg-v2/config.js?v=20261203-swap-v2" defer></script>
-  <script src="./tcg-v2/tcg.js?v=20261205-art-review-v5" defer></script>
+  <script src="./tcg-v2/config.js?v=20261208-final-2" defer></script>
+  <script src="./tcg-v2/card-assets.v14.js?v=20261208-final-2" defer></script>
+  <script src="./tcg-v2/tcg.js?v=20261208-final-2" defer></script>
 </body>
 </html>

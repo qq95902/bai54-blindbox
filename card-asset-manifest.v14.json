@@ -1,0 +1,3315 @@
+{
+  "version": "V14.2",
+  "generatedAt": "2026-12-06T06:37:18.208560+00:00",
+  "sourceOfTruth": "card-asset-manifest.v8.json + current local source image bytes",
+  "count": 76,
+  "format": "JPEG responsive renditions at true target widths, quality 50; original files retained",
+  "entries": [
+    {
+      "cardId": "GC-001",
+      "name": "采矿学徒",
+      "nameEn": "ORE APPRENTICE",
+      "rarity": "R",
+      "element": "土",
+      "atk": 18,
+      "def": 22,
+      "skill": "矿脉感知：探索时更容易找到基础晶矿。",
+      "faction": "边境工坊",
+      "assetPath": "assets/tcg/nft-ready/GC-001.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "b806b42d31751c38dd402d986b38dd94b3957fba42db4ff8f9d604461a9d3dc5",
+      "height": 768,
+      "width": 512,
+      "bytes": 228554,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-001.jpg",
+      "sourceSha256": "b806b42d31751c38dd402d986b38dd94b3957fba42db4ff8f9d604461a9d3dc5",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-001-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 29657,
+          "sha256": "5f4074eb9206c5ad3c089070eaff2d151e601b1edb459207eaa70de67fd38dae"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-001-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 57403,
+          "sha256": "fb3e5fec3ca282269b3bb86c3d1e2024b9e475e234a128a1b6659b53cb599f8a"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-001-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 87581,
+          "sha256": "6361639876c82d94a4415253d1398d7b5adf492eb1eaa214a7939549887b99ff"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-002",
+      "name": "信标信使",
+      "nameEn": "BEACON RUNNER",
+      "rarity": "R",
+      "element": "风",
+      "atk": 24,
+      "def": 15,
+      "skill": "快速传讯：为队伍提供先手优势。",
+      "faction": "远航公会",
+      "assetPath": "assets/tcg/nft-ready/GC-002.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "a685a7c35ce8e15df5be0d00dc3d5085abc48068e779a05532f1719183a96d5c",
+      "height": 768,
+      "width": 512,
+      "bytes": 213252,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-002.jpg",
+      "sourceSha256": "a685a7c35ce8e15df5be0d00dc3d5085abc48068e779a05532f1719183a96d5c",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-002-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 27224,
+          "sha256": "b7bfad5cca8cb46c79f28240b3588da1a4067c672bdb06d26250cb84c310c767"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-002-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 52880,
+          "sha256": "d44b6c65ba8c34e305fb6ac130e3ebedfc777185f75509bbf344e6cd7c813021"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-002-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 80916,
+          "sha256": "6f89859ac419e7b72cc6f9d8e1253fc1f73626311563288818bc2a14b9da552d"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-003",
+      "name": "微光护卫",
+      "nameEn": "GLOW GUARD",
+      "rarity": "R",
+      "element": "光",
+      "atk": 15,
+      "def": 28,
+      "skill": "微光屏障：抵挡一次轻型冲击。",
+      "faction": "星环守望",
+      "assetPath": "assets/tcg/nft-ready/GC-003.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "c6c0dfdd7b18089abfb30393e13190fd64420ac6a6c6409486e3e540f6a25426",
+      "height": 768,
+      "width": 512,
+      "bytes": 231316,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-003.jpg",
+      "sourceSha256": "c6c0dfdd7b18089abfb30393e13190fd64420ac6a6c6409486e3e540f6a25426",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-003-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 27985,
+          "sha256": "a043cb2a0eb8a1ecbdce302194082b7fd3c28125548923867171f40bb3ca965b"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-003-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 55606,
+          "sha256": "a03008ff5ffbe58cabdb2ff4e7a6bc6dc0ee7ee9089b6113e2590929e65c9f29"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-003-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 86083,
+          "sha256": "69c4be4555d9a63b953e8725ccbcc87998ce40216bb27fa0cd06c7673e6603a8"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-004",
+      "name": "苔原修补师",
+      "nameEn": "TUNDRA MENDER",
+      "rarity": "R",
+      "element": "水",
+      "atk": 13,
+      "def": 27,
+      "skill": "苔原修复：缓慢恢复队伍耐久。",
+      "faction": "边境工坊",
+      "assetPath": "assets/tcg/nft-ready/GC-004.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "4de86095fbe018f882a97b2e8a748c678c9bd69ef32fe3c7eaa1ba8d0d9a45c1",
+      "height": 768,
+      "width": 512,
+      "bytes": 228470,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-004.jpg",
+      "sourceSha256": "4de86095fbe018f882a97b2e8a748c678c9bd69ef32fe3c7eaa1ba8d0d9a45c1",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-004-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 28422,
+          "sha256": "55e7ab3e33c6f88da889adf47e5161138ff64bbc6cdd29655420bacb97128bb5"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-004-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 55887,
+          "sha256": "8e4e9318419296b9ecd77301e77db8b89cdeaa4ad5dbe47e5bec7d7f62daa3ba"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-004-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 86130,
+          "sha256": "5a3afd1272f54ec3e18185a8b1fc39de16d9e886220e51a0f065d732318eb72e"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-005",
+      "name": "折跃拾荒者",
+      "nameEn": "RIFT SCAVENGER",
+      "rarity": "R",
+      "element": "暗",
+      "atk": 25,
+      "def": 17,
+      "skill": "折跃拾取：从废墟中带回额外素材。",
+      "faction": "远航公会",
+      "assetPath": "assets/tcg/nft-ready/GC-005.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "9e328b7948787d20fd4bf58a0b3b13ab9327fc460b21c458418805652088a521",
+      "height": 768,
+      "width": 512,
+      "bytes": 221688,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-005.jpg",
+      "sourceSha256": "9e328b7948787d20fd4bf58a0b3b13ab9327fc460b21c458418805652088a521",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-005-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 29114,
+          "sha256": "31b95b2003052d35092dd5b32ed5cea61c0eebb5cdf3036b3c7988bb6fb44778"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-005-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 56088,
+          "sha256": "de3d8a74b4d124b23a1a678226dc5a0ecaee9b84ad88905ccffd8fe705d6e1e7"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-005-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 85361,
+          "sha256": "78e8f26c03e2f7b9541169c9fe9abbc1f50f03189508cb8e1917a0692b04cf21"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-006",
+      "name": "熔炉点火员",
+      "nameEn": "FURNACE KEEPER",
+      "rarity": "R",
+      "element": "火",
+      "atk": 27,
+      "def": 15,
+      "skill": "炉火不熄：火元素队友获得小幅增益。",
+      "faction": "星环守望",
+      "assetPath": "assets/tcg/nft-ready/GC-006.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "6ca57eaa76801231e5e414fc73a7fdc5639de86bc4277f22813fe54c6cf7e4fe",
+      "height": 768,
+      "width": 512,
+      "bytes": 244021,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-006.jpg",
+      "sourceSha256": "6ca57eaa76801231e5e414fc73a7fdc5639de86bc4277f22813fe54c6cf7e4fe",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-006-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 29327,
+          "sha256": "f05f58e3c9e27e68d2f547a0234c441979b6c344eb1fad72ab62aebb3a5fb29e"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-006-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 59110,
+          "sha256": "17a650936dfb0f0d0fd34310cd6eb7da3dc0122892a00501876d0148805d8e79"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-006-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 92324,
+          "sha256": "f0834d74e65e8f2decb58ec65c2d3304f77a806b1f9193af8f5ff6a69d3aff5e"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-007",
+      "name": "回声测绘员",
+      "nameEn": "ECHO CARTOGRAPHER",
+      "rarity": "SR",
+      "element": "风",
+      "atk": 32,
+      "def": 25,
+      "skill": "回声定位：揭示下一段航路的危险。",
+      "faction": "远航公会",
+      "assetPath": "assets/tcg/nft-ready/GC-007.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "70a569ec85c5cc999c5bdacebed1340d35a5e53f9e91f644aa54ad04e2e31cc0",
+      "height": 768,
+      "width": 512,
+      "bytes": 240569,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-007.jpg",
+      "sourceSha256": "70a569ec85c5cc999c5bdacebed1340d35a5e53f9e91f644aa54ad04e2e31cc0",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-007-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 30487,
+          "sha256": "4a43d3f9a85c0190a7f96a7d661eae4a3a0ae3524dd952e19f55c5d9c362d42b"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-007-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 59717,
+          "sha256": "c926f470c819aecad64086ffe531326faf4316683cc9acb6bcfaa97507b69d28"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-007-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 91633,
+          "sha256": "5ca516e69e2170fb3eb3a255fd6159e3f660a51e5807ff53798003e3d7dc4eed"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-008",
+      "name": "晶格巡游者",
+      "nameEn": "LATTICE RANGER",
+      "rarity": "SR",
+      "element": "光",
+      "atk": 38,
+      "def": 21,
+      "skill": "晶格标记：对被标记目标造成额外伤害。",
+      "faction": "星环守望",
+      "assetPath": "assets/tcg/nft-ready/GC-008.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "1c36b21ba1cbd21665e7183726fdd3ab1a0ddccc9657b798b0aae54cf4405bf4",
+      "height": 768,
+      "width": 512,
+      "bytes": 256372,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-008.jpg",
+      "sourceSha256": "1c36b21ba1cbd21665e7183726fdd3ab1a0ddccc9657b798b0aae54cf4405bf4",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-008-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31830,
+          "sha256": "ebf48219d697d8adba8a651cc30ac4680ee408cb537aa70cf14849a5f1e07db8"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-008-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 63497,
+          "sha256": "1d5416e478e7d445f581de51e85d3420536a69cf9c7145ad2c3f30500ec5714a"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-008-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 98748,
+          "sha256": "f7601cfe5b4262d6d8896e2a54aec732ee8d258318b38d5b199460f34188795f"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-009",
+      "name": "潮汐驯兽师",
+      "nameEn": "TIDE TAMER",
+      "rarity": "SR",
+      "element": "水",
+      "atk": 29,
+      "def": 35,
+      "skill": "潮汐协奏：水元素卡牌获得守护。",
+      "faction": "深蓝议会",
+      "assetPath": "assets/tcg/nft-ready/GC-009.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "eb352fdbd9c73bea21b6d59226eab73a93d4ea8e1dc51429070563094db209c1",
+      "height": 768,
+      "width": 512,
+      "bytes": 200358,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-009.jpg",
+      "sourceSha256": "eb352fdbd9c73bea21b6d59226eab73a93d4ea8e1dc51429070563094db209c1",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-009-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 25016,
+          "sha256": "c0b3908298c8149a6dca8dd5086266ed9f78fb0d92be0f364d1cdb7490fdf7ea"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-009-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 48098,
+          "sha256": "82a22a1c0c90009057d06ca507042fa640fcc19495770e0fd63d256183afa3d3"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-009-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 73338,
+          "sha256": "9a6b419a574da193844c27ab18a3ee36ae80f93aedb8c85ea73ab2eb1c69b068"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-010",
+      "name": "砂海工程师",
+      "nameEn": "DUNE ENGINEER",
+      "rarity": "SR",
+      "element": "土",
+      "atk": 34,
+      "def": 32,
+      "skill": "沙海工事：部署后提高队伍防御。",
+      "faction": "边境工坊",
+      "assetPath": "assets/tcg/nft-ready/GC-010.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "4e7a3cd01d875da8d5b2aba684888bcb3f22f787191c52a7d50532be0ac9b591",
+      "height": 768,
+      "width": 512,
+      "bytes": 166276,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-010.jpg",
+      "sourceSha256": "4e7a3cd01d875da8d5b2aba684888bcb3f22f787191c52a7d50532be0ac9b591",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-010-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 22566,
+          "sha256": "89e467d52a5e4894ede5fd0bb622022e0deead05bf46c666ddc88d91f4bdc227"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-010-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 41852,
+          "sha256": "79e830f710edd044dc3baf188080eabcec9a2691e50e8e692bc13763c1231b87"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-010-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 62815,
+          "sha256": "d04b1bee05b72e940811b0c159eed10d95ae8289f0dc39dc628734232398bf00"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-011",
+      "name": "影域斥候",
+      "nameEn": "SHADE SCOUT",
+      "rarity": "SR",
+      "element": "暗",
+      "atk": 41,
+      "def": 19,
+      "skill": "暗影绕行：有机会规避一次攻击。",
+      "faction": "夜航旅团",
+      "assetPath": "assets/tcg/nft-ready/GC-011.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "55b1a0357c691e4d1bfa60bb6310632734ef9496719b09a72928b69ff7626c78",
+      "height": 768,
+      "width": 512,
+      "bytes": 180184,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-011.jpg",
+      "sourceSha256": "55b1a0357c691e4d1bfa60bb6310632734ef9496719b09a72928b69ff7626c78",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-011-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 23483,
+          "sha256": "2b9df89606ecee5a8b0accb19aad426dc2979eff9938bf69b79dd424cb921caf"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-011-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 44360,
+          "sha256": "14710a63c872ba7511f8109ed5190008e8c79b944365bbe6d883164fb3179011"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-011-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 67440,
+          "sha256": "8d242dcd66ebe78042959de602af344a4abba3fb82e3f380eb78b2c09517775f"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-012",
+      "name": "天穹导航官",
+      "nameEn": "SKY NAVIGATOR",
+      "rarity": "S",
+      "element": "风",
+      "atk": 52,
+      "def": 39,
+      "skill": "天穹导航：风元素队友攻击提高。",
+      "faction": "远航公会",
+      "assetPath": "assets/tcg/nft-ready/GC-012.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "3e1264b04f961b69c86e6a31182c292f15c188b11560c100f5c644233a3b85e7",
+      "height": 768,
+      "width": 512,
+      "bytes": 196093,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-012.jpg",
+      "sourceSha256": "3e1264b04f961b69c86e6a31182c292f15c188b11560c100f5c644233a3b85e7",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-012-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 25258,
+          "sha256": "01521eecaee4023ac78e2d1a13f9f4276298f6f2dcdd145a2b76b55b4cf67baa"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-012-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 47803,
+          "sha256": "2b5bbf61d6d4cfd3d89d0fc8a26b5a923f5c60de5a957bed4d9d270de5c582de"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-012-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 72096,
+          "sha256": "817d5041d08bf3dff92e0c2e318dfea42ee789ced0b02c3ba6e9e46ace28ef0a"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-013",
+      "name": "深海共鸣者",
+      "nameEn": "ABYSS RESONATOR",
+      "rarity": "S",
+      "element": "水",
+      "atk": 45,
+      "def": 53,
+      "skill": "深海共鸣：为队伍分摊一次重击。",
+      "faction": "深蓝议会",
+      "assetPath": "assets/tcg/nft-ready/GC-013.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "2155cd25d73379b4d61ad16ecd92ca1a4d1cffa577d12a5c594e1598b3814718",
+      "height": 768,
+      "width": 512,
+      "bytes": 226400,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-013.jpg",
+      "sourceSha256": "2155cd25d73379b4d61ad16ecd92ca1a4d1cffa577d12a5c594e1598b3814718",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-013-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 28158,
+          "sha256": "b0121c3afb5f6ea23de15ad09ac5fea6c78ae39d9ec09fb1ab95022b091f76aa"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-013-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 55146,
+          "sha256": "00795788e0d68844d91be3a3a75c594a531c86bb1c642b84c1468c17d9dcf0d5"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-013-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 85172,
+          "sha256": "7304e18e8d3ce526bb580771ad94cebdb048297ff1f0ed99cbbd6dddcbafd912"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-014",
+      "name": "赤曜守门人",
+      "nameEn": "RUBY GATEKEEPER",
+      "rarity": "S",
+      "element": "火",
+      "atk": 57,
+      "def": 46,
+      "skill": "赤曜反击：受到攻击后返还部分伤害。",
+      "faction": "星环守望",
+      "assetPath": "assets/tcg/nft-ready/GC-014.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "95ed2f6f077c6cc4c28b9732abc5ca8612445060e9903da84857f8ed3cb8c42c",
+      "height": 768,
+      "width": 512,
+      "bytes": 166370,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-014.jpg",
+      "sourceSha256": "95ed2f6f077c6cc4c28b9732abc5ca8612445060e9903da84857f8ed3cb8c42c",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-014-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 24086,
+          "sha256": "fd1b90dfcbbadcdaee8ae60718a0a9c830ad99cada5a171df48999ffae453495"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-014-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 43465,
+          "sha256": "be33c31944793e6b761955c8f4017e48e6a2c4fd062b06bdda2d6c1b12d763a2"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-014-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 64239,
+          "sha256": "3335bce1af5e4cd976e32a9c43c6a5aab44631b12dd089c8f061a1d4db297565"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-015",
+      "name": "星桥织造师",
+      "nameEn": "STARBRIDGE WEAVER",
+      "rarity": "SS",
+      "element": "光",
+      "atk": 72,
+      "def": 61,
+      "skill": "星桥链接：相邻卡牌技能效果增强。",
+      "faction": "星环守望",
+      "assetPath": "assets/tcg/nft-ready/GC-015.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "75ee11a4639fbc326bf38b0684bfa9b3a4f1f4714b816ab91e8d4a51833322a2",
+      "height": 768,
+      "width": 512,
+      "bytes": 226970,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-015.jpg",
+      "sourceSha256": "75ee11a4639fbc326bf38b0684bfa9b3a4f1f4714b816ab91e8d4a51833322a2",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-015-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 29140,
+          "sha256": "92dcc1329c3f1a7e334d9938d1c45a9a9248958c22ebf56356b0a6fa9782a810"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-015-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 56039,
+          "sha256": "905e6b235497f9f11c7bab7f89fe5b6fbdb0f491010b01f857c0a2a99900387b"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-015-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 86140,
+          "sha256": "5ad75647b11fd069388f5e14f56463b9adaf1174fddfc2d2ff63a4f07d9254c1"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-016",
+      "name": "虚空档案官",
+      "nameEn": "VOID ARCHIVIST",
+      "rarity": "SS",
+      "element": "暗",
+      "atk": 79,
+      "def": 55,
+      "skill": "虚空档案：复制一项已触发的队伍增益。",
+      "faction": "夜航旅团",
+      "assetPath": "assets/tcg/nft-ready/GC-016.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "b6cc7402683175bbb03e032fb3f5cfe90370f0008893262cba434f293bbf4cf3",
+      "height": 768,
+      "width": 512,
+      "bytes": 196430,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-016.jpg",
+      "sourceSha256": "b6cc7402683175bbb03e032fb3f5cfe90370f0008893262cba434f293bbf4cf3",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-016-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 26545,
+          "sha256": "e37478ddfed8567437897cdee4658ad126528d5d739b1cfaa629ef538a1734f4"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-016-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 49760,
+          "sha256": "42342e363e275780feac3382c4e1cc36de42a9d6d5c36573e3335a50e136672e"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-016-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 74783,
+          "sha256": "9127c36c0983998e6f9894d28c5b33d49547b5173fa5fc273e656f22525a53e4"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-017",
+      "name": "熵潮领航者",
+      "nameEn": "ENTROPY PILOT",
+      "rarity": "SS",
+      "element": "火",
+      "atk": 84,
+      "def": 62,
+      "skill": "熵潮推进：队伍首次攻击造成连锁冲击。",
+      "faction": "深蓝议会",
+      "assetPath": "assets/tcg/nft-ready/GC-017.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "6cd52fd8be5f7a2300988908e0b7a6d48d5022b8d28dcd6c8ad6d56fa99f9b17",
+      "height": 768,
+      "width": 512,
+      "bytes": 240759,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-017.jpg",
+      "sourceSha256": "6cd52fd8be5f7a2300988908e0b7a6d48d5022b8d28dcd6c8ad6d56fa99f9b17",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-017-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 28571,
+          "sha256": "ec1f78fc142f7124e6f534d0b4da40d5af1bac8e4f95420b4a7db24d89f6a41f"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-017-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 57413,
+          "sha256": "1a1bafcc031fa8d78310e872cf248f4c5b41272ce3bb44205974bc3bc89bb421"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-017-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 89482,
+          "sha256": "c2f27e9812c9c0b30fe0e92b19a4abaf460e410447d7c5de5b5a9e25ddb4041f"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-018",
+      "name": "星核铸造师",
+      "nameEn": "NOVA FORGE",
+      "rarity": "SSS",
+      "element": "火",
+      "atk": 96,
+      "def": 88,
+      "skill": "创世星核：平衡全队能量并强化元素协同。",
+      "faction": "创世议会",
+      "assetPath": "assets/tcg/nft-ready/GC-018.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "b8b95ddd24fb5a348bb076ad1781f03d2ebd723ef9a281467fa74d55e8839422",
+      "height": 768,
+      "width": 512,
+      "bytes": 184185,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-018.jpg",
+      "sourceSha256": "b8b95ddd24fb5a348bb076ad1781f03d2ebd723ef9a281467fa74d55e8839422",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-018-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 25613,
+          "sha256": "cc75719fc75fe1f83ffbaca137089a483564b5d80578fed0e487421b62dbf15c"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-018-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 47380,
+          "sha256": "645bb7a76531aa8058b704874efddbda724650d3625edf1839085c53e8736105"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-018-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 70765,
+          "sha256": "b426b0de48b11b163d2d9d9c344d6bf4fd031523963bb7b188daa08cd93b6c8e"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-019",
+      "name": "熔金铸誓者",
+      "nameEn": "GILDED OATHSMITH",
+      "rarity": "R",
+      "element": "火",
+      "atk": 24,
+      "def": 20,
+      "skill": "余烬铸币：首次进攻后获得少量护盾。",
+      "faction": "比特熔炉",
+      "assetPath": "assets/tcg/nft-ready/GC-019.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "543ed397fd35ddf86c5c8d32ce9a19f66f7a225b48388e9b774c3829033691e0",
+      "height": 768,
+      "width": 512,
+      "bytes": 222988,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-019.jpg",
+      "sourceSha256": "543ed397fd35ddf86c5c8d32ce9a19f66f7a225b48388e9b774c3829033691e0",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-019-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 27171,
+          "sha256": "33608c127c7fa665be20c12b1d1a71150f0f29a65f0b378d3decad99747e0847"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-019-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 53567,
+          "sha256": "a8405931c9cbd56c08bbc9ef27eeb8e3a905c21060c7cefa50784616d5ab6076"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-019-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 82451,
+          "sha256": "c73b3683379d43fb5b6f48a25729e482432fded3d1ee13cfbeb5daa398303d4c"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-020",
+      "name": "紫晶观星师",
+      "nameEn": "AMETHYST ORACLE",
+      "rarity": "R",
+      "element": "光",
+      "atk": 16,
+      "def": 29,
+      "skill": "晶簇预言：揭示一项未知战场效果。",
+      "faction": "以太高庭",
+      "assetPath": "assets/tcg/nft-ready/GC-020.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "f82ad83de6e7d89a85add20f741856e25f5f65469597ef711ec0bc827f9063a0",
+      "height": 768,
+      "width": 512,
+      "bytes": 219033,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-020.jpg",
+      "sourceSha256": "f82ad83de6e7d89a85add20f741856e25f5f65469597ef711ec0bc827f9063a0",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-020-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 25997,
+          "sha256": "c108e7f5d1fe204b03836dc9838bb695fb4fc18211c2be22027d73874c61e425"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-020-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 51709,
+          "sha256": "abf493be26c0401dcaa04199445e70a2d527e44fce0a45d066e9d05986288d00"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-020-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 79826,
+          "sha256": "657a98e0329d3129b53684f6659f7adb5fce5f6e98577b853ffba3705aebde5a"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-021",
+      "name": "金链狮卫",
+      "nameEn": "GOLDCHAIN LIONGUARD",
+      "rarity": "R",
+      "element": "土",
+      "atk": 27,
+      "def": 25,
+      "skill": "链环壁垒：相邻友军获得防护。",
+      "faction": "金链王庭",
+      "assetPath": "assets/tcg/nft-ready/GC-021.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "e36f323e53a860ad2675609c06a89ed5e911bf80c243d11292f682a82efb9dab",
+      "height": 768,
+      "width": 512,
+      "bytes": 225956,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-021.jpg",
+      "sourceSha256": "e36f323e53a860ad2675609c06a89ed5e911bf80c243d11292f682a82efb9dab",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-021-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 28545,
+          "sha256": "cfa8b23f8f9d33feec3c508e7e49db5381ef9f0a604f1a645d1ef80335980220"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-021-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 55722,
+          "sha256": "fb664df12271ae77f3e10b170dc30c6fac40850965a40ba8ec0516c600866935"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-021-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 85201,
+          "sha256": "b4a0aee47ddb6762aacbbb2cffb93626aaeca21292d43559ab6131629593e8b3"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-022",
+      "name": "双彗巡游者",
+      "nameEn": "TWIN COMET RUNNER",
+      "rarity": "R",
+      "element": "风",
+      "atk": 29,
+      "def": 19,
+      "skill": "彗尾疾驰：有机会抢先行动。",
+      "faction": "霓虹航线",
+      "assetPath": "assets/tcg/nft-ready/GC-022.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "4370e9f7fb2230429b85c26c9e28b57075c65aa6020c81f3f013d817ae2d7643",
+      "height": 768,
+      "width": 512,
+      "bytes": 224337,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-022.jpg",
+      "sourceSha256": "4370e9f7fb2230429b85c26c9e28b57075c65aa6020c81f3f013d817ae2d7643",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-022-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 26646,
+          "sha256": "5fd5fcf14e7ae6ae5d34f7bfdfee5670dde6867eac3b2a616f319a88c02c34b5"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-022-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 52653,
+          "sha256": "f46ed5f786822d13640494474f40609e666ea792b35d66a49c9316da2de2cd2c"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-022-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 81617,
+          "sha256": "0a6c2591fac76e6b8db06681ba162b6d13e36593aba2d21b58e8062fa7dba738"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-023",
+      "name": "银潮龙骑",
+      "nameEn": "SILVER TIDE RIDER",
+      "rarity": "SR",
+      "element": "水",
+      "atk": 39,
+      "def": 35,
+      "skill": "潮汐回响：受到攻击时为队伍恢复耐久。",
+      "faction": "银潮联邦",
+      "assetPath": "assets/tcg/nft-ready/GC-023.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "5c47e990bc0c530d74f5bb238200c3a378ef2109365d1ddbea4d224fb11d7d1e",
+      "height": 768,
+      "width": 512,
+      "bytes": 234373,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-023.jpg",
+      "sourceSha256": "5c47e990bc0c530d74f5bb238200c3a378ef2109365d1ddbea4d224fb11d7d1e",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-023-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 28776,
+          "sha256": "1f0edd5547c3abf18416100fa69deee50d8321934e1ac3e0f958fe2ee55ae697"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-023-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 57496,
+          "sha256": "8ec74acf472677240b6da6aa4b7426b5a7083f295d6bf8daeb149b336e37a703"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-023-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 89006,
+          "sha256": "a86095821aa80d87187e5314a1805c0716a623b78329f7901cfaab89b5abaf2b"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-024",
+      "name": "蓝穹织星者",
+      "nameEn": "AZURE STARWEAVER",
+      "rarity": "SR",
+      "element": "光",
+      "atk": 36,
+      "def": 40,
+      "skill": "星图连结：强化光元素队友的防御。",
+      "faction": "蓝穹学会",
+      "assetPath": "assets/tcg/nft-ready/GC-024.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "4f603266cbf92083ffce3fe5cb9495c38499c9b88c1dbf74017f5d418602a6b3",
+      "height": 768,
+      "width": 512,
+      "bytes": 206778,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-024.jpg",
+      "sourceSha256": "4f603266cbf92083ffce3fe5cb9495c38499c9b88c1dbf74017f5d418602a6b3",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-024-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 28563,
+          "sha256": "d8561e9c87250f2ddb2b47021776e938c6a8834afb1dbca1aa5a1f3ae125728a"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-024-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 53923,
+          "sha256": "b7fc8a223160a2243cfc02134aa6710c3586f8992b8ad8310dd04e84c8aa24be"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-024-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 80493,
+          "sha256": "d711bd9c130db07695bbc34e65a8322ef34981ef77e08dfcab719851f781efbd"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-025",
+      "name": "金尾星狐",
+      "nameEn": "GOLDFLARE FOX",
+      "rarity": "SR",
+      "element": "火",
+      "atk": 43,
+      "def": 29,
+      "skill": "幸运跃迁：闪避后反击一次。",
+      "faction": "彗星游乐团",
+      "assetPath": "assets/tcg/nft-ready/GC-025.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "bca4773c7876da26bec034906f77b4274590ed2255dc2dfd3724674dfc0566e4",
+      "height": 768,
+      "width": 512,
+      "bytes": 239979,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-025.jpg",
+      "sourceSha256": "bca4773c7876da26bec034906f77b4274590ed2255dc2dfd3724674dfc0566e4",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-025-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 30650,
+          "sha256": "0cc4608dfbd7ed88445e82249b8f8e4a16c36ed35678a034bfaf0406f826a2a4"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-025-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 59938,
+          "sha256": "15670b09c2c1c138e6efcfedf627c6a54316e3866135823dfa50da94cfb0502a"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-025-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 92300,
+          "sha256": "ea46da02e4e6be6fa33393a119e3bde9dbf1b340024d1f269e31e7aeb4c0da11"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-026",
+      "name": "苍链裁决官",
+      "nameEn": "COBALT LINKKEEPER",
+      "rarity": "S",
+      "element": "风",
+      "atk": 58,
+      "def": 46,
+      "skill": "链式裁决：连续命中时追加连锁伤害。",
+      "faction": "蓝链守序庭",
+      "assetPath": "assets/tcg/nft-ready/GC-026.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "a312310e2a7983982a2d76d43279852cfd365958ce77707b8e78bc8dbb889ee5",
+      "height": 768,
+      "width": 512,
+      "bytes": 193311,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-026.jpg",
+      "sourceSha256": "a312310e2a7983982a2d76d43279852cfd365958ce77707b8e78bc8dbb889ee5",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-026-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 25765,
+          "sha256": "0963b9f140d3207a9de2cbf0e54c9d21d9ce60e4a5d1247bdc973b3da60615c7"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-026-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 49032,
+          "sha256": "aba1db22dff234a5ffd8172cc4893f8cae06e4e004e19fbd093d08e9c4edefb4"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-026-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 74495,
+          "sha256": "fe02c4ad21fb38631a6032e499d8aaf40655394a828ab46c70d60f1fe77de0ba"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-027",
+      "name": "赤雪狼将",
+      "nameEn": "CRIMSON SNOW WOLF",
+      "rarity": "SR",
+      "element": "冰",
+      "atk": 47,
+      "def": 37,
+      "skill": "冰原突袭：对受控目标造成额外冲击。",
+      "faction": "赤雪边军",
+      "assetPath": "assets/tcg/nft-ready/GC-027.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "ee2f6a2925f563bb17b3e2ae39dec529606bfd6234fcf08ba6dc4420b8b6796a",
+      "height": 768,
+      "width": 512,
+      "bytes": 213976,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-027.jpg",
+      "sourceSha256": "ee2f6a2925f563bb17b3e2ae39dec529606bfd6234fcf08ba6dc4420b8b6796a",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-027-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 26769,
+          "sha256": "f93cb018c82efcdda4c80402444e4f5c6e95b63afccb5ad1df523d460150be63"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-027-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 52018,
+          "sha256": "a3cea7907d84bf996c3caa3c8429619b5cf3e32ab32bd7dff67f8160a7b2cb3d"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-027-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 80209,
+          "sha256": "c9b1085e805c028831d791cde167e68d79e342978c2fdfadbc4248714b13ab70"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-028",
+      "name": "环轨舞姬",
+      "nameEn": "ORBITAL DANCER",
+      "rarity": "S",
+      "element": "光",
+      "atk": 55,
+      "def": 51,
+      "skill": "轨道共振：每回合为随机友军充能。",
+      "faction": "环轨剧团",
+      "assetPath": "assets/tcg/nft-ready/GC-028.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "16139daf6b4dd8458be7afecfb1a05ceef2598d85a016748ba2fe30453e4cdb0",
+      "height": 768,
+      "width": 512,
+      "bytes": 210844,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-028.jpg",
+      "sourceSha256": "16139daf6b4dd8458be7afecfb1a05ceef2598d85a016748ba2fe30453e4cdb0",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-028-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 26384,
+          "sha256": "9c668f06f9668400095259eac99ed71aa96bf3737be23d996e6fe5446517b379"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-028-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 51548,
+          "sha256": "e8b323f1d0b9178f1f2449dc2b34b12735a17d1412e8bb2386e3805c310455b5"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-028-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 79700,
+          "sha256": "21229f787ebdd6392759a588e1048ec9d10fb866e060a72efdba278e713895c5"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-029",
+      "name": "虹棱解码师",
+      "nameEn": "PRISM DECIPHERER",
+      "rarity": "SS",
+      "element": "暗",
+      "atk": 78,
+      "def": 68,
+      "skill": "棱镜重写：复制最近触发的队伍技能。",
+      "faction": "折光秘会",
+      "assetPath": "assets/tcg/nft-ready/GC-029.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "af1f6543d1f4ec65cd92edf2c41dc15f83e85abeb4fabf2c46e085a7aab71500",
+      "height": 768,
+      "width": 512,
+      "bytes": 246967,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-029.jpg",
+      "sourceSha256": "af1f6543d1f4ec65cd92edf2c41dc15f83e85abeb4fabf2c46e085a7aab71500",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-029-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 30114,
+          "sha256": "542f1afdf4cbcebf936e8b2d219ee37fd9792e4b7dbd01519e82d5c93caabc73"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-029-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 60806,
+          "sha256": "7cbbc737d395b87b182bfc3e435618d40eed49dc7341144180d1c34ac5b02257"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-029-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 94811,
+          "sha256": "4b45e4c7664294678a8dbac6349cd2a3030ffc1bd14dd8850688609d283d6046"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-030",
+      "name": "翡翠锚卫",
+      "nameEn": "EMERALD ANCHOR WARDEN",
+      "rarity": "SSS",
+      "element": "木",
+      "atk": 88,
+      "def": 98,
+      "skill": "恒锚庇护：抵消一次重击并稳定全队。",
+      "faction": "绿洲议会",
+      "assetPath": "assets/tcg/nft-ready/GC-030.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "2d074edf32fa8af658ed47003eb0c84c88dfeb142662d7f901bd207cb56e33dc",
+      "height": 768,
+      "width": 512,
+      "bytes": 229541,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-030.jpg",
+      "sourceSha256": "2d074edf32fa8af658ed47003eb0c84c88dfeb142662d7f901bd207cb56e33dc",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-030-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 28405,
+          "sha256": "c2b9176ba11cd52e682eafd8d7a004c728e63fde68774fe5aacc445a86118c54"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-030-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 55931,
+          "sha256": "7606bb315a22640a236655ced13c93f5406bc4a967f53b76a9e7e5c4040a575c"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-030-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 86692,
+          "sha256": "3a5029771ec002d9f76ad97baad2cd70b599118c7b1e69087e6ce06a4f48a75c"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-031",
+      "name": "比特创世者",
+      "nameEn": "GENESIS ARCHON",
+      "rarity": "SSS",
+      "element": "火",
+      "atk": 99,
+      "def": 91,
+      "skill": "比特创世：为全队生成一次护盾并强化先手。",
+      "faction": "比特熔炉",
+      "assetPath": "assets/tcg/nft-ready/GC-031.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "e6b978358a1f2178d9f110d5a544477e61e0b1d3acd6bddb1c280ad790c41a07",
+      "height": 1536,
+      "width": 1024,
+      "bytes": 874108,
+      "reviewStatus": "新图已准备；待IPFS metadata处理",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-031.jpg",
+      "sourceSha256": "e6b978358a1f2178d9f110d5a544477e61e0b1d3acd6bddb1c280ad790c41a07",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-031-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 25795,
+          "sha256": "152df4e0ea690db0c6e6e7728599c7243056e4b46317232242018eb1a7cebf5c"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-031-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 54489,
+          "sha256": "9532a7983644a044390926f1dba033e65120ad2cf7bb903172ed8b716d94f9e4"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-031-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 89622,
+          "sha256": "399c985e8e670a49043828531d3f58819cfb040308e54ca7e850e95660358c6a"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-031-640.jpg",
+          "width": 640,
+          "height": 960,
+          "bytes": 151320,
+          "sha256": "b327acb2c46cc810c46f6a3434adef0d01744c50798350b14d9c3b23f443ad96"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-031-960.jpg",
+          "width": 960,
+          "height": 1440,
+          "bytes": 302330,
+          "sha256": "81e0d3525e396fe978366a7cd3c1bca850bd624582c0971536219cc903d06990"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-032",
+      "name": "金链统御者",
+      "nameEn": "GOLDEN SOVEREIGN",
+      "rarity": "SSS",
+      "element": "土",
+      "atk": 92,
+      "def": 99,
+      "skill": "金链守护：抵消一次重击并提升全队防御。",
+      "faction": "金链王庭",
+      "assetPath": "assets/tcg/nft-ready/GC-032.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "b4ee46b8c176f95314fd37078f95013afd7d5724ea8b3ebdb56731aa9c420d11",
+      "height": 1536,
+      "width": 1024,
+      "bytes": 982025,
+      "reviewStatus": "新图已准备；待IPFS metadata处理",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-032.jpg",
+      "sourceSha256": "b4ee46b8c176f95314fd37078f95013afd7d5724ea8b3ebdb56731aa9c420d11",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-032-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 27400,
+          "sha256": "331c9488a0e6cbc3b47bc8a375cf69d8ecfe80201171ee7124ca282f2938c64e"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-032-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 59624,
+          "sha256": "1543f1e5eb8c85ffb10264eac1a21c86aeaab505326d005757316f97ecc8c883"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-032-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 99496,
+          "sha256": "a4c98d8a0159a7041aa795b227d34d2f6ede1387de1165ab89f87371a0b3ca6d"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-032-640.jpg",
+          "width": 640,
+          "height": 960,
+          "bytes": 170170,
+          "sha256": "fb6a6e2bc1d05b18bbb1ed3e4250d4470612a7663b4813c242eb0f99e7b71c87"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-032-960.jpg",
+          "width": 960,
+          "height": 1440,
+          "bytes": 343027,
+          "sha256": "6eca51bb3860a40c3238922cc1583df541f3ea336bd47205f4b7d4e18aeb0ee9"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-033",
+      "name": "以太构筑师",
+      "nameEn": "ETHER ARCHITECT",
+      "rarity": "SS",
+      "element": "光",
+      "atk": 84,
+      "def": 76,
+      "skill": "以太构筑：强化全队技能并补充能量。",
+      "faction": "以太高庭",
+      "assetPath": "assets/tcg/nft-ready/GC-033.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "4b637d367b029d7ffae7552a0e8aa03d52d5f609c5773c077c430500f5d58c23",
+      "height": 768,
+      "width": 512,
+      "bytes": 271416,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-033.jpg",
+      "sourceSha256": "4b637d367b029d7ffae7552a0e8aa03d52d5f609c5773c077c430500f5d58c23",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-033-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 33878,
+          "sha256": "f37ef7a4c1e297e99068e69fa85cb710ba72be98102700f39298209ae3205585"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-033-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 67713,
+          "sha256": "41f500db08d63decb7269b20ebeebf351be9170550ffe75293a0ac261a2bf177"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-033-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 104898,
+          "sha256": "d075182d14975e2ad01c8c7e774f5493a8590b823f62290dcd3ab2db31714d59"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-034",
+      "name": "神谕编织者",
+      "nameEn": "ORACLE WEAVER",
+      "rarity": "SS",
+      "element": "风",
+      "atk": 81,
+      "def": 73,
+      "skill": "神谕链接：复制一项已触发的队伍技能。",
+      "faction": "神谕网络",
+      "assetPath": "assets/tcg/nft-ready/GC-034.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "15160937bec3f1f181f2263380e610ad218e83fa73aa8f22b7ba5c68fc2eff27",
+      "height": 768,
+      "width": 512,
+      "bytes": 257430,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-034.jpg",
+      "sourceSha256": "15160937bec3f1f181f2263380e610ad218e83fa73aa8f22b7ba5c68fc2eff27",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-034-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 32935,
+          "sha256": "125dbf09d6294070276a161d09b82bb063e86de13d8aeb72b341bd09e99f8288"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-034-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 64446,
+          "sha256": "6f62f9372003911635fbabcafc382e7ae15a213d840467f882652b12842b6840"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-034-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 98249,
+          "sha256": "a3eadeb251147001cd71b1a165b59e3c9a70004432bc5946bcbd5e2258b7b132"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-035",
+      "name": "彗星疾行者",
+      "nameEn": "COMET SPRINTER",
+      "rarity": "SS",
+      "element": "风",
+      "atk": 88,
+      "def": 70,
+      "skill": "彗星冲刺：连续攻击时追加一次连击。",
+      "faction": "霓虹航线",
+      "assetPath": "assets/tcg/nft-ready/GC-035.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "6962bf605932d41f60734baca2eabc9ea11aed505713d25b9fc0c5116ea63dd8",
+      "height": 768,
+      "width": 512,
+      "bytes": 270735,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-035.jpg",
+      "sourceSha256": "6962bf605932d41f60734baca2eabc9ea11aed505713d25b9fc0c5116ea63dd8",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-035-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 33020,
+          "sha256": "df93369a747493b05877ea87dc671d1fb4c577b51ac09910c1d9b8353bc0c50b"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-035-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 66998,
+          "sha256": "f71d930660ff67373ad8b1f2f9356ceca7809027cf5ea282e9a67926927dce59"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-035-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 105215,
+          "sha256": "7956739fd1f214608d9a1f8ad6c3133305534271e76fcc8248e88fc930698014"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-036",
+      "name": "账本守望者",
+      "nameEn": "LEDGER SENTINEL",
+      "rarity": "SS",
+      "element": "水",
+      "atk": 76,
+      "def": 85,
+      "skill": "账本回响：将一次重击分摊给全队。",
+      "faction": "账本守望",
+      "assetPath": "assets/tcg/nft-ready/GC-036.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "0961299427724d8963414fe9cba3fa3174c1451eb04540200a5d4192accba8c8",
+      "height": 768,
+      "width": 512,
+      "bytes": 266089,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-036.jpg",
+      "sourceSha256": "0961299427724d8963414fe9cba3fa3174c1451eb04540200a5d4192accba8c8",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-036-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 33073,
+          "sha256": "ec78e4bfd9f84f284307395c72d95a276c11f25dd9fb41bb45ba93f3595b190e"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-036-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 66535,
+          "sha256": "11a8abb6cb641776e9f51f30c7a65bfc8222d9b034d6b04c19b1b7ab43ee940d"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-036-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 103274,
+          "sha256": "02d328d7f7bf47c01037f0ae09df697e66c3c26a88f30d9009d1f3543d6b4219"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-037",
+      "name": "纪元守护者",
+      "nameEn": "EPOCH WARDEN",
+      "rarity": "S",
+      "element": "光",
+      "atk": 68,
+      "def": 64,
+      "skill": "纪元庇护：为光元素队友增加护盾。",
+      "faction": "卡尔达诺议会",
+      "assetPath": "assets/tcg/nft-ready/GC-037.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "456d58ccbaecc7b0de1e68c97fa738c696e48038f34552765a0dad0ad72f73ab",
+      "height": 768,
+      "width": 512,
+      "bytes": 287239,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-037.jpg",
+      "sourceSha256": "456d58ccbaecc7b0de1e68c97fa738c696e48038f34552765a0dad0ad72f73ab",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-037-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 35050,
+          "sha256": "3f612304e4e28c83f02c6a71861f7a6cd8a17d66a17dfe93ae6cb4b74b2fc434"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-037-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 71047,
+          "sha256": "d391f2b3f75a13014d195753dba500dfc0bffbd3cecdb92cbb833df97bbbce5a"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-037-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 111471,
+          "sha256": "627997cd56ae48216813a9f1740ddec2547686532713e80037f74d2becc18710"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-038",
+      "name": "减半骑士",
+      "nameEn": "HALVING KNIGHT",
+      "rarity": "S",
+      "element": "火",
+      "atk": 70,
+      "def": 60,
+      "skill": "减半之力：首次攻击后提升队伍攻击。",
+      "faction": "比特熔炉",
+      "assetPath": "assets/tcg/nft-ready/GC-038.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "e5f9f0a7d42121e0680edda49888ae3c8390ce56f8e79bfa50346a2f69e09a62",
+      "height": 768,
+      "width": 512,
+      "bytes": 253832,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-038.jpg",
+      "sourceSha256": "e5f9f0a7d42121e0680edda49888ae3c8390ce56f8e79bfa50346a2f69e09a62",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-038-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31850,
+          "sha256": "25ad194f52f8002b9f46df94464aa7a0c0af6bcd6d2a485c6306e49062d68327"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-038-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 63382,
+          "sha256": "cb6d50ce714dad6b920b9c86f70ff216da81542c55ff727386a9afd2c9b610f3"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-038-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 98036,
+          "sha256": "4b704b3404c86552438c6859e1fb99a2b974d6ba76280c6367e37fc039766312"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-039",
+      "name": "燃料信使",
+      "nameEn": "FUEL COURIER",
+      "rarity": "S",
+      "element": "光",
+      "atk": 63,
+      "def": 66,
+      "skill": "燃料传递：为下一位行动的队友充能。",
+      "faction": "以太高庭",
+      "assetPath": "assets/tcg/nft-ready/GC-039.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "ac3ae2f3c5dd8f618bad84d5159bec0d7969bcffba711072f53142bba1aa0df7",
+      "height": 768,
+      "width": 512,
+      "bytes": 290152,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-039.jpg",
+      "sourceSha256": "ac3ae2f3c5dd8f618bad84d5159bec0d7969bcffba711072f53142bba1aa0df7",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-039-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 33461,
+          "sha256": "c7a9bb2affd97348740c667b809dec7304db44eecf2381f8931309b4c21a355e"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-039-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 69647,
+          "sha256": "3eb4ea06ec7fef02772ea7d382b8bffffc840fb2e17310bc1aa279004988b4b5"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-039-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 110922,
+          "sha256": "ff39695e845f902076565e460e4c384dda84cc4d6149a456af042960044d0b4b"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-040",
+      "name": "银光快递员",
+      "nameEn": "SILVER COURIER",
+      "rarity": "S",
+      "element": "风",
+      "atk": 66,
+      "def": 58,
+      "skill": "银光速递：有机会抢先行动并闪避。",
+      "faction": "银光车队",
+      "assetPath": "assets/tcg/nft-ready/GC-040.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "068425dbce601191c0b4d79226724bf07bb831d6f883c14524a22a1563df43b7",
+      "height": 768,
+      "width": 512,
+      "bytes": 255683,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-040.jpg",
+      "sourceSha256": "068425dbce601191c0b4d79226724bf07bb831d6f883c14524a22a1563df43b7",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-040-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31375,
+          "sha256": "7e044764a38f32a5f5ad36b6b020aafb1781f22152c60d699d2c652154f695ce"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-040-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 62641,
+          "sha256": "0ce6bc1587d819dde848ebc5f1cd8dbecf685c721a3c11effec26a13037e6e11"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-040-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 97391,
+          "sha256": "3d4b77ab5b6dbbff46697e06ba5a1307880ac7cba503785f99f4f44b7bac9a2d"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-041",
+      "name": "验证者队长",
+      "nameEn": "VALIDATOR CAPTAIN",
+      "rarity": "S",
+      "element": "土",
+      "atk": 58,
+      "def": 71,
+      "skill": "验证者阵列：提升全队防御并稳定阵形。",
+      "faction": "金链王庭",
+      "assetPath": "assets/tcg/nft-ready/GC-041.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "f42f2edf26bd87712de00044816150c8cfaa6fa280188851815d79a2dcaff80f",
+      "height": 768,
+      "width": 512,
+      "bytes": 263317,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-041.jpg",
+      "sourceSha256": "f42f2edf26bd87712de00044816150c8cfaa6fa280188851815d79a2dcaff80f",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-041-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 33251,
+          "sha256": "95b710ed439a6aa4b032948aec6799891b65506103f4d163bd780049badca913"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-041-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 66512,
+          "sha256": "a3a4662676e8c51f953fe651513fb8a67ba008ad4057c796a00e0088be5c00b5"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-041-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 103422,
+          "sha256": "f1b7301eb52e22160548899e7da4ca11726e11c9036befcc769121b113df36fe"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-042",
+      "name": "月面信使",
+      "nameEn": "MOON MESSENGER",
+      "rarity": "S",
+      "element": "光",
+      "atk": 72,
+      "def": 55,
+      "skill": "月面弹跳：闪避后快速反击一次。",
+      "faction": "彗星游乐团",
+      "assetPath": "assets/tcg/nft-ready/GC-042.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "f9fae05d41c1c2e31eeed4d06faaa4d25accbda0b2fbe162770c66c861728b13",
+      "height": 768,
+      "width": 512,
+      "bytes": 268585,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-042.jpg",
+      "sourceSha256": "f9fae05d41c1c2e31eeed4d06faaa4d25accbda0b2fbe162770c66c861728b13",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-042-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 32866,
+          "sha256": "7f60a95061e30129917c6e4ff80ef70bb1707b6cf92dd713a30e6d3ad0881cdc"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-042-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 66270,
+          "sha256": "88fa273f5abddb984f40e47983ffb4c8b08ddb53a84f9aa9f569896ec4a55607"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-042-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 104006,
+          "sha256": "88b9681b92e9ab6cb2bfa415eca91140ae8721fed8777904b8c451a07a67df0a"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-043",
+      "name": "极速竞速者",
+      "nameEn": "VELOCITY RACER",
+      "rarity": "S",
+      "element": "风",
+      "atk": 74,
+      "def": 52,
+      "skill": "极速终点：命中后提升下一次攻击。",
+      "faction": "霓虹航线",
+      "assetPath": "assets/tcg/nft-ready/GC-043.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "6239f1c5b69920c60dd957010096cca514066bf46130b53e8b0130890be5970f",
+      "height": 768,
+      "width": 512,
+      "bytes": 262387,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-043.jpg",
+      "sourceSha256": "6239f1c5b69920c60dd957010096cca514066bf46130b53e8b0130890be5970f",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-043-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31512,
+          "sha256": "99473f04c8b7b718c7fe78f0df4ed7941dfff29f2e875dbd12c9898578b9d37b"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-043-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 62514,
+          "sha256": "62932f264035b386a9f5798ddbd98f42b3b2833f253f008472b42c69320a2856"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-043-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 97175,
+          "sha256": "8ac9a120471df34e09ba2ca94ce4048a033e9b764713fc6ba4f16d772fb1cc02"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-044",
+      "name": "数据引路人",
+      "nameEn": "DATA PATHFINDER",
+      "rarity": "SR",
+      "element": "水",
+      "atk": 62,
+      "def": 69,
+      "skill": "数据寻路：揭示并压制一个危险目标。",
+      "faction": "神谕网络",
+      "assetPath": "assets/tcg/nft-ready/GC-044.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "f559161607d1d71e14d399c5d6d89688ebde3180d259621fe481f11a893058fe",
+      "height": 768,
+      "width": 512,
+      "bytes": 245718,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-044.jpg",
+      "sourceSha256": "f559161607d1d71e14d399c5d6d89688ebde3180d259621fe481f11a893058fe",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-044-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 28505,
+          "sha256": "ebb8f6b65c7789adc85ca3c3d94507b191afcdb85e36157cf4cc4019f0be9a03"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-044-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 57996,
+          "sha256": "6af733a402bdb2636e1718499877ce80cc1c5f9703afeed37b78bfdf06a07773"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-044-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 91604,
+          "sha256": "45e9c7e556e7858ec9a83d0fa5858249b856b04da159d0b083e70130da53f02d"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-045",
+      "name": "雪崩先锋",
+      "nameEn": "AVALANCHE VANGUARD",
+      "rarity": "SR",
+      "element": "冰",
+      "atk": 55,
+      "def": 52,
+      "skill": "雪崩突进：对受控目标造成额外冲击。",
+      "faction": "雪崩远征队",
+      "assetPath": "assets/tcg/nft-ready/GC-045.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "98e0a8ddeb418d0aa520d786d08d2981adaf9ccaddd98854eda8f04884eee662",
+      "height": 768,
+      "width": 512,
+      "bytes": 264519,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-045.jpg",
+      "sourceSha256": "98e0a8ddeb418d0aa520d786d08d2981adaf9ccaddd98854eda8f04884eee662",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-045-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 32434,
+          "sha256": "47d29779b54d201f9b8ac6843eebeed1009d10a8f7fcf8cdaf59c91a788547d6"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-045-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 64901,
+          "sha256": "e60fb70130ada48289080af68ad3ee8927d0ed7fa18a8f0846b25a53a09fef3c"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-045-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 100884,
+          "sha256": "fc45eade78665892cbf3b1eae27a3aa0f96bb46370514f0c155ee8e48b544c1d"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-046",
+      "name": "中继织网者",
+      "nameEn": "RELAY WEAVER",
+      "rarity": "SR",
+      "element": "光",
+      "atk": 50,
+      "def": 59,
+      "skill": "中继共鸣：强化相邻卡牌的元素效果。",
+      "faction": "中继议会",
+      "assetPath": "assets/tcg/nft-ready/GC-046.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "77aa14f25164d1696e59249a2beb1e5d0b429592881025be98b9e639f73dbee0",
+      "height": 768,
+      "width": 512,
+      "bytes": 260997,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-046.jpg",
+      "sourceSha256": "77aa14f25164d1696e59249a2beb1e5d0b429592881025be98b9e639f73dbee0",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-046-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31347,
+          "sha256": "b4cd8b4f71fcc2e95bb62a3d1c28b969c04c9ba08b988d5e0aee5afe6261d6f7"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-046-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 62856,
+          "sha256": "11d11ac37c4a2cdfb9e8491143c4cd926eac09564f8c61779fcbb0d4c78c46a6"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-046-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 98182,
+          "sha256": "8a992a425dcaa3572776dff9531afaa242c98cddcf23605cb6bbc27339485482"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-047",
+      "name": "并行领航员",
+      "nameEn": "PARALLEL PILOT",
+      "rarity": "SR",
+      "element": "风",
+      "atk": 57,
+      "def": 48,
+      "skill": "并行推进：队伍首次攻击追加连锁伤害。",
+      "faction": "并行舰队",
+      "assetPath": "assets/tcg/nft-ready/GC-047.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "f95721a3907fca60357452acdfb9f95f7db12eb9643091fcc3d1b04093e0dac6",
+      "height": 768,
+      "width": 512,
+      "bytes": 261298,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-047.jpg",
+      "sourceSha256": "f95721a3907fca60357452acdfb9f95f7db12eb9643091fcc3d1b04093e0dac6",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-047-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31841,
+          "sha256": "bdf1c99595a5a6a5b0e7a5df65c741686bba9b5fa8cec4c2dcb5bbfd14082ec0"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-047-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 64247,
+          "sha256": "9a506e6ae305c8edbd89c701fe3fdb6516e47aa3cc7dfe6ac3c73ce9478bb396"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-047-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 100338,
+          "sha256": "1333a372c0f911e9dce5cbeafc2b3fcc30996c3e00eccb2d0d421c3901b62c2a"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-048",
+      "name": "权益守卫",
+      "nameEn": "STAKEKEEPER",
+      "rarity": "SR",
+      "element": "土",
+      "atk": 45,
+      "def": 64,
+      "skill": "权益屏障：抵挡一次轻型冲击。",
+      "faction": "卡尔达诺议会",
+      "assetPath": "assets/tcg/nft-ready/GC-048.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "80775e84843d32b274c3fdfce5f9c1a2eb8aeee7710b7bb2b4c322f4e5199699",
+      "height": 768,
+      "width": 512,
+      "bytes": 274200,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-048.jpg",
+      "sourceSha256": "80775e84843d32b274c3fdfce5f9c1a2eb8aeee7710b7bb2b4c322f4e5199699",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-048-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31828,
+          "sha256": "e2ba67b5aa858a4333148ac87792c71af00122bc013ccba4b04eb4dcf88ce222"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-048-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 65245,
+          "sha256": "5a977eadfe6424c6bfa2b6e9a4e2797a414876f60db783f8c31356dce8a3911a"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-048-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 103144,
+          "sha256": "d8a14e508c87c96378925fd82bd87defbfee05527da95adff92fa23e7d5e3e31"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-049",
+      "name": "轻链矿工",
+      "nameEn": "LIGHTCHAIN MINER",
+      "rarity": "SR",
+      "element": "土",
+      "atk": 53,
+      "def": 51,
+      "skill": "轻链寻矿：探索时额外获得锻造素材。",
+      "faction": "银光车队",
+      "assetPath": "assets/tcg/nft-ready/GC-049.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "b1bba8132daad5c3b02a444f5ae25e58c25010fd1d20c6001b6d0c7b701c58e3",
+      "height": 768,
+      "width": 512,
+      "bytes": 269057,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-049.jpg",
+      "sourceSha256": "b1bba8132daad5c3b02a444f5ae25e58c25010fd1d20c6001b6d0c7b701c58e3",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-049-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 32808,
+          "sha256": "714848ca7c94275eb0855bda01372d5d669169dfe435ad872308e1883aefa58b"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-049-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 65227,
+          "sha256": "633f0daecacb69558c36e3ded4ad52552adb0f83bbb5961a14f109ce5e870b32"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-049-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 101508,
+          "sha256": "1e0771524d032d17d58d7da225428c2960489365b855d704062d10974182aa85"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-050",
+      "name": "跨链使者",
+      "nameEn": "CROSS-LEDGER ENVOY",
+      "rarity": "SR",
+      "element": "水",
+      "atk": 48,
+      "def": 60,
+      "skill": "跨账本协作：分摊队伍受到的一次伤害。",
+      "faction": "账本守望",
+      "assetPath": "assets/tcg/nft-ready/GC-050.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "248563826da08069fcd9a31bb628e6ea9dfc54cd8ee5dc4d8384d8a46b86734a",
+      "height": 768,
+      "width": 512,
+      "bytes": 271399,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-050.jpg",
+      "sourceSha256": "248563826da08069fcd9a31bb628e6ea9dfc54cd8ee5dc4d8384d8a46b86734a",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-050-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 32638,
+          "sha256": "1a0b919929887ca83d4acf29c2667b0ae20981836320adfcf71b685e0174527b"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-050-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 66227,
+          "sha256": "ca4f493386578ac810ce05e30da9b3623e2e5f11edd22ebbd732c085ce861848"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-050-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 103729,
+          "sha256": "1693ad4c3d8a4534cd48851b58faab8f5287ae7ef733d7f0c14d0c4a26900669"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-051",
+      "name": "燃气守卫",
+      "nameEn": "GAS GUARDIAN",
+      "rarity": "R",
+      "element": "土",
+      "atk": 39,
+      "def": 48,
+      "skill": "燃气护甲：部署后小幅提高全队防御。",
+      "faction": "金链王庭",
+      "assetPath": "assets/tcg/nft-ready/GC-051.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "7d254dea8bef43760609a8d7d7dd255762761fab071b0a55aba89ce95fb7ace1",
+      "height": 768,
+      "width": 512,
+      "bytes": 247130,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-051.jpg",
+      "sourceSha256": "7d254dea8bef43760609a8d7d7dd255762761fab071b0a55aba89ce95fb7ace1",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-051-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 30646,
+          "sha256": "3fdfe64456befe521ba30a39b9970680e6e0064b62de39182448f0cee0800dbe"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-051-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 60796,
+          "sha256": "2bc7be71d4afb314d6270eba0c551ad6dea3a743427cef7abb146c636e4d24f7"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-051-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 93661,
+          "sha256": "2bc8b5f793eb1d2dd44d7c307ec8aa64119c70e061ac9f172885a9b2e3823831"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-052",
+      "name": "笑面旅者",
+      "nameEn": "GRINNING WAYFARER",
+      "rarity": "R",
+      "element": "光",
+      "atk": 46,
+      "def": 36,
+      "skill": "欢跃回击：闪避后有机会反击。",
+      "faction": "彗星游乐团",
+      "assetPath": "assets/tcg/nft-ready/GC-052.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "daab82d38dc806065a0c2aa0b25616ace188d825914aa465b1a55cea2d314628",
+      "height": 768,
+      "width": 512,
+      "bytes": 249789,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-052.jpg",
+      "sourceSha256": "daab82d38dc806065a0c2aa0b25616ace188d825914aa465b1a55cea2d314628",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-052-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31197,
+          "sha256": "1715fba0c783d5116ea39d730dbda1a0c543e0da473f26fa4ba8e78d7cbef2a1"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-052-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 61650,
+          "sha256": "d98edd235ec8b7523cd7e3ee29eb962ea37ac453a420e50d920a821aff1407b4"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-052-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 95343,
+          "sha256": "c46cfab32de72efa759eea058746d523dbf2482b4dc013d03620953c5553b478"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-053",
+      "name": "日蚀滑行者",
+      "nameEn": "ECLIPSE RIDER",
+      "rarity": "R",
+      "element": "风",
+      "atk": 43,
+      "def": 40,
+      "skill": "日蚀滑步：提升一次闪避几率。",
+      "faction": "霓虹航线",
+      "assetPath": "assets/tcg/nft-ready/GC-053.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "0fcd46d7e11fc86adfaa9915f27f7638baa806519db8f5888c5cb3a5680dcda0",
+      "height": 768,
+      "width": 512,
+      "bytes": 253174,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-053.jpg",
+      "sourceSha256": "0fcd46d7e11fc86adfaa9915f27f7638baa806519db8f5888c5cb3a5680dcda0",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-053-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31902,
+          "sha256": "b0b00f689f24ad6270338c8b46486f799680c1193125f0ff7db227fdc93b295b"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-053-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 63053,
+          "sha256": "2f67cf8b5e5ebf19619a440064e0162275ba5abc476029cd541da578ca4e70da"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-053-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 97241,
+          "sha256": "4671c6ec1f0473fe8cfc018def08f80f4a44c1ad9f0ef2915885468251d40924"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-054",
+      "name": "节点驯兽师",
+      "nameEn": "NODE TAMER",
+      "rarity": "R",
+      "element": "水",
+      "atk": 37,
+      "def": 49,
+      "skill": "节点协同：为随机队友恢复少量耐久。",
+      "faction": "神谕网络",
+      "assetPath": "assets/tcg/nft-ready/GC-054.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "b7c8fab2594a21d9f774998a96fa48daba9e99d9a8ae0bd0f4a17cfced7cda02",
+      "height": 768,
+      "width": 512,
+      "bytes": 290912,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-054.jpg",
+      "sourceSha256": "b7c8fab2594a21d9f774998a96fa48daba9e99d9a8ae0bd0f4a17cfced7cda02",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-054-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 33931,
+          "sha256": "0cab2c7208b3d89bde4d356981fa39163d35bfb363fb4298cb1d04ed3d74a58d"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-054-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 70200,
+          "sha256": "daf024f4a282f6fc30b88879f27ba5a155b653bf72b4816ff305cd6d2836d718"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-054-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 111471,
+          "sha256": "a4f5a7b4ee31cadd29be81a8c3c5c2cde6bc25c983258c49d78a5db8a2deaf08"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-055",
+      "name": "火山巡守者",
+      "nameEn": "VOLCANIC SCOUT",
+      "rarity": "R",
+      "element": "火",
+      "atk": 49,
+      "def": 35,
+      "skill": "火山踏击：对标记目标造成额外伤害。",
+      "faction": "雪崩远征队",
+      "assetPath": "assets/tcg/nft-ready/GC-055.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "c6ac8b8f3a780dac24de0bd1fdf3c817135c707973dd7f5c86b3f844679ee1d3",
+      "height": 768,
+      "width": 512,
+      "bytes": 285871,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-055.jpg",
+      "sourceSha256": "c6ac8b8f3a780dac24de0bd1fdf3c817135c707973dd7f5c86b3f844679ee1d3",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-055-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 35084,
+          "sha256": "5f1fed3687cdf566c9e45a5e7450cfe34f997057621c3664a3409f2c102bd97f"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-055-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 71330,
+          "sha256": "98f6ba3264540b353ae607ec7404a7e5522a35a24e86d3e9e8d2b263cd56c37c"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-055-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 111234,
+          "sha256": "ecb82ec38c2e07925afdfec4595f45727b9e5d30a894455e31c9f4b452d8b43d"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-056",
+      "name": "星际摆渡员",
+      "nameEn": "STARFERRY PILOT",
+      "rarity": "R",
+      "element": "光",
+      "atk": 41,
+      "def": 44,
+      "skill": "星际摆渡：提升光元素队友的防御。",
+      "faction": "中继议会",
+      "assetPath": "assets/tcg/nft-ready/GC-056.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "2115680152e838f09cb4387ee26ebc33862319646e124f00805cd1fee95cae67",
+      "height": 768,
+      "width": 512,
+      "bytes": 245706,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-056.jpg",
+      "sourceSha256": "2115680152e838f09cb4387ee26ebc33862319646e124f00805cd1fee95cae67",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-056-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 30996,
+          "sha256": "08ef52714f59d9930d3ddba07eed13b3fb70608801ca8b701d4945f5b6dae478"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-056-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 61383,
+          "sha256": "4497c4836a116f6bbd18264bc9c453caaf55d45d795b4671353858ecfc28b76d"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-056-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 94107,
+          "sha256": "22b222c83817437a224121c71519b0007e2b49dda393d131aa39102acb66ae4e"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-057",
+      "name": "密钥收藏家",
+      "nameEn": "KEYSTONE KEEPER",
+      "rarity": "R",
+      "element": "暗",
+      "atk": 47,
+      "def": 38,
+      "skill": "密钥守藏：首次受到攻击时获得护盾。",
+      "faction": "比特熔炉",
+      "assetPath": "assets/tcg/nft-ready/GC-057.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "74c5c85b883b7f792699793c4a6e44db7f5865dd200bbfe6ff3001b8cdeba432",
+      "height": 768,
+      "width": 512,
+      "bytes": 241716,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-057.jpg",
+      "sourceSha256": "74c5c85b883b7f792699793c4a6e44db7f5865dd200bbfe6ff3001b8cdeba432",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-057-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 30316,
+          "sha256": "1a016c9bff2fc2d359d5e24ed109ada4c1ac5fa34aa4c40957895d215a3ad17e"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-057-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 58810,
+          "sha256": "b41ad62fda2850e4a053170ce124b5560f7b50182c452e0523626b1fa617aa23"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-057-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 89847,
+          "sha256": "a4d8733e795f041efb3855b39aaaa672407602e30921fce023e3be0ee1af04c4"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-058",
+      "name": "区块学徒",
+      "nameEn": "BLOCK APPRENTICE",
+      "rarity": "R",
+      "element": "光",
+      "atk": 35,
+      "def": 50,
+      "skill": "区块记录：揭示一项未知战场效果。",
+      "faction": "以太高庭",
+      "assetPath": "assets/tcg/nft-ready/GC-058.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "998c4443dee864287cccbaffaf00df19814a9ecafd6306661957956d5fa1d4e3",
+      "height": 768,
+      "width": 512,
+      "bytes": 273001,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-058.jpg",
+      "sourceSha256": "998c4443dee864287cccbaffaf00df19814a9ecafd6306661957956d5fa1d4e3",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-058-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 33264,
+          "sha256": "5131094c01fd19349e3c415e8af74ad95f24e8f83d27a7783b0c78bb4516bd78"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-058-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 66820,
+          "sha256": "399c7d1186b9280b929f433caa846d3bcc27b1a78866bed506bdefb743b12f58"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-058-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 103983,
+          "sha256": "518c7cebb5d588affe1b8cee65972bf94acc9804bf9e31af16ffca7080f39cdc"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-059",
+      "name": "莱特巡游者",
+      "nameEn": "LITEWAYFARER",
+      "rarity": "R",
+      "element": "风",
+      "atk": 44,
+      "def": 39,
+      "skill": "莱特疾行：有机会抢先行动。",
+      "faction": "银光车队",
+      "assetPath": "assets/tcg/nft-ready/GC-059.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "9729a2b5549d486afe023600f7fa46fb45c1314ad266d38688cfe6efdb7294de",
+      "height": 768,
+      "width": 512,
+      "bytes": 272124,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-059.jpg",
+      "sourceSha256": "9729a2b5549d486afe023600f7fa46fb45c1314ad266d38688cfe6efdb7294de",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-059-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 33851,
+          "sha256": "ecbd95138e34da46191e52c4c6e7956cf55ed04adba1a58657d6f63a08e9872c"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-059-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 67690,
+          "sha256": "9c451233374d3eed661b431dcf17b681422886cd3704bb4108eeaf215b6a7783"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-059-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 106055,
+          "sha256": "c662b06bec84c4ca0fa6f622f00b39c5af6cbc0e945256a4a3e6cc8f500c8dbc"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-060",
+      "name": "并行信标",
+      "nameEn": "PARALLEL BEACON",
+      "rarity": "R",
+      "element": "暗",
+      "atk": 40,
+      "def": 45,
+      "skill": "并行信标：提升队伍下一次技能效果。",
+      "faction": "并行舰队",
+      "assetPath": "assets/tcg/nft-ready/GC-060.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "667718be96e9edf0aa72143e2777634d8f51b5a4a02beabc6ba67a379813df5f",
+      "height": 768,
+      "width": 512,
+      "bytes": 235616,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-060.jpg",
+      "sourceSha256": "667718be96e9edf0aa72143e2777634d8f51b5a4a02beabc6ba67a379813df5f",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-060-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31280,
+          "sha256": "c95a6a12436267ec0b3594401099524da6d3e757d48f92485bb0aa1be06db471"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-060-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 60750,
+          "sha256": "301389b10d3f011fdf23f83509d37caf0e06ea3ae3deb7f5d6e2e734723c7ddf"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-060-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 92483,
+          "sha256": "42daf6d223b6fa6bad503ea830a775b854ca9ae0d05b645b4b7d42daf53e2b30"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-061",
+      "name": "闪电巡链员",
+      "nameEn": "LIGHTNING PATHFINDER",
+      "rarity": "R",
+      "element": "风",
+      "atk": 42,
+      "def": 39,
+      "skill": "闪电通道：队伍首次行动后提高闪避。",
+      "faction": "银光车队",
+      "assetPath": "assets/tcg/nft-ready/GC-061.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "db72b4157bd1e1dffda75d175be65825e52146248ea525378c4bc11dbb54fb4b",
+      "height": 768,
+      "width": 512,
+      "bytes": 271962,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-061.jpg",
+      "sourceSha256": "db72b4157bd1e1dffda75d175be65825e52146248ea525378c4bc11dbb54fb4b",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-061-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 34346,
+          "sha256": "121b1179734de905ae896462faa9e5f408ffd6bf5c5fa6d14775c2b8c3f9c0bb"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-061-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 67946,
+          "sha256": "c335afd0412e5f5d3f1c49c577d1b895e637e05d689126f4252502d9748e9d76"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-061-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 105189,
+          "sha256": "73b0ac46ba830fa3f639824ebd8507bfb3e11357c0efa0a6df4bb2207507b72c"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-062",
+      "name": "狗狗币信使",
+      "nameEn": "DOGECOIN COURIER",
+      "rarity": "R",
+      "element": "光",
+      "atk": 45,
+      "def": 37,
+      "skill": "迷因快递：闪避后为队友补充少量能量。",
+      "faction": "彗星游乐团",
+      "assetPath": "assets/tcg/nft-ready/GC-062.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "9ef71f4e398012b6868e9cbf8ad70b37669d74a94cadcaf7a0734e432af4df1e",
+      "height": 768,
+      "width": 512,
+      "bytes": 265373,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-062.jpg",
+      "sourceSha256": "9ef71f4e398012b6868e9cbf8ad70b37669d74a94cadcaf7a0734e432af4df1e",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-062-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31639,
+          "sha256": "e0c6ff7c24cf3bf401bba2775c6d0c0d0426d43b84fd7295b718a1b862aeca9d"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-062-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 64034,
+          "sha256": "76c152d9127c5cc507466e6e24ac42f5e25ca553ddf712039319b1f34852dd10"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-062-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 100520,
+          "sha256": "dfb573daec29c63e39ccee5036aee89ed285ce74670b3ac56f4a91d984beefbc"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-063",
+      "name": "以太燃气术士",
+      "nameEn": "ETHER GAS SAGE",
+      "rarity": "R",
+      "element": "火",
+      "atk": 39,
+      "def": 46,
+      "skill": "燃气调度：登场时小幅提升队伍防御。",
+      "faction": "以太高庭",
+      "assetPath": "assets/tcg/nft-ready/GC-063.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "10c1ff24e27a33012bbb73f08a4c187cf072cce90265a2b8c2b661c335dfaf62",
+      "height": 768,
+      "width": 512,
+      "bytes": 277828,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-063.jpg",
+      "sourceSha256": "10c1ff24e27a33012bbb73f08a4c187cf072cce90265a2b8c2b661c335dfaf62",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-063-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 33527,
+          "sha256": "33f8aa82c72b4164684ffdace40b43329d4115e062c12900080e86f416a63eed"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-063-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 67576,
+          "sha256": "0b256c96e1e30643db6d5675f65bb0fa8859a009a6c8eb2ac81bdf4d5edae587"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-063-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 105578,
+          "sha256": "97c918c9ad7b073f84c27af11b69914cad3cea12ad5b657d64aee9a3f7893df6"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-064",
+      "name": "BNB 节点学徒",
+      "nameEn": "BNB NODE APPRENTICE",
+      "rarity": "SR",
+      "element": "土",
+      "atk": 48,
+      "def": 53,
+      "skill": "节点协作：提升相邻队友的防御。",
+      "faction": "金链王庭",
+      "assetPath": "assets/tcg/nft-ready/GC-064.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "0961299427724d8963414fe9cba3fa3174c1451eb04540200a5d4192accba8c8",
+      "height": 768,
+      "width": 512,
+      "bytes": 266089,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-064.jpg",
+      "sourceSha256": "0961299427724d8963414fe9cba3fa3174c1451eb04540200a5d4192accba8c8",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-064-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 33073,
+          "sha256": "ec78e4bfd9f84f284307395c72d95a276c11f25dd9fb41bb45ba93f3595b190e"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-064-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 66535,
+          "sha256": "11a8abb6cb641776e9f51f30c7a65bfc8222d9b034d6b04c19b1b7ab43ee940d"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-064-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 103274,
+          "sha256": "02d328d7f7bf47c01037f0ae09df697e66c3c26a88f30d9009d1f3543d6b4219"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-065",
+      "name": "比特闪电信使",
+      "nameEn": "BITCOIN LIGHTNING RUNNER",
+      "rarity": "SR",
+      "element": "风",
+      "atk": 56,
+      "def": 48,
+      "skill": "闪电结算：先手攻击命中后追加链式伤害。",
+      "faction": "比特熔炉",
+      "assetPath": "assets/tcg/nft-ready/GC-065.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "f42f2edf26bd87712de00044816150c8cfaa6fa280188851815d79a2dcaff80f",
+      "height": 768,
+      "width": 512,
+      "bytes": 263317,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-065.jpg",
+      "sourceSha256": "f42f2edf26bd87712de00044816150c8cfaa6fa280188851815d79a2dcaff80f",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-065-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 33251,
+          "sha256": "95b710ed439a6aa4b032948aec6799891b65506103f4d163bd780049badca913"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-065-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 66512,
+          "sha256": "a3a4662676e8c51f953fe651513fb8a67ba008ad4057c796a00e0088be5c00b5"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-065-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 103422,
+          "sha256": "f1b7301eb52e22160548899e7da4ca11726e11c9036befcc769121b113df36fe"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-066",
+      "name": "索拉纳验证者",
+      "nameEn": "SOLANA VALIDATOR",
+      "rarity": "SR",
+      "element": "光",
+      "atk": 51,
+      "def": 57,
+      "skill": "高频共识：队伍行动后为随机队友充能。",
+      "faction": "远航公会",
+      "assetPath": "assets/tcg/nft-ready/GC-066.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "77aa14f25164d1696e59249a2beb1e5d0b429592881025be98b9e639f73dbee0",
+      "height": 768,
+      "width": 512,
+      "bytes": 260997,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-066.jpg",
+      "sourceSha256": "77aa14f25164d1696e59249a2beb1e5d0b429592881025be98b9e639f73dbee0",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-066-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31347,
+          "sha256": "b4cd8b4f71fcc2e95bb62a3d1c28b969c04c9ba08b988d5e0aee5afe6261d6f7"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-066-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 62856,
+          "sha256": "11d11ac37c4a2cdfb9e8491143c4cd926eac09564f8c61779fcbb0d4c78c46a6"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-066-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 98182,
+          "sha256": "8a992a425dcaa3572776dff9531afaa242c98cddcf23605cb6bbc27339485482"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-067",
+      "name": "莱特币银翼",
+      "nameEn": "LITECOIN SILVERWING",
+      "rarity": "SR",
+      "element": "水",
+      "atk": 54,
+      "def": 55,
+      "skill": "银翼确认：受到攻击时恢复少量耐久。",
+      "faction": "银光车队",
+      "assetPath": "assets/tcg/nft-ready/GC-067.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "f95721a3907fca60357452acdfb9f95f7db12eb9643091fcc3d1b04093e0dac6",
+      "height": 768,
+      "width": 512,
+      "bytes": 261298,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-067.jpg",
+      "sourceSha256": "f95721a3907fca60357452acdfb9f95f7db12eb9643091fcc3d1b04093e0dac6",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-067-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31841,
+          "sha256": "bdf1c99595a5a6a5b0e7a5df65c741686bba9b5fa8cec4c2dcb5bbfd14082ec0"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-067-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 64247,
+          "sha256": "9a506e6ae305c8edbd89c701fe3fdb6516e47aa3cc7dfe6ac3c73ce9478bb396"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-067-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 100338,
+          "sha256": "1333a372c0f911e9dce5cbeafc2b3fcc30996c3e00eccb2d0d421c3901b62c2a"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-068",
+      "name": "比特减半守望者",
+      "nameEn": "BITCOIN HALVING WARDEN",
+      "rarity": "S",
+      "element": "火",
+      "atk": 69,
+      "def": 65,
+      "skill": "减半周期：首次攻击后提升全队攻击。",
+      "faction": "比特熔炉",
+      "assetPath": "assets/tcg/nft-ready/GC-068.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "daab82d38dc806065a0c2aa0b25616ace188d825914aa465b1a55cea2d314628",
+      "height": 768,
+      "width": 512,
+      "bytes": 249789,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-068.jpg",
+      "sourceSha256": "daab82d38dc806065a0c2aa0b25616ace188d825914aa465b1a55cea2d314628",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-068-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31197,
+          "sha256": "1715fba0c783d5116ea39d730dbda1a0c543e0da473f26fa4ba8e78d7cbef2a1"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-068-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 61650,
+          "sha256": "d98edd235ec8b7523cd7e3ee29eb962ea37ac453a420e50d920a821aff1407b4"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-068-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 95343,
+          "sha256": "c46cfab32de72efa759eea058746d523dbf2482b4dc013d03620953c5553b478"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-069",
+      "name": "以太二层领航员",
+      "nameEn": "ETHEREUM LAYER TWO GUIDE",
+      "rarity": "S",
+      "element": "风",
+      "atk": 66,
+      "def": 70,
+      "skill": "二层跃迁：降低队伍受到的下一次伤害。",
+      "faction": "以太高庭",
+      "assetPath": "assets/tcg/nft-ready/GC-069.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "74c5c85b883b7f792699793c4a6e44db7f5865dd200bbfe6ff3001b8cdeba432",
+      "height": 768,
+      "width": 512,
+      "bytes": 241716,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-069.jpg",
+      "sourceSha256": "74c5c85b883b7f792699793c4a6e44db7f5865dd200bbfe6ff3001b8cdeba432",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-069-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 30316,
+          "sha256": "1a016c9bff2fc2d359d5e24ed109ada4c1ac5fa34aa4c40957895d215a3ad17e"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-069-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 58810,
+          "sha256": "b41ad62fda2850e4a053170ce124b5560f7b50182c452e0523626b1fa617aa23"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-069-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 89847,
+          "sha256": "a4d8733e795f041efb3855b39aaaa672407602e30921fce023e3be0ee1af04c4"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-070",
+      "name": "瑞波账本裁决官",
+      "nameEn": "XRP LEDGER ARBITER",
+      "rarity": "S",
+      "element": "水",
+      "atk": 72,
+      "def": 63,
+      "skill": "账本终局：对已标记目标造成额外伤害。",
+      "faction": "账本守望",
+      "assetPath": "assets/tcg/nft-ready/GC-070.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "9ef71f4e398012b6868e9cbf8ad70b37669d74a94cadcaf7a0734e432af4df1e",
+      "height": 768,
+      "width": 512,
+      "bytes": 265373,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-070.jpg",
+      "sourceSha256": "9ef71f4e398012b6868e9cbf8ad70b37669d74a94cadcaf7a0734e432af4df1e",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-070-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31639,
+          "sha256": "e0c6ff7c24cf3bf401bba2775c6d0c0d0426d43b84fd7295b718a1b862aeca9d"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-070-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 64034,
+          "sha256": "76c152d9127c5cc507466e6e24ac42f5e25ca553ddf712039319b1f34852dd10"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-070-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 100520,
+          "sha256": "dfb573daec29c63e39ccee5036aee89ed285ce74670b3ac56f4a91d984beefbc"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-071",
+      "name": "BNB 金链龙骑",
+      "nameEn": "BNB GOLDCHAIN DRAGOON",
+      "rarity": "SS",
+      "element": "土",
+      "atk": 82,
+      "def": 79,
+      "skill": "金链共振：为全队生成护盾并强化节点属性队友。",
+      "faction": "金链王庭",
+      "assetPath": "assets/tcg/nft-ready/GC-071.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "6962bf605932d41f60734baca2eabc9ea11aed505713d25b9fc0c5116ea63dd8",
+      "height": 768,
+      "width": 512,
+      "bytes": 270735,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-071.jpg",
+      "sourceSha256": "6962bf605932d41f60734baca2eabc9ea11aed505713d25b9fc0c5116ea63dd8",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-071-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 33020,
+          "sha256": "df93369a747493b05877ea87dc671d1fb4c577b51ac09910c1d9b8353bc0c50b"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-071-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 66998,
+          "sha256": "f71d930660ff67373ad8b1f2f9356ceca7809027cf5ea282e9a67926927dce59"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-071-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 105215,
+          "sha256": "7956739fd1f214608d9a1f8ad6c3133305534271e76fcc8248e88fc930698014"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-072",
+      "name": "以太合约编织者",
+      "nameEn": "ETH SMART CONTRACT WEAVER",
+      "rarity": "SS",
+      "element": "光",
+      "atk": 86,
+      "def": 74,
+      "skill": "合约编织：复制一项队伍技能并强化其效果。",
+      "faction": "以太高庭",
+      "assetPath": "assets/tcg/nft-ready/GC-072.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "f559161607d1d71e14d399c5d6d89688ebde3180d259621fe481f11a893058fe",
+      "height": 768,
+      "width": 512,
+      "bytes": 245718,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-072.jpg",
+      "sourceSha256": "f559161607d1d71e14d399c5d6d89688ebde3180d259621fe481f11a893058fe",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-072-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 28505,
+          "sha256": "ebb8f6b65c7789adc85ca3c3d94507b191afcdb85e36157cf4cc4019f0be9a03"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-072-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 57996,
+          "sha256": "6af733a402bdb2636e1718499877ce80cc1c5f9703afeed37b78bfdf06a07773"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-072-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 91604,
+          "sha256": "45e9c7e556e7858ec9a83d0fa5858249b856b04da159d0b083e70130da53f02d"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-073",
+      "name": "比特链上先知",
+      "nameEn": "BITCOIN ONCHAIN ORACLE",
+      "rarity": "SS",
+      "element": "暗",
+      "atk": 80,
+      "def": 83,
+      "skill": "链上预言：揭示敌方行动并抵消一次重击。",
+      "faction": "比特熔炉",
+      "assetPath": "assets/tcg/nft-ready/GC-073.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "0fcd46d7e11fc86adfaa9915f27f7638baa806519db8f5888c5cb3a5680dcda0",
+      "height": 768,
+      "width": 512,
+      "bytes": 253174,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-073.jpg",
+      "sourceSha256": "0fcd46d7e11fc86adfaa9915f27f7638baa806519db8f5888c5cb3a5680dcda0",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-073-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 31902,
+          "sha256": "b0b00f689f24ad6270338c8b46486f799680c1193125f0ff7db227fdc93b295b"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-073-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 63053,
+          "sha256": "2f67cf8b5e5ebf19619a440064e0162275ba5abc476029cd541da578ca4e70da"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-073-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 97241,
+          "sha256": "4671c6ec1f0473fe8cfc018def08f80f4a44c1ad9f0ef2915885468251d40924"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-074",
+      "name": "中本聪·创世密钥",
+      "nameEn": "SATOSHI · GENESIS KEY",
+      "rarity": "SSS",
+      "element": "火",
+      "atk": 100,
+      "def": 96,
+      "skill": "创世密钥：为队伍抵挡一次重击，并强化下一次攻击。",
+      "faction": "比特熔炉",
+      "assetPath": "assets/tcg/nft-ready/GC-074.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "998c4443dee864287cccbaffaf00df19814a9ecafd6306661957956d5fa1d4e3",
+      "height": 768,
+      "width": 512,
+      "bytes": 273001,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-074.jpg",
+      "sourceSha256": "998c4443dee864287cccbaffaf00df19814a9ecafd6306661957956d5fa1d4e3",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-074-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 33264,
+          "sha256": "5131094c01fd19349e3c415e8af74ad95f24e8f83d27a7783b0c78bb4516bd78"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-074-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 66820,
+          "sha256": "399c7d1186b9280b929f433caa846d3bcc27b1a78866bed506bdefb743b12f58"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-074-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 103983,
+          "sha256": "518c7cebb5d588affe1b8cee65972bf94acc9804bf9e31af16ffca7080f39cdc"
+        }
+      ]
+    },
+    {
+      "cardId": "GC-075",
+      "name": "以太创世使者",
+      "nameEn": "ETHEREUM GENESIS HERALD",
+      "rarity": "SSS",
+      "element": "光",
+      "atk": 97,
+      "def": 99,
+      "skill": "信标共识：抵消一次重击并恢复全队能量。",
+      "faction": "以太高庭",
+      "assetPath": "assets/tcg/nft-ready/GC-075.jpg",
+      "assetVersion": "v14-2",
+      "sha256": "9729a2b5549d486afe023600f7fa46fb45c1314ad266d38688cfe6efdb7294de",
+      "height": 768,
+      "width": 512,
+      "bytes": 272124,
+      "reviewStatus": "沿用现有原画",
+      "onchainImageUri": "ipfs://bafybeib3tfvyinj7uelrr5hrmhqrhpmtz2yfux2miaoz5zglxkijhqs27q/GC-075.jpg",
+      "sourceSha256": "9729a2b5549d486afe023600f7fa46fb45c1314ad266d38688cfe6efdb7294de",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/GC-075-240.jpg",
+          "width": 240,
+          "height": 360,
+          "bytes": 33851,
+          "sha256": "ecbd95138e34da46191e52c4c6e7956cf55ed04adba1a58657d6f63a08e9872c"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-075-360.jpg",
+          "width": 360,
+          "height": 540,
+          "bytes": 67690,
+          "sha256": "9c451233374d3eed661b431dcf17b681422886cd3704bb4108eeaf215b6a7783"
+        },
+        {
+          "path": "assets/tcg/responsive/GC-075-480.jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 106055,
+          "sha256": "c662b06bec84c4ca0fa6f622f00b39c5af6cbc0e945256a4a3e6cc8f500c8dbc"
+        }
+      ]
+    },
+    {
+      "cardId": "DIVIDEND-001",
+      "name": "神秘分红卡",
+      "nameEn": "Mystery Dividend Relic",
+      "rarity": "SSS",
+      "element": "暗",
+      "atk": "—",
+      "def": "—",
+      "faction": "创世密藏",
+      "assetPath": "assets/tcg/nft-ready/DIVIDEND-001.jpg",
+      "width": 971,
+      "height": 1619,
+      "reviewStatus": "沿用现有权益卡原画",
+      "sourceSha256": "1192ffe9ac3b50031386e31be9eab25530a75f88c8f0cf7284dd241abdf5256c",
+      "variants": [
+        {
+          "path": "assets/tcg/responsive/DIVIDEND-001-240.jpg",
+          "width": 240,
+          "height": 400,
+          "bytes": 29720,
+          "sha256": "df27b3de793f769a4af6d3f9d01b0cfa9bae1c67a92c348e88b3231eae5058d1"
+        },
+        {
+          "path": "assets/tcg/responsive/DIVIDEND-001-360.jpg",
+          "width": 360,
+          "height": 600,
+          "bytes": 63457,
+          "sha256": "4803c46167fbb894a2fdc259b3f5d80a90952a4bf5706ec03309906ad60498bc"
+        },
+        {
+          "path": "assets/tcg/responsive/DIVIDEND-001-480.jpg",
+          "width": 480,
+          "height": 800,
+          "bytes": 103223,
+          "sha256": "3e25219607185212291fb75f787776dfc704767136b2a486cc93f830f40d3244"
+        },
+        {
+          "path": "assets/tcg/responsive/DIVIDEND-001-640.jpg",
+          "width": 640,
+          "height": 1067,
+          "bytes": 170725,
+          "sha256": "e26fd1c0a92c58bb03c6da2806d586d72060d0d6b4b851210bda11b580452c01"
+        },
+        {
+          "path": "assets/tcg/responsive/DIVIDEND-001-960.jpg",
+          "width": 960,
+          "height": 1601,
+          "bytes": 325889,
+          "sha256": "72c5b76794e2403694f998af491ab2b9d2ec682006e84f398dc26c199d87f4f2"
+        }
+      ],
+      "assetVersion": "v14-2"
+    }
+  ]
+}

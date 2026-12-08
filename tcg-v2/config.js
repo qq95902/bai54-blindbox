@@ -1,24 +1,25 @@
-/* BSC testnet v2 contracts; transactions are signed by the connected wallet. */
+/* Generated from bai-tcg-bsc-testnet-v3.json after backend readiness. */
 window.BAI_TCG_CONFIG = Object.freeze({
   "chainId": 97,
   "chainName": "BNB Smart Chain Testnet",
   "rpcUrl": "https://bsc-testnet-dataseed.bnbchain.org",
-  "rpcUrls": ["https://bsc-testnet-dataseed.bnbchain.org", "https://bsc-testnet.bnbchain.org", "https://data-seed-prebsc-1-s1.bnbchain.org:8545", "https://bnb-testnet.api.onfinality.io/public"],
   "explorerUrl": "https://testnet.bscscan.com",
   "apiUrl": "https://api.baitcg.shop",
+  "saleControlEnabled": true,
   "quoteToken": "0xdB6e83f45987ec85029c8530BD7f38C8117F0D47",
   "swapRouter": "0x9Ac64Cc6e4415144C455BD8E4837Fea55603e5c3",
   "swapFactory": "0xB7926C0430Afb07AA7DEfDE6DA862aE0Bde767bc",
   "buyTaxBps": 300,
   "sellTaxBps": 500,
-  "saleControlEnabled": true,
-  "cards": "0x55ff9231e47997d28d4a16F67c15C0A7013d3444",
-  "cardsDeploymentBlock": 145970251,
-  "market": "0xe42C38C28Cd6463DDb1593e594CFc3F97e3D4E66",
-  "marketDeploymentBlock": 145973393,
-  "packSale": "0x6F42f50f6ddeC37af5DF58f8eA4d406689e186E4",
-  "packSaleDeploymentBlock": 145982073,
-  "packNFT": "0x20BF77409daE1514782251Aa5be0B96e3AE8D1A9",
-  "token": "0x301f24Ee594980218A31FafDa4398430Cb4D6713",
-  "vault": "0xAA8CaDB07805c1D17BF94A60D484E2d51a45DCCc"
+  "cards": "0xE9eca2BD467449193A29De5F05BDd3b0b7395d57",
+  "cardsDeploymentBlock": 146651162,
+  "market": "0xF52fa921065784b564b5fC0c2afecA59B4d75a93",
+  "marketDeploymentBlock": 146669426,
+  "packSale": "0xB2aeFc37111eCa26d3caB50754eE377e9534d6Bc",
+  "packNFT": "0x70bf41e64551CDdAa1fc2D3Db59A8C7Bdd7eFE6f",
+  "token": "0xa889b49F835EDa43d3627a4BA139DE9600A82127",
+  "vault": "0x4217bF660c030DB8D5076dFE7b8798c1B050985B",
+  "dividendCard": "0x48B5E6e04A577dd69f9EC0187a41d012747D0929",
+  "fusion": "0x9E6311267f3D471fd89A153CB55E8cBE52Ee1910",
+  "economicsVersion": "purchase-dividends-v1"
 });

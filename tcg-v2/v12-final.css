@@ -1,0 +1,165 @@
+/* V12 final pass: give every combat card an unmasked, reserved footer area. */
+.tcg-card.card-renderer {
+  box-sizing: border-box;
+  aspect-ratio: 3 / 5;
+  height: auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.tcg-card.card-renderer:not(.special-rights-card) .tcg-card-art {
+  inset: 1.8% 2% 22.5%;
+}
+.tcg-card.card-renderer:not(.special-rights-card) .tcg-card-info {
+  z-index: 8;
+  inset: auto 0 0;
+  display: grid;
+  height: 22.5%;
+  box-sizing: border-box;
+  grid-template-rows: minmax(0, .72fr) minmax(0, 1.18fr) minmax(0, 1.12fr);
+  align-content: stretch;
+  align-items: center;
+  gap: clamp(1px, .45cqw, 3px);
+  padding: 1.7% 5.5% 4.5%;
+  overflow: visible;
+}
+.tcg-card.card-renderer:not(.special-rights-card) .tcg-card-series {
+  align-self: end;
+  font-size: clamp(8px, 4.25cqw, 11px);
+  line-height: 1.15;
+}
+.tcg-card.card-renderer:not(.special-rights-card) .tcg-card-name {
+  align-self: center;
+  max-height: 1.2em;
+  font-size: clamp(11px, 6.65cqw, 16px);
+  line-height: 1.18;
+}
+.tcg-card.card-renderer:not(.special-rights-card) .tcg-card-stats {
+  z-index: 9;
+  align-self: stretch;
+  min-height: 0;
+  padding: clamp(2px, .8cqw, 4px) 1px 1px;
+  gap: clamp(5px, 2.3cqw, 10px);
+  overflow: visible;
+  font-size: clamp(8px, 4.15cqw, 11px);
+  line-height: 1.15;
+}
+.tcg-card.card-renderer:not(.special-rights-card) .tcg-card-stats span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: clamp(3px, 1.4cqw, 6px);
+  white-space: nowrap;
+}
+.tcg-card.card-renderer:not(.special-rights-card) .tcg-card-stats b {
+  font-size: clamp(13px, 7.65cqw, 18px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.tcg-card.card-renderer:not(.special-rights-card) .tcg-card-head,
+.tcg-card.card-renderer:not(.special-rights-card) .tcg-card-art-labels { z-index: 6; }
+
+/* The rights relic has its own compact footer and never inherits combat stats. */
+.tcg-card.card-renderer.special-rights-card .tcg-card-art { inset: 3% 3% 16%; }
+.tcg-card.card-renderer.special-rights-card .special-card-info {
+  z-index: 8;
+  height: 16%;
+  box-sizing: border-box;
+  grid-template-rows: minmax(0, .8fr) minmax(0, 1.2fr);
+  padding: 2% 6% 4.5%;
+}
+.tcg-card.card-renderer.special-rights-card .tcg-card-name {
+  font-size: clamp(11px, 6.5cqw, 16px);
+}
+
+/* Desktop density is based on available grid width; touch layouts remain separate. */
+@media (min-width: 1024px) {
+  .catalog-filter-row:first-child {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+  .catalog-filter-row:first-child .search-box { width:100%; min-width:0; }
+  .catalog-filter-row-secondary {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:end;
+    gap:8px;
+  }
+  .catalog-filter-row-secondary > *,
+  .catalog-filter-row-secondary .catalog-select-label { min-width:0; }
+  .catalog-filter-row-secondary .catalog-select-label { flex:1 1 160px; max-width:220px; }
+  .catalog-filter-row-secondary .catalog-select-label select { width:100%; min-width:0; }
+  .catalog-filter-row-secondary .catalog-view-toggle { flex:none; margin-left:auto; }
+  .catalog-filter-row-secondary .catalog-density-toggle { flex:none; max-width:100%; }
+  .catalog-grid:not(.is-list-view) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--catalog-card-min, 210px)), var(--catalog-card-max, 240px)));
+    justify-content: start;
+    align-items: start;
+    gap: clamp(12px, 1vw, 18px);
+  }
+  .catalog-grid[data-density="compact"] { --catalog-card-min: 178px; --catalog-card-max: 202px; }
+  .catalog-grid[data-density="standard"] { --catalog-card-min: 204px; --catalog-card-max: 232px; }
+  .catalog-grid[data-density="hd"] { --catalog-card-min: 232px; --catalog-card-max: 260px; }
+  .catalog-grid:not(.is-list-view) > .catalog-preview-button { width: 100%; max-width: var(--catalog-card-max, 240px); }
+  .catalog-grid:not(.is-list-view) > .catalog-preview-button > .tcg-card { width: 100%; }
+  .catalog-filter-row-secondary { align-items: end; }
+}
+.catalog-density-toggle {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid #304252;
+  border-radius: 9px;
+  background: #111820;
+  color: #b8c6d0;
+  font: 600 11px/1.2 var(--sans, sans-serif);
+}
+.catalog-density-toggle > span { padding: 0 6px; color: #91a3af; }
+.catalog-density-toggle button {
+  min-height: 30px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #b8c6d0;
+  font: inherit;
+  cursor: pointer;
+}
+.catalog-density-toggle button[aria-pressed="true"] {
+  border-color: #9d781c;
+  background: #e5ad08;
+  color: #17140b;
+}
+.catalog-density-toggle button:focus-visible { outline: 2px solid #f0c431; outline-offset: 2px; }
+.catalog-tools .filter-tabs button,
+.catalog-tools .catalog-view-toggle button { min-height: 38px; }
+.catalog-tools .catalog-select-label { color: #b8c5ce; font-size: 12px; }
+.catalog-tools select,
+.catalog-tools .search-box input { min-height: 40px; font-size: 13px; }
+#app-main, main, .view, .catalog-tools, .catalog-filter-row, .catalog-grid {
+  box-sizing:border-box;
+  min-width:0;
+  max-width:100%;
+}
+#app-main, main { width:100%; }
+.catalog-tools, .catalog-filter-row, .catalog-grid { width:100%; }
+.catalog-tools .search-box { width:100%; min-width:0; }
+.catalog-tools .search-box input { width:100%; min-width:0; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .catalog-density-toggle { grid-column:1/-1; justify-self:end; }
+}
+@media (max-width: 767px) {
+  .catalog-density-toggle { display:none; }
+  .catalog-grid:not(.is-list-view) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .catalog-grid:not(.is-list-view) > .catalog-preview-button { min-width:0; width:100%; }
+  .tcg-card.card-renderer:not(.special-rights-card) .tcg-card-info { padding-bottom:5%; }
+}
+@media (max-width: 340px) {
+  .catalog-grid:not(.is-list-view) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-density-toggle *, .tcg-card.card-renderer { transition:none!important; animation:none!important; }
+}
